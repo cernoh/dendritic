@@ -29,7 +29,6 @@
         alsa.enable = true;
         alsa.support32Bit = true;
         pulse.enable = true;
-        jack.enable = true;
 
         # The AB13X headset adapter (001f:0b21) is the NIXPC default sink. Its
         # only mixer control is "PCM Playback Switch", and that control carries

@@ -33,6 +33,46 @@
         "type": "github"
       }
     },
+    "assella": {
+      "inputs": {
+        "assella-src": "assella-src",
+        "nixpkgs": [
+          "nixpkgs"
+        ],
+        "steam-src": "steam-src",
+        "vdf-src": "vdf-src"
+      },
+      "locked": {
+        "lastModified": 1793360339,
+        "narHash": "sha256-VF0a0UfcXL6nG34mOUw+Pc83YHFgjWsfZNB8Jen8o4U=",
+        "owner": "KeksNino",
+        "repo": "ASSella-nix",
+        "rev": "de9a972690a30f1e16316c2e3ce0139f16c60da0",
+        "type": "github"
+      },
+      "original": {
+        "owner": "KeksNino",
+        "repo": "ASSella-nix",
+        "type": "github"
+      }
+    },
+    "assella-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1793119793,
+        "narHash": "sha256-9wZga/hI7ccxLld2wKFywCVrK6nPe5TLV2hwHx+HjZM=",
+        "owner": "niwia",
+        "repo": "ASSella",
+        "rev": "db4dd5885845e3007b7e5d728a89da9f1237acda",
+        "type": "github"
+      },
+      "original": {
+        "owner": "niwia",
+        "ref": "v3.0.5",
+        "repo": "ASSella",
+        "type": "github"
+      }
+    },
     "base16": {
       "inputs": {
         "fromYaml": "fromYaml"
@@ -1101,6 +1141,7 @@
     "root": {
       "inputs": {
         "asahi": "asahi",
+        "assella": "assella",
         "bootvine": "bootvine",
         "cloudredirect": "cloudredirect",
         "cloudredirect-cli": "cloudredirect-cli",
@@ -1178,11 +1219,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1786818912,
-        "narHash": "sha256-GFRGB8n84MuixVcyKnLRfGKO0YajxOjiEH/a5lixg1Q=",
+        "lastModified": 1794605168,
+        "narHash": "sha256-CZbUyU5MhQLSkaQuNuUPnYO92n9De7TPzdatdu/b1iw=",
         "owner": "AceSLS",
         "repo": "SLSsteam",
-        "rev": "01a3b1ed08bc8f33fc25ee12d2b6e191a9963b38",
+        "rev": "db6314bce380d94c709c4b1b0c45591271a38e04",
         "type": "github"
       },
       "original": {
@@ -1204,6 +1245,23 @@
       "original": {
         "owner": "swwayps",
         "repo": "slsteam-moon",
+        "type": "github"
+      }
+    },
+    "steam-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1775241569,
+        "narHash": "sha256-tJ/iLuDe3y3v1wcCsHzQoVhcpT7GC+zUh2ZXbhevI7k=",
+        "owner": "solsticegamestudios",
+        "repo": "steam",
+        "rev": "1373e885f26bb636225443787f54d4082283e5f3",
+        "type": "github"
+      },
+      "original": {
+        "owner": "solsticegamestudios",
+        "repo": "steam",
+        "rev": "1373e885f26bb636225443787f54d4082283e5f3",
         "type": "github"
       }
     },
@@ -1371,6 +1429,23 @@
       "original": {
         "owner": "tinted-theming",
         "repo": "base16-zed",
+        "type": "github"
+      }
+    },
+    "vdf-src": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1726204017,
+        "narHash": "sha256-MGhzIAy5uLulb57oz6OZ7pHFweHIDxi0WyjnPfGsA/k=",
+        "owner": "solsticegamestudios",
+        "repo": "vdf",
+        "rev": "fb88ea7e38a85476743f5601b0c80d5715034623",
+        "type": "github"
+      },
+      "original": {
+        "owner": "solsticegamestudios",
+        "repo": "vdf",
+        "rev": "fb88ea7e38a85476743f5601b0c80d5715034623",
         "type": "github"
       }
     },

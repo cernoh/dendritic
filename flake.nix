@@ -157,7 +157,11 @@
       # org.cloudredirect.CloudRedirect app id, Linux `cloud_redirect.so`
       # + `cloud_redirect_cli` + flatpak repo — and the only place the
       # assets still exist, so nix-crab's inputs follow ours instead.
-      # See modules/features/nix-crab/AGENTS.md.
+      # The modules are upstream's too; `features/nix-crab/default.nix`
+      # fixes their `pkgs` and flatpakrepo defects at import time, because
+      # the flatpakrepo URL is hardcoded inside modules/home.nix rather
+      # than taken from this input. See the `nix-crab` bullet in
+      # modules/features/AGENTS.md.
       inputs.cloudredirect.follows = "cloudredirect";
       inputs.cloudredirect-cli.follows = "cloudredirect-cli";
     };
@@ -175,6 +179,10 @@
       type = "file";
       url = "https://github.com/crghofficial/cloudredirect/releases/download/v2.6.5/cloud_redirect_cli";
       flake = false;
+    };
+    assella = {
+      url = "github:KeksNino/ASSella-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
   };
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);

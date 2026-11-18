@@ -1,10 +1,25 @@
 # dendritic — DOX rail
 
-dendritic-pattern master flake for `NIXPC` (x86_64-linux, MangoWM) and `ASAHI` (aarch64-linux, Niri). Every `modules/**/*.nix` is a flake-parts module auto-registered by `import-tree`; `flake.nix` re-exports `nixosConfigurations`, `overlays`, `packages`, and `checks`.
+dendritic-pattern master flake for `NIXPC` (x86_64-linux, MangoWM) and `ASAHI`
+(aarch64-linux, Niri). Every `modules/**/*.nix` is a flake-parts module
+auto-registered by `import-tree`; `flake.nix` re-exports `nixosConfigurations`,
+`overlays`, `packages`, and `checks`.
 
-Project-wide contracts: dendritic pattern (`modules/` auto-registration, `/_` exclusion, `flake.nixosModules`/`flake.homeManagerModules` as values), `--impure` required for deploy (`hardwareFromMachine` reads `/etc/nixos/hardware-configuration.nix`), dual-homed `nixConfig` caches (`flake.nix` + `modules/system/core/nix-settings.nix` stay in sync; an input whose packages upstream publishes to a cache MUST NOT follow `nixpkgs`), one color source (`self.scheme` from `modules/features/scheme` for everything nix renders and never a hardcoded hex; GTK, Qt, MangoWM and the terminal are the documented exception and follow the Dux shell's wallpaper-derived palette at runtime), `nixfmt` (RFC style) formatting.
+Project-wide contracts: dendritic pattern (`modules/` auto-registration, `/_`
+exclusion, `flake.nixosModules`/`flake.homeManagerModules` as values),
+`--impure` required for deploy (`hardwareFromMachine` reads
+`/etc/nixos/hardware-configuration.nix`), dual-homed `nixConfig` caches
+(`flake.nix` + `modules/system/core/nix-settings.nix` stay in sync; an input
+whose packages upstream publishes to a cache MUST NOT follow `nixpkgs`), one
+color source (`self.scheme` from `modules/features/scheme` for everything nix
+renders and never a hardcoded hex; GTK, Qt, MangoWM and the terminal are the
+documented exception and follow the Dux shell's wallpaper-derived palette at
+runtime), `nixfmt` (RFC style) formatting.
 
-Verification ladder (cheapest first): `nix-instantiate --parse <file>` → `nix eval .#nixosConfigurations.<HOST>.config.<option> --impure` → `nix run .#verify` / `nix flake check --impure` (parse, eval-pure, hardware, fmt, aggregate gates from `modules/verify.nix`).
+Verification ladder (cheapest first): `nix-instantiate --parse <file>` →
+`nix eval .#nixosConfigurations.<HOST>.config.<option> --impure` →
+`nix run .#verify` / `nix flake check --impure` (parse, eval-pure, hardware,
+fmt, aggregate gates from `modules/verify.nix`).
 
 ## DOX framework
 
@@ -104,34 +119,82 @@ Default section order:
 
 ## User Preferences
 
-- **Browser tool priority (global):** `agent-browser` (and `pi-web-access` browser) is the first port of call for any web/browser automation. `computer-use` (`@amaster.ai/pi-computer-use` / Cua Driver) is fallback only and must be used sparingly — when `agent-browser` cannot do the job (native desktop apps, OS-level interaction, or explicit user request). Prefer `agent-browser` for all web tasks.
+- **Browser tool priority (global):** `agent-browser` (and `pi-web-access`
+  browser) is the first port of call for any web/browser automation.
+  `computer-use` (`@amaster.ai/pi-computer-use` / Cua Driver) is fallback only
+  and must be used sparingly — when `agent-browser` cannot do the job (native
+  desktop apps, OS-level interaction, or explicit user request). Prefer
+  `agent-browser` for all web tasks.
 
 When the user requests a durable behavior change, record it here or in the
 relevant child AGENTS.md
 
 ## Feature Addition Contract
 
-- Any new feature MUST be added dendritically: its own folder under `modules/features/<name>/`, its own `default.nix` entry point, and a link/import from the best-fitting consumer (`modules/attrs/` machine-class bundle such as `desktop`/`programming`, or `modules/system/` / `modules/hosts/` where appropriate). Never inline a feature into an existing module or a host preset.
-- The folder MUST contain an `AGENTS.md` when it becomes a durable boundary (own purpose, rules, or workflow), following the Child Doc Shape, and the parent `modules/features/AGENTS.md` Child DOX Index MUST list it.
-- The feature exposes `flake.nixosModules.<name>` / `flake.homeManagerModules.<name>` and is enabled by import, per `modules/features/AGENTS.md`. Verify with `nix-instantiate --parse modules/features/<name>/default.nix` then `nix flake check --impure`.
+- Any new feature MUST be added dendritically: its own folder under
+  `modules/features/<name>/`, its own `default.nix` entry point, and a
+  link/import from the best-fitting consumer (`modules/attrs/` machine-class
+  bundle such as `desktop`/`programming`, or `modules/system/` /
+  `modules/hosts/` where appropriate). Never inline a feature into an existing
+  module or a host preset.
+- The folder MUST contain an `AGENTS.md` when it becomes a durable boundary (own
+  purpose, rules, or workflow), following the Child Doc Shape, and the parent
+  `modules/features/AGENTS.md` Child DOX Index MUST list it.
+- The feature exposes `flake.nixosModules.<name>` /
+  `flake.homeManagerModules.<name>` and is enabled by import, per
+  `modules/features/AGENTS.md`. Verify with
+  `nix-instantiate --parse modules/features/<name>/default.nix` then
+  `nix flake check --impure`.
+- The feature should be entirely self contained. If it requires a package, it
+  should import it itself, and be fully self-sufficient.
 
 ## Child DOX Index
 
-- `modules/` — dendritic flake-parts tree (auto-registration, `parts.nix`, `verify.nix`, `_` exclusion) → `modules/AGENTS.md`
-  - `modules/attrs/` — machine-class bundles (`desktop`, `gaming`, `programming`) → `modules/attrs/AGENTS.md`
-  - `modules/features/` — opt-in feature modules (import = enable, HM vs NixOS, out-of-store symlinks) → `modules/features/AGENTS.md`
-    - `modules/features/computer-use/` — wlroots capture/injection tools, patched `cua-driver`, AT-SPI2 a11y bus → `modules/features/computer-use/AGENTS.md`
-    - `modules/features/funes/` — pinned prebuilt `funes` binary plus its mandatory `hf` and `trufflehog` companions, no auto `funes add` → `modules/features/funes/AGENTS.md`
-    - `modules/features/noctalia/` — Noctalia shell, the `cernoh/terminal` plugin, `ghostty-term` helper → `modules/features/noctalia/AGENTS.md`
-    - `modules/features/nix-crab/` — NIXPC-only Steam unlock stack, reimplemented locally (the `nix-crab` input is only a pin carrier): SLSsteam/slsteam-moon injection, CloudRedirect + its mirror-swapped assets and single staged hook path, ACCELA, SteaMidra, the optional Millennium/LuaTools stacks (Millennium disabled on a stale bun-deps pin) → `modules/features/nix-crab/AGENTS.md`
-    - `modules/features/omp/` — Oh My Pi overlay, HM wrapping, managed-skills, agent definitions, plugins, `~/.omp` → `modules/features/omp/AGENTS.md`
-    - `modules/features/pi-coding-agent/` — Pi extension set pins, the PATH `pi` shim, tracked runtime state under `~/.pi/agent`, `npm/patches/` re-apply hook → `modules/features/pi-coding-agent/home/agent/AGENTS.md`
-    - `modules/features/pi-bolt/` — Pi-Bolt release pin, the Bun ELF patch rules (interpreter yes, rpath never), version skew against `pkgs.pi-coding-agent` → `modules/features/pi-bolt/AGENTS.md`
-    - `modules/features/pi-titler/` — local llama.cpp router serving Qwen3-1.7B for pi session titles; preset/pin/CUDA contracts → `modules/features/pi-titler/AGENTS.md`
-    - `modules/features/wayfinder-dashboard/` — mobile Wayfinder queue, project spaces, Herdr/Pi launches, per-ticket terminal → `modules/features/wayfinder-dashboard/AGENTS.md`
-  - `modules/hosts/` — host presets (`NIXPC` x86_64, `ASAHI` aarch64, `hardwareFromMachine` gate) → `modules/hosts/AGENTS.md`
-  - `modules/system/` — cross-host system modules (core, home-manager, network, audio, drivers, …) → `modules/system/AGENTS.md`
-    - `modules/system/hardware-profiles/` — the nixos-hardware registry and its per-host coverage matrix (why each upstream profile is applied or rejected) → `modules/system/hardware-profiles/AGENTS.md`
+- `modules/` — dendritic flake-parts tree (auto-registration, `parts.nix`,
+  `verify.nix`, `_` exclusion) → `modules/AGENTS.md`
+  - `modules/attrs/` — machine-class bundles (`desktop`, `gaming`,
+    `programming`) → `modules/attrs/AGENTS.md`
+  - `modules/features/` — opt-in feature modules (import = enable, HM vs NixOS,
+    out-of-store symlinks) → `modules/features/AGENTS.md`
+    - `modules/features/computer-use/` — wlroots capture/injection tools,
+      patched `cua-driver`, AT-SPI2 a11y bus →
+      `modules/features/computer-use/AGENTS.md`
+    - `modules/features/fish/` — the interactive shell: plugins, the `mkForce`'d
+      out-of-store `config.fish`, and the binaries it runs (its own `direnv`;
+      startup hooks resolve by name, never by store path) →
+      `modules/features/fish/AGENTS.md`
+    - `modules/features/funes/` — pinned prebuilt `funes` binary plus its
+      mandatory `hf` and `trufflehog` companions, no auto `funes add` →
+      `modules/features/funes/AGENTS.md`
+    - `modules/features/noctalia/` — Noctalia shell, the `cernoh/terminal`
+      plugin, `ghostty-term` helper → `modules/features/noctalia/AGENTS.md`
+    - `modules/features/nix-crab/` — NIXPC-only Steam unlock stack: SLSsteam
+      injection, CloudRedirect and its single staged hook, ACCELA, SteaMidra,
+      and the optional Millennium/LuaTools stacks — upstream's module files
+      imported with two import-time corrections (see the `nix-crab` bullet in
+      `modules/features/AGENTS.md`)
+    - `modules/features/omp/` — Oh My Pi overlay, HM wrapping, managed-skills,
+      agent definitions, plugins, `~/.omp` → `modules/features/omp/AGENTS.md`
+    - `modules/features/pi-coding-agent/` — Pi extension set pins, the PATH `pi`
+      shim, tracked runtime state under `~/.pi/agent`, `npm/patches/` re-apply
+      hook → `modules/features/pi-coding-agent/home/agent/AGENTS.md`
+    - `modules/features/pi-bolt/` — Pi-Bolt release pin, the Bun ELF patch rules
+      (interpreter yes, rpath never), version skew against
+      `pkgs.pi-coding-agent` → `modules/features/pi-bolt/AGENTS.md`
+    - `modules/features/pi-titler/` — local llama.cpp router serving Qwen3-1.7B
+      for pi session titles; preset/pin/CUDA contracts →
+      `modules/features/pi-titler/AGENTS.md`
+    - `modules/features/wayfinder-dashboard/` — mobile Wayfinder queue, project
+      spaces, Herdr/Pi launches, per-ticket terminal →
+      `modules/features/wayfinder-dashboard/AGENTS.md`
+  - `modules/hosts/` — host presets (`NIXPC` x86_64, `ASAHI` aarch64,
+    `hardwareFromMachine` gate) → `modules/hosts/AGENTS.md`
+  - `modules/system/` — cross-host system modules (core, home-manager, network,
+    audio, drivers, …) → `modules/system/AGENTS.md`
+    - `modules/system/hardware-profiles/` — the nixos-hardware registry and its
+      per-host coverage matrix (why each upstream profile is applied or
+      rejected) → `modules/system/hardware-profiles/AGENTS.md`
 - `.github/` — CI, STE prose lint, workflows, templates → `.github/AGENTS.md`
 
-> Nearest AGENTS.md controls local detail; parent docs supply repo-wide rules. Walk root → target, reading every AGENTS.md on the path.
+> Nearest AGENTS.md controls local detail; parent docs supply repo-wide rules.
+> Walk root → target, reading every AGENTS.md on the path.

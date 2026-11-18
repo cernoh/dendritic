@@ -22,14 +22,19 @@
 #   - completions integration (generated_completions dir)
 #
 # Deviations from v3, each fixing or adapting instead of copying:
-#   - direnv hook not sourced manually: the programming feature enables
-#     programs.direnv with enableFishIntegration, which appends the hook.
+#   - direnv hook resolved from PATH, not a baked store path: config.fish
+#     runs `direnv hook fish` guarded by `type -q direnv`, and this feature
+#     packages direnv (see home.packages). A hook line rendered from another
+#     module's pkgs.direnv went stale as soon as GC dropped that closure —
+#     every shell then died on `Unknown command: /nix/store/…-direnv-2.37.1/`.
+#     programs.direnv (nix-direnv, `use flake`) stays in the programming
+#     feature; only the binary + hook are the shell's own business.
 #   - PATH entry is $HOME/.local/bin only; v3 hardcoded other machines'
 #     users' directories.
 #   - Rebuild helpers retargeted at this flake (see config.fish/functions).
 #   - Companion binaries the config invokes are packaged here: zoxide fzf
-#     bat eza fastfetch lazygit. nix-output-monitor backs the nom-switch
-#     function. nvim comes from the nvf feature.
+#     bat eza fastfetch lazygit direnv. nix-output-monitor backs the
+#     nom-switch function. nvim comes from the nvf feature.
 { ... }: {
   # Home-manager feature module. Import IS enabling.
   flake.homeManagerModules.fish =
@@ -93,12 +98,16 @@
 
       # Binaries the fish config invokes at startup or through its aliases,
       # keybindings and functions (see header note for what comes from where).
+      # `direnv` is here because config.fish sources its hook on every
+      # interactive shell: the shell owns the binary it runs at startup, so
+      # the hook survives a GC of another feature's closure.
       home.packages = with pkgs; [
         fastfetch
         eza
         bat
         fzf
         zoxide
+        direnv
         lazyjj
         lazygit
         # nom-switch renders a rebuild as a build tree (functions/).

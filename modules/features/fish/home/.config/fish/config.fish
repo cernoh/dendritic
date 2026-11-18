@@ -9,6 +9,8 @@
 #     (module-regenerated on every switch so the store path never goes stale)
 #   - completions ship via conf.d/plugin-*.fish and the
 #     ~/.local/share/fish/home-manager/generated_completions path below
+#   - the direnv hook resolves `direnv` from PATH; the fish feature packages
+#     it (default.nix), so no store path is baked into this file
 
 # Only execute this file once per shell.
 set -q __fish_home_manager_config_sourced; and exit
@@ -113,7 +115,10 @@ status is-interactive; and begin
         set fish_complete_path $prev "$HOME/.local/share/fish/home-manager/generated_completions" $post
     end
 
-    if not functions -q __direnv_export_eval
-        /nix/store/7jf90vcsdcsn54mrydlpdhcrggrppapf-direnv-2.37.1/bin/direnv hook fish | source
+    # direnv hook, resolved from PATH: the fish feature packages direnv
+    # itself (default.nix), so this never names a store path that GC can
+    # collect out from under the shell.
+    if type -q direnv; and not functions -q __direnv_export_eval
+        direnv hook fish | source
     end
 end

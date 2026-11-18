@@ -204,6 +204,12 @@
         ]
         ++ marathonFonts;
 
+      # direnv's nix integration lives here (direnvrc → `use flake`), but the
+      # fish hook does NOT: features/fish packages direnv and sources
+      # `direnv hook fish` from PATH in its config.fish, which is an
+      # out-of-store symlink that a render here could never reach. Keep
+      # enableFishIntegration for the case that symlink is ever dropped, and
+      # leave the hook's binary to the shell that runs it.
       programs.direnv = {
         enable = true;
         nix-direnv.enable = true;

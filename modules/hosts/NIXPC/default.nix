@@ -96,10 +96,11 @@ in
         # variant table, and why the binary must not be re-patched.
         pi-bolt
         # Steam client unlock stack (SLSsteam, Millennium, ACCELA, SteaMidra,
-        # CloudRedirect). NIXPC only: ASAHI runs no Steam client. It imports
-        # upstream's modules file by file and swaps CloudRedirect's dead
-        # upstream for a live mirror — see features/nix-crab/AGENTS.md before
-        # touching either.
+        # CloudRedirect). NIXPC only: ASAHI runs no Steam client. Importing
+        # this feature is the whole enable switch — it also injects the
+        # matching home-manager half, so do not import that separately. Two
+        # upstream module defects are corrected at import time; see the
+        # `nix-crab` bullet in features/AGENTS.md before touching it.
         nix-crab
         wheel
       ]

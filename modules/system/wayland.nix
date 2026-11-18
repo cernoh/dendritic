@@ -58,18 +58,18 @@
           # input devices, output geometry and X resources. This is the set
           # you need to answer "why is this app in X11, and what does it think
           # its screen is?".
-          xorg.xauth
-          xorg.xdpyinfo
-          xorg.xhost
-          xorg.xinput
-          xorg.xkill
-          xorg.xlsclients
-          xorg.xmodmap
-          xorg.xprop
-          xorg.xrandr
-          xorg.xset
-          xorg.xwininfo
-          xorg.xkbcomp
+          xauth
+          xdpyinfo
+          xhost
+          xinput
+          xkill
+          xlsclients
+          xmodmap
+          xprop
+          xrandr
+          xset
+          xwininfo
+          xkbcomp
           # Cross-selection for X11 apps. `wl-copy`/`wl-paste` only speak
           # Wayland, so without these an X11-to-Wayland copy silently does
           # nothing; with both, selection moves either way.
