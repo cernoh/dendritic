@@ -8,8 +8,12 @@
     { ... }:
     let
       modules = with self.nixosModules; [
-        steam
         assella
+        # The Steam stack: nix-crab owns the Steam package (SLSsteam injection
+        # through LD_AUDIT, proton-ge, protontricks, protonup-qt) and is the
+        # single owner of programs.steam. It replaced `features/steam`, which
+        # was deleted for exactly that reason.
+        nix-crab
       ];
     in
     {

@@ -168,10 +168,10 @@ relevant child AGENTS.md
       `modules/features/funes/AGENTS.md`
     - `modules/features/noctalia/` — Noctalia shell, the `cernoh/terminal`
       plugin, `ghostty-term` helper → `modules/features/noctalia/AGENTS.md`
-    - `modules/features/nix-crab/` — NIXPC-only Steam unlock stack: SLSsteam
-      injection, CloudRedirect and its single staged hook, ACCELA, SteaMidra,
-      and the optional Millennium/LuaTools stacks — upstream's module files
-      imported with two import-time corrections (see the `nix-crab` bullet in
+    - `modules/features/nix-crab/` — NIXPC-only Steam stack: upstream
+      `DarkReaperBoy/steamlauncher`'s one `programs.nix-crab.*` module (SLSsteam
+      through `LD_AUDIT`), nix-crab as the sole owner of `programs.steam`, and
+      every config-owning option left off (see the `nix-crab` bullet in
       `modules/features/AGENTS.md`)
     - `modules/features/omp/` — Oh My Pi overlay, HM wrapping, managed-skills,
       agent definitions, plugins, `~/.omp` → `modules/features/omp/AGENTS.md`

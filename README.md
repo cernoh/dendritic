@@ -67,6 +67,7 @@ export `flake.homeManagerModules.<name>`; host presets and the HM glue wire them
 | `niri` | Niri compositor + session on ASAHI, live-editable `config.kdl` |
 | `nautilus` | Nautilus file manager (replaces Thunar) plus gvfs, and the default handler for `inode/directory`. Enabled by the `desktop` bundle |
 | `nixpc-desktop` | NIXPC desktop application suite (browsers, media, utilities) |
+| `nix-crab` | **NIXPC only.** Declarative Steam via [nix-crab](https://github.com/DarkReaperBoy/steamlauncher) (the maintained continuation of ItszFinn/nix-crab), now one flat `programs.nix-crab.*` block: SLSsteam injected into the Steam package through `LD_AUDIT`, proton-ge as a compat tool, protontricks, plus `protonup-qt`. No home-manager — user files, where any are enabled, are written by activation snippets. nix-crab is the sole owner of `programs.steam` (it replaced the deleted `steam` feature), and every option that would let Nix own a tool's config file — `slssteam.manageConfig`, steam-config-nix per-game writes, ACCELA's seeded config — is off |
 | `noctalia` | Noctalia desktop shell v5 (bars, panels, launcher, lock screen); settings are per-host. Includes the `cernoh/terminal` panel plugin and its `ghostty-term` helper (libghostty-vt) |
 | `noctalia-greeter` | greetd login UI matching Noctalia; each host picks `--session <compositor>` inline |
 | `nushell` | nushell as secondary interactive shell, incl. `nixpc-rebuild` / `asahi-rebuild` helpers |
@@ -81,7 +82,6 @@ export `flake.homeManagerModules.<name>`; host presets and the HM glue wire them
 | `programming` | Dev environment: git, direnv, tmux, zellij, gh, editors' companions |
 | `retrosmart-cursor` | Retrosmart `mac-ish` cursor theme, recolored with the sepia palette (`outline` = `text`, `fill` = `base`); built from a pinned source tree and set as the pointer cursor on both hosts |
 | `scheme` | The flake-wide sepia palette: roles, base16, ANSI, the Noctalia palette document, the greeter palette, the omp theme, and the host wallpaper. Every themed feature nix renders itself reads this; GTK, Qt, MangoWM and the terminal are the exception and follow the Dux shell's runtime palette |
-| `steam` | `programs.steam` + protontricks + compat packages, plus `protonup-qt` in `environment.systemPackages` |
 | `stylix` | Loaded but deliberately not colouring GTK or Qt: both targets are off because the Dux shell's dynamic theming owns `~/.config/gtk-{3,4}.0/gtk.css` and the qt6ct colours. What remains is the non-colour scaffolding — HM's `gtk` options (theme, GTK4 mirror, stylix fonts) and a `qt` module pointed at `qt6ct`. Enabled by the `desktop` bundle |
 | `usb-automount` | udev-triggered USB mounting under `/run/media/<user>` with mount/unmount notifications |
 | `vesktop` | [Vesktop](https://github.com/Vencord/Vesktop) — Discord client with Vencord built in (HM `programs.vesktop`), on both hosts. Declared settings merge into user-owned files (`mutableSettings`), because Vesktop and Vencord rewrite them at runtime; the sepia Discord theme ships as a theme file rather than QuickCSS, and both the theme and the splash colors read `self.scheme` |

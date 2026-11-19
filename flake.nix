@@ -147,38 +147,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-crab = {
-      url = "github:ItszFinn/nix-crab";
-
+      url = "github:DarkReaperBoy/steamlauncher";
       inputs.nixpkgs.follows = "nixpkgs";
-      # Upstream pins these two at github:Selectively11/… , whose
-      # account is gone (404 for the release assets, the CLI and the
-      # gh-pages flatpakrepo). crghofficial/cloudredirect is the live
-      # continuation of the same project — same C++ sources, same
-      # org.cloudredirect.CloudRedirect app id, Linux `cloud_redirect.so`
-      # + `cloud_redirect_cli` + flatpak repo — and the only place the
-      # assets still exist, so nix-crab's inputs follow ours instead.
-      # The modules are upstream's too; `features/nix-crab/default.nix`
-      # fixes their `pkgs` and flatpakrepo defects at import time, because
-      # the flatpakrepo URL is hardcoded inside modules/home.nix rather
-      # than taken from this input. See the `nix-crab` bullet in
-      # modules/features/AGENTS.md.
-      inputs.cloudredirect.follows = "cloudredirect";
-      inputs.cloudredirect-cli.follows = "cloudredirect-cli";
-    };
-    # CloudRedirect assets for modules/features/nix-crab (NIXPC only).
-    # `type = file`, so the release assets are pinned by narHash in
-    # flake.lock; bump the tag here and re-lock — the URLs are
-    # versioned on purpose (upstream's `releases/latest` form breaks
-    # the lock's narHash on every upstream release).
-    cloudredirect = {
-      type = "file";
-      url = "https://github.com/crghofficial/cloudredirect/releases/download/v2.6.5/cloud_redirect.so";
-      flake = false;
-    };
-    cloudredirect-cli = {
-      type = "file";
-      url = "https://github.com/crghofficial/cloudredirect/releases/download/v2.6.5/cloud_redirect_cli";
-      flake = false;
     };
     assella = {
       url = "github:KeksNino/ASSella-nix";
