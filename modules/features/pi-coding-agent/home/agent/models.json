@@ -290,6 +290,16 @@
           "compat": {
             "supportsLongCacheRetention": false
           }
+        },
+        "tencent/hy4": {
+          "compat": {
+            "supportsLongCacheRetention": false
+          }
+        },
+        "tencent/hy4-flash": {
+          "compat": {
+            "supportsLongCacheRetention": false
+          }
         }
       }
     },

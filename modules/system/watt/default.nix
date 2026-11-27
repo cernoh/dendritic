@@ -178,6 +178,9 @@
       hardware.bluetooth.powerOnBoot = lib.mkDefault false;
 
       # Lid / sleep behaviour tuned for a laptop.
+      # Closing the lid (on battery or on external power), tapping the power
+      # key, and hitting the idle timer must all suspend — never "ignore".
+      # "ignore" here was the regression that made lid-close sleep stop working.
       services.logind.settings.Login = {
         HandleLidSwitch = "suspend-then-hibernate";
         HandleLidSwitchExternalPower = "suspend";
