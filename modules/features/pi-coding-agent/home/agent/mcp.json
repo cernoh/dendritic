@@ -10,6 +10,19 @@
         "mcp"
       ],
       "description": "Tersio agent usage: stats, sessions, activity, host wiring, session modes, Headroom savings"
+    },
+    "xerj": {
+      "command": "/home/davr/.local/bin/xerj",
+      "args": [
+        "mcp"
+      ],
+      "description": "XERJ local code index: project corpus (wfa) + reference corpora (wfm-peers, duckdb-rs, axum) — def/search/code_search with file:line citations"
+    },
+    "browse": {
+      "command": "/home/davr/.local/bin/browse",
+      "args": [
+        "mcp"
+      ]
     }
   }
 }
