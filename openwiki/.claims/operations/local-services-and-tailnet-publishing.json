@@ -1,0 +1,200 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f991b497dd6da686b5497787cef2e4a4bf82e1e11037024bd7026fb562124b0c",
+  "claims": [
+    {
+      "id": "claim_62f39f918aec40339103592367c3d504",
+      "statement": "The NIXPC user-service layer occupies distinct loopback and tailnet port pairs: headroom-proxy on 8788 with no tailnet port, pi-titler on 8080, herdr-web on 7930 published at 17930, herdr-web-ui on 7317 published at 17317, and wayfinder-dashboard on 8787 published at 18787.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/herdr-web-ui/default.nix#L220-L220",
+          "version": "repo-lines-v1:sha256:df5164ea84d2359f54b016de48c55fafda04634bc83e621bee8d62fa2b4fabd7:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGY1MTY0ZWE4NGQyMzU5ZjU0YjAxNmRlNDhjNTVmYWZkYTA0NjM0YmM4M2U2MjFiZWU4ZDYyZmEyYjRmYWJkNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGY1MTY0ZWE4NGQyMzU5ZjU0YjAxNmRlNDhjNTVmYWZkYTA0NjM0YmM4M2U2MjFiZWU4ZDYyZmEyYjRmYWJkNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWFmOTUyOTg2OTEyNjUzYzI1ZWM3ZTM2YTE5MDgwNTVlZGM5MjI3YjIzZjlhZmRjMGZkMWEyNDkxODRkMWU1ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTljNmZkN2I4NDI0NjUwZDJlYWYxMjIzZDBjOWMwYjI2NzQzNmU3M2EwZjk5YzE0ZjQwODc4NTkxNGQxMzVmMyJ9"
+        },
+        {
+          "resource": "repo://modules/features/herdr-web-ui/default.nix#L90-L92",
+          "version": "repo-lines-v1:sha256:75c1173cd2366aa499e95f1698d58cb41c93be711b775f5ba5969cd29b4c7ba8:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTEwNTQyNzI2YTA1MzI5Yjg4ODE1YTJkZDI1MjY1YTI3NzdlMDQzODZkOTdkMzY0Yzc1OGJkOGQxOWJmZGFmZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTRiNTYwMWNlN2UyMDQ5ZGNhYWI3OGVmMjgzNGY1NTdhNWZhZTgyZWYzYmQ1ZjJmZDE2YTllZWY5Y2EzZDY5NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGNkZjhjNmVhNDJiNWMwMGI2NDQ1MjVhMDYwODc3NmVlYWQyZTIxY2JhMTdjZjE0Mzg5ZjgzMDU4MzIwYzlkZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGEwMDQwNjY1ZDg3MDc1MjkwMjYzY2U1NDAxYzQwYWZkYWVhZTg2MTlhODEyMjIzNDQyZTkzN2FiZGViYzBjNyJ9"
+        },
+        {
+          "resource": "repo://modules/features/herdr-web/default.nix#L196-L196",
+          "version": "repo-lines-v1:sha256:6bf3221bd01c3084bd45ef8ff036620ae78f289f5bd9672090b20ef795e242cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmJmMzIyMWJkMDFjMzA4NGJkNDVlZjhmZjAzNjYyMGFlNzhmMjg5ZjViZDk2NzIwOTBiMjBlZjc5NWUyNDJjZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmJmMzIyMWJkMDFjMzA4NGJkNDVlZjhmZjAzNjYyMGFlNzhmMjg5ZjViZDk2NzIwOTBiMjBlZjc5NWUyNDJjZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWFmOTUyOTg2OTEyNjUzYzI1ZWM3ZTM2YTE5MDgwNTVlZGM5MjI3YjIzZjlhZmRjMGZkMWEyNDkxODRkMWU1ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjU1Mjc5OTY4ZmQ5YmFkNzFiZmUyM2FiN2Y5YTNmODEwYmMyN2RmMmJkNTYyZWIzODIzN2RhMTNhZTU0MDA2OCJ9"
+        },
+        {
+          "resource": "repo://modules/features/herdr-web/default.nix#L96-L99",
+          "version": "repo-lines-v1:sha256:cd157bb1b1dcbd890862f376d9143b054c55c97ff0ff7766f1ec931504c493ab:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTM5OWUzMWYxNTY2ZjYxY2VkNmVlMWExNThjNGRhNTYyNWVmYjM1ZmEwMmU4ZGMxYWViMWUwZjVkYjdmOTlhOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDhiZTAyYTA0MzI2YThhYmM3NTM0NmU1YmJiMWM4NTkwZGUzZjQyMDNhMjY3ZWJhNjZkNTk0OWRkODVjYTY4NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzgyYmU2ZjFmNmQ2YzEwMWVkNjIxMzNmYTA5MDU0NDAyNmNmNzZiYTY2MzMxYWI1ZDk2OTQwMTdhMGI0ZTQ0NiJ9"
+        },
+        {
+          "resource": "repo://modules/features/wayfinder-dashboard/default.nix#L72-L85",
+          "version": "repo-lines-v1:sha256:0988073374f8a0a597f4a4135fc20631b93c33d2ae46adacb6b2023ba689fc63:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI5MDg1NjNhODYyNjAzM2UzYTJhNmUwMjkyNjFlMjg5NWQ4NTNjNTlkMzFlNTZkMmJkMTExNTRmNzE0NDcyYTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUzNGYwMTk3NGU3NDUxMDYzMzEyYTk0ZGFmZWU2ZDNmM2ZiN2M5ZTc3ZGY3NjA2YjAwYmUwYjFhZmNlZjRhNDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRkMzllMDg4YWZmYTJiMTE4YjFlNjJjYmU2ZDU2NWU5OTNlMGNlYTdhYjU4NGY2NTI4MmJmMTIzZTZlYjQwZTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYzMWVjNDQzNWY4ZWMyZjUxMWM2ZDU0YmU4YmIxZTdmZjA3MDc4ZWY5YjcwNjliOWM2YzM0MWNmZjM2YjNkNjIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7ecfd2dd28734712819918fd602884e1",
+      "statement": "Every unit declares its own Service.Environment PATH through lib.makeBinPath, because systemd's compiled-in search path contains none of the binaries these services run; headroom-proxy additionally names gnugrep and gnused because its repair script greps and seds venv metadata and grep and sed are separate nixpkgs from coreutils.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/herdr-web/default.nix#L126-L150",
+          "version": "repo-lines-v1:sha256:48f8aca6dac913a2ac1d31d0f9e9c36c50c556a02e28b89c6a1c801cbe250528:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY3NjEwMjRkMTYwNDllYjUwMWE4N2NkMTU5ZDljNWI0YzIyZTM4OWUzMzEyMTQzMWVlNDkwZDZmYTY1OWQzOGIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyOTQwYThiOGM0ZDFhNWY1NTY5YmNjOWFkOGZmYWFjODkxNTZjZTE2MWM3YTBlNTY2NWRhNDIyYzVkMjY4MDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU4MmFkZTllZWQ1YWI2MWVmZWFhZjhjYTNlYjAyZjhiNmE5NTVlNzMzZTI2NDBkNzkxMzU0MzY3ZTAzM2UwNmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjYWY0ZTE0MjI4MjQ2YTBlODdlNTk1ZWQ2YzhlNWJmNDdmNDE5M2ZjYWE0YjAxZDdiNGFhYmNiY2EwYjllNDUifQ"
+        },
+        {
+          "resource": "repo://modules/features/pi-coding-agent/_headroom-proxy.nix#L186-L199",
+          "version": "repo-lines-v1:sha256:21a80acfbc9a4739d41804a95d1c653fe19a1723e6cc10056972e748fb9f4f2c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU4ZDIwMDljMzE3YWE4OTdmNjVlNDFhM2JlY2I2MWI1YzMxZjA5Zjg0YTMxYWViNGZkZDc3MTRjOGNjZWE1MzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0M2Y1MDc2ZWEzYzA0M2EzMmFkMzFhOTNiMTM4YWM0YWQ4NTNiOGFjNzk5NmIwMjU5NmIzODFlYWYwOTAyZDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3ZDQyODJkZDg1YzE4ZDg5OTQzOWE1NjNjZTE0ZmI5ZTlmMWVmMGEzMTdmNGNjYmNmNGUyM2MxNDBkMjI1YWMifQ"
+        },
+        {
+          "resource": "repo://modules/features/wayfinder-dashboard/default.nix#L111-L128",
+          "version": "repo-lines-v1:sha256:d690ff2c1f9e251cf7ac5289ab5e952390873d74120f3fdd2fda58d67a0f30cf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFjY2ZhN2IxYTUzOTg2NGMwNTQzMmVmZGZkNGFiYzRjYTI3YTJhYzUzNDc1NWEwNDE0MTU5ZmQ2NmNiNWNmZTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1Y2RlZjgwODVhZTc0YWI2MzZkNjQ1OWY1YzZkNWZiZmIwZGIyNjRmMWIwZDc1YmFjNTE5YzliM2Y2NzE3YWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgxZWZhMzVkMjdkNWM4YzFhZmZhMzQzNTI0Y2MxNmRhYmFlNjg5NTA2YzgwYmEzYjBjMDE1MmIwODk1YWMyZjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhYzYxOTE0MWY0MWIxMjA3MzI0MWRmM2E0ZGE2OTA3YjMzMTQyMzQ2NzNmODI2Mzc3ODc0MjJlZmQ5NTQzN2QifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_13f61d8c0fa44097b73e86905d97d73f",
+      "statement": "A published service declares services.<name>.tailscaleServe on its NixOS module and reads bind and port back from the Home Manager service, so the proxy target cannot drift from the listener, and the unit is a oneshot with RemainAfterExit whose ExecStop turns off only that port.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/herdr-web/default.nix#L167-L210",
+          "version": "repo-lines-v1:sha256:febbfc394d64c5b9f68ec17c0b21e57a176e42d51954e9cc8a961f48b4c66eba:eyJzZWxlY3RlZExpbmVDb3VudCI6NDQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1ODU2Nzg2NWNmZjcyNzQyYzlhMTU0MzVjOTk4ZWIyNDYxMWVjYWM1MDBjODMzNTU4ZWU2NmE5ZTNlODcxNjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2ZDhiMzJlYjQ1ZTA3ZDI5MGNiNzAzYTc3MjQyYTM1MjdjNjE1MzNmOGNkOGFjZWQ2NTIxZDdkZTVjMjhhODEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5NzU1Nzc5MGUwYjdkNTk3MDhiYWQzNzVjMjA1MjE2NzhkNTI4M2M3YmY2ZDk0ZTkwMTY1ZTg2MzNiMDE1ZWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZhNDc2MDZmOGEzYzY1MDQ2NWIxYWVkNzI0OTBmNDIzYTMzZTYxNGMxNzk3MjJiNDI3NDVjZWVlMzk1ZDRkOTkifQ"
+        },
+        {
+          "resource": "repo://modules/features/wayfinder-dashboard/default.nix#L148-L190",
+          "version": "repo-lines-v1:sha256:37e5036d6d975210eee0b6fb6682aed45b8b79aa41b23058598032b316618334:eyJzZWxlY3RlZExpbmVDb3VudCI6NDMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2MTMyZTdhZTI1MDQ3N2VkMGY5ZTNkN2Y2NjNiZGZmOTRmOWNmYTZlZGRkNjMyYzNmN2MyOTE4YWYwNzg1MjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlMzNkYzczMWU3ZDA3YjFmMGMwNWNmZWJkN2UxOTIyMDIzZTYwNzdiYzBhZTdiYTMwMTQ4ZjUwODMzYTI1YTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmYTY3OTNjMDM2YzYxMGQyNmVhNjJhOTFiMDkzZDgzNTM2MzQxZGU3NzE2ZTIyYjhkYTIwZWE4ZGUzN2VkZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1Yzk3NzBlMjQ3M2Y1ZDNmYjlhODlmYWNiM2NjMzllYWYwODYwYjI2NmM4MTg5ZjY1NTg4ZWQ1YjU0MmM0ZDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dafef4c412f14082a35c28d7c11025cd",
+      "statement": "The tailnet publishing unit has TimeoutStartSec 45s and RestartSec 60 with Restart on-failure, so while the tailnet owner has not yet enabled Serve in a browser the oneshot gives up and retries, turning active on its own after that step.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/herdr-web/default.nix#L216-L235",
+          "version": "repo-lines-v1:sha256:ebae8b317bbd26529a98d7bac9e0b6b34dc48b5e7885360b538f275a26c5a3a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3ZWM3ZThkOGZkMDFhNTg0N2U0ZTk1NWRkYWNjMDlmMDMzYjVjM2RkMGY5MjQ2ZjRiZjY3ZTE5NDY5MDhhODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM1Y2RlZjgwODVhZTc0YWI2MzZkNjQ1OWY1YzZkNWZiZmIwZGIyNjRmMWIwZDc1YmFjNTE5YzliM2Y2NzE3YWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZkMzhlZjBhNDkzYzU4ZDRlMWM2MGMxYjgxNDQ4NmZjZTRiNzI1Mjc3MjNhYjA1NGU1MDg5YTNmNWI4MzRmOWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg2NThiYjMzZWZjYTRmZjRkYWU4ZGJhYmRmMjFiZTdiYTE4Zjc4OTcxODJlNjUzNjMxYzU3Nzc0ZjllODQwODQifQ"
+        },
+        {
+          "resource": "repo://modules/features/wayfinder-dashboard/default.nix#L176-L190",
+          "version": "repo-lines-v1:sha256:265645ddb56477fcf38bb52c386f68998a3048ce3be4327aadf63c0483f858bd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiODVkYzk2M2IzYjNmZWJhZWVjNjg0NDc3MTBkNmYyY2QzOGY3NzU3Mzk0YzMxMmYyMjdlM2I5NTM4NzIzNzUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlMzNkYzczMWU3ZDA3YjFmMGMwNWNmZWJkN2UxOTIyMDIzZTYwNzdiYzBhZTdiYTMwMTQ4ZjUwODMzYTI1YTkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFkNTljZjIxZDRhN2NlNThkODk3ZDgyMjkxOGRiZTdiMzlhZTc4YTFjMmRlYWNlYTczYmVlNTc1NmJkZThhYzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1Yzk3NzBlMjQ3M2Y1ZDNmYjlhODlmYWNiM2NjMzllYWYwODYwYjI2NmM4MTg5ZjY1NTg4ZWQ1YjU0MmM0ZDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7591246a84d94c49a412f403b9df523b",
+      "statement": "Each publishing module asserts services.tailscale.enable only when its tailscaleServe option is enabled, gated with lib.optionals, so importing the module alone does not demand Tailscale on that host.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/herdr-web/default.nix#L237-L245",
+          "version": "repo-lines-v1:sha256:07d0ad18b22137705af06f354236787c14950461aebe992bf689752a60f46d14:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTQ0ZTU3MTVmODJmMDQ2ZmQ5ODA3ZGZmMjdkODA0ZjY5ZWRiZDk2MmRmMTY0NzI4YTE0YWEyY2Y2ZTMzY2I1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmUzM2RjNzMxZTdkMDdiMWYwYzA1Y2ZlYmQ3ZTE5MjIwMjNlNjA3N2JjMGFlN2JhMzAxNDhmNTA4MzNhMjVhOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWZjNTZjZTgwM2M3YTU0YjdjZTUxZDU2Y2MwMzgwMWZiYTc3NjE4NjZkYTE5YzUxOTA5OGMwYTA3NTEzYjUwNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTVjOTc3MGUyNDczZjVkM2ZiOWE4OWZhY2IzY2MzOWVhZjA4NjBiMjY2YzgxODlmNjU1ODhlZDViNTQyYzRkNyJ9"
+        },
+        {
+          "resource": "repo://modules/features/wayfinder-dashboard/default.nix#L166-L174",
+          "version": "repo-lines-v1:sha256:486a6a8f08a765db3867b8fda9a483492902fe18d65d5d2391e00dc1e07bcc24:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQ5N2FiMThmYjY1YjIxMTAwZjA2ODE4ODZiNjUzNzI3ODcyYzZmYmU2NjliZWRhYTU2NDdhMjMxNGMxZjU2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODY5NmYxMTM5NWRhZjZiNzc2MDA4ODFiOWM4OGY4ZjllZmIyYjBjMjIyZDM3MmM5Yzk5ODRjOWQzY2RjNDM1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2UxNTNiNTE4NzMzYWVhNzQ3ZWJkNGU4ZTRhZTlmNjA0OTMxMTIwMGQ2NTlmZTU1ZmJkZmE3MzVkZTgyYTk0MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzYwNTdkZmYzZDJlN2JjZmUwZjg2MGJlZTc2NmU1OTE5NDM2Njc2MDBiN2ZjZWM4ODUwYzVkMjY1ZmI3OWVlZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c825042d83d4484096277822e099adcf",
+      "statement": "headroom-proxy is a uv tool rather than a Nix package, and models.json routes the opencode-go provider at http://127.0.0.1:8788/v1, so Nix owns only the two things that break: the venv interpreter symlink and the process.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-coding-agent/_headroom-proxy.nix#L1-L20",
+          "version": "repo-lines-v1:sha256:baf46777de3dc3a0096d748ada01da51d59cc3b403aa5b7d5b156e930e5b87af:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxODMxNDJhNWU4YThlODNjYTA5NzUzNTZhMjNiZmQ3NjhjODA2MmM0ZjY4OTUwZmI5MjE4YTBiNDJmM2IzNjUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyYzQ4NThlMjJjYzJjOTY3YjQyMTUwZmE1NTA1NjJhMmM4MzljMmNlYmNhYWI5MWNhYmRmNmY0ZGEwMjAwMjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE5OTVmMzFiZmYzZjZjYWRlZTU1OTdlMzQ4ODYxZWJmYjQwNDUwOGM5NTZkZWY2OWIzZWM4MWU2M2M1ODEyNjEifQ"
+        },
+        {
+          "resource": "repo://modules/features/pi-coding-agent/home/agent/models.json#L338-L340",
+          "version": "repo-lines-v1:sha256:9630790d6e4fdb027832099a42695036cc4e6be3d682e982d24b644fcf28633b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzU5OGMzNmYzMzI5Y2JkNGU2OWE5NWY3YzBkNDRiYTYzNTExNzIxNTU3MjI4ZDY5OGRjYTc0ZmQyNGYzODU4OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDNkNjIwYjg1ZTBjMzk3NDgzNTM2OTZhNDI0YjU2ZTBmNGJhODZjMzNmZDRmNDZhMzk5NDI2YzUzZDJlMTc5YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODQ2ZWQ2YWNmNWY2OTFkYWVkYmYxNzZkMzJlMDJmOGI1MjI2ODFmZjE3YzlkNjcwOTgzNjVhMzE3NTI2ZjU2NiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjg5NjZhOTYxMTNhNTAwMDk4NTk3YjhmMmRjMjM2NGIzODZmOWEzNDFhY2I4MTcyNzgzNDIwYzJlMjhlZWMxNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_33a477957e1045a5a27f4021cae4fa6a",
+      "statement": "The repair script relinks the venv's python, python3 and python3.13 to pkgs.python313, refreshes home and version_info in pyvenv.cfg and the python line in uv-receipt.toml, and restores the ~/.local/bin launcher, running on every activation and again as ExecStartPre.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-coding-agent/_headroom-proxy.nix#L156-L160",
+          "version": "repo-lines-v1:sha256:5a54a90a96a895c32d7f9565a3774aa7062c4b9edcd404f4288defc3d236db8a:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzk5YmY3Y2UxYmUyN2NjMjgyZGZmOTlmYjMyZTM2N2JkOTU0N2I2YzNlYzY2Zjk0MGY3YjM4ZjdmMzY3YjhjYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWM3MjQzMTU1M2I3ODY5ZmNhYzc1YTRjMTBmYmRhYTA2Y2MzN2ZhNzE2OTBmMDg5NzY0MjgxZTA4NjM5NDljZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjgwOThkNTYxNzZhYjkzYTg5ZjgyNDEwODM5ZWJhMzI5ZWQ5NjkzZTVmNGMyMjZjMDg2MWE4ZDUyOWE4YjVhMCJ9"
+        },
+        {
+          "resource": "repo://modules/features/pi-coding-agent/_headroom-proxy.nix#L175-L175",
+          "version": "repo-lines-v1:sha256:9962d9f82db9095d419959d75a208bd5e13ca990d94b35804630578679206935:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTk2MmQ5ZjgyZGI5MDk1ZDQxOTk1OWQ3NWEyMDhiZDVlMTNjYTk5MGQ5NGIzNTgwNDYzMDU3ODY3OTIwNjkzNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTk2MmQ5ZjgyZGI5MDk1ZDQxOTk1OWQ3NWEyMDhiZDVlMTNjYTk5MGQ5NGIzNTgwNDYzMDU3ODY3OTIwNjkzNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjYzMzI1Mzg5YmU2MTMwNmNiODA1NWEzNDQwMWFkODdiM2RjY2I3ZTQyNjU3YjdlODE4YTY2NDY5ZjRkZGEwYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDdkN2I5NmM5ZjYwZmIzYTIyNTI2MDg0ZTVlMGYyNGRmNjI1NjZlMjRjOTg1MjVjYWM3Y2MxNGIzNThhYzEyYSJ9"
+        },
+        {
+          "resource": "repo://modules/features/pi-coding-agent/_headroom-proxy.nix#L52-L90",
+          "version": "repo-lines-v1:sha256:a7ddff5459b36f50267829618fb3a3accb6976664737acc4bdc7995beaeca7b3:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRmMGE0NTBkMDkzYmQ5NTBhM2FiY2ZkN2FlZDU3Yjc4MTFjYThmMmIzYWQwMzkyZTVmNzhiZWEwNzYzY2NiODMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU1YzQwZjJjYTAxZTZmM2MzN2M0M2VlMWQ0N2M1ZTUzMTJlYmZkYTgyNjEwMDVhZDNlNGUxOGY2ZjQxNWY0NGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwNDM1YjhlYTFkN2U2OWI3ODU1ZTM5Y2RkNDFkY2FlNTNjMjZjNjQ5MzI2NGE2MzljNmUwNGQ0MjAwOGM3NjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_969f5ff4ee8547f4b8212ed386584517",
+      "statement": "The unit owns the port from default.target with Restart always and StartLimitIntervalSec 0, and it gates on ConditionPathExists over the tool's real bin/headroom rather than the ~/.local/bin link, so a missing launcher is repaired instead of gating the service off and a host without the uv install never starts it.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-coding-agent/_headroom-proxy.nix#L166-L177",
+          "version": "repo-lines-v1:sha256:ae5e33db4ee917e3f238c74995aea9a11b8d98a5a8e5fce2bd0883a3a08313be:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3NTg0ZTlmODJjYWQzNDBhZmRjNzlmMGM2MWExNzdkZWExNThlMzhjNTEwY2E4NjlkNjVmNTVkOGVmMGY1NjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjZDE4NTQ5ZDRjMTcxMWQ4ZmJiNWJkM2QwYWQ5ZmVkNDIwYjBiYjQxY2VhMDI4ODk0YTI0MWY1MjRiMDIxN2IiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0YTNkM2VhYzA1NDkzZTdhNjNlOWEwY2MxNDExYzc3ZTM5NzY1OTc2NjUzNzlmMzk1MzM3ZGFkYmI4NjkyODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjMjgyYjFiY2VjYjE2NzFiNzdjM2QzZTQwOGRjOWRlMTNhYzM1YmU3ZmIxOTY0ODFiZjkyMTE0ZjdkYWY2ODEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c03c982e92f04f84ba92960568fc3cef",
+      "statement": "HEADROOM_BACKEND must never be set in the unit because openai selects Headroom's LiteLLM path, which leaves for api.openai.com and reports a misleading Incorrect API key instead of proxying the configured gateway.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-coding-agent/_headroom-proxy.nix#L180-L186",
+          "version": "repo-lines-v1:sha256:2a18ca46ff85b64fb89c4a0c180e0a88077e9d4657d7ff5603cf666a820b37d3:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjY2Nzc0ZDE4OTY3MTEzY2FkZjZhZGE5YTFjYTE4N2U3NjgyNGY2YzE0OWMxNTc4MzE1NTM1Y2IwMzZhY2NhZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNThkMjAwOWMzMTdhYTg5N2Y2NWU0MWEzYmVjYjYxYjVjMzFmMDlmODRhMzFhZWI0ZmRkNzcxNGM4Y2NlYTUzNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDFlM2I3MGYzMzYzMjk3ODE0ZjZjZmIxODhiODI5N2ZlNDA1NzQxNmVhOGMwYjQ4MWQ1NDhmNDI2MWZkZjgwYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiY2Y3YzYyNGViZjIwNmQzMzdkYTQ0N2E2YWNjZWZmN2Y4NTM2MGEzMzcxYzNiYjg0OTE0ZTUxMTliMTg1MWQ5NiJ9"
+        },
+        {
+          "resource": "repo://modules/features/pi-coding-agent/_headroom-proxy.nix#L29-L31",
+          "version": "repo-lines-v1:sha256:50cf3c2ca1dbdff5c427f4f9b39b5d09303baeaafe17fdffb1294bce210f405a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjcwNjI2NTA2OTU4NTc5OTExMzBiMTExMTVjNmRjMTY4MzFkNTlmY2Q0Y2UwMjk2MTU4YjE4MDg3NDI4MzRjNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWNlZjQ0ZGY0ZjEzMTFmODAzMzY2YjFkMjE1MmRhM2E4OTJjN2JiMDBiMjUwYjYwOGY3Y2I1MWE0Y2VmNjMxNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODNmZjkxNWU5MjY0MGVlYmVlNzM2YmQzMTZhZGVjZTU0ODY1OGFmMTMzMDZhMWYxNWU1ZDgyZDIyNTZhMGM3OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjNmZDg1OTdiYTQxY2VhMGY4ZmZiNzg4NTVjZWFiNmFlN2NmNGE4ZjI4Y2NjM2Q1ZjdiODU5ZjYyMmM5MmJiZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_88b1571bf5344f189b674c4968ab3feb",
+      "statement": "The manifest at ~/.headroom/deploy/pi-8788/manifest.json remains the source of truth for proxy flags: the wrapper strips --host and --port, appends --openai-api-url from base_env.OPENAI_TARGET_API_URL when absent, and falls back to --disable-kompress with the documented gateway when the manifest is missing or partial.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-coding-agent/_headroom-proxy.nix#L130-L154",
+          "version": "repo-lines-v1:sha256:ff49372e248ec3b730f7ead4ba8c41d3001333f508cf8f3a9494b0334db53d1d:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc5OWJmN2NlMWJlMjdjYzI4MmRmZjk5ZmIzMmUzNjdiZDk1NDdiNmMzZWM2NmY5NDBmN2IzOGY3ZjM2N2I4Y2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNkY2JjMDNkOTM5Mzk5NjA0NzBkZDdmMmIzZDllYjBjMGJkN2EwOTViYzk5YWUzMDFjZjQxZjRlYWNjMGJkNzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzOWY1OGQ4OTU3NDYyZTI5NWJhM2Y4NmY3MWU1ZGFlNWVmY2M2NmRhMTYxZjE1YjQwNGI3Yzc1OGZlMjY4NjgifQ"
+        },
+        {
+          "resource": "repo://modules/features/pi-coding-agent/_headroom-proxy.nix#L92-L128",
+          "version": "repo-lines-v1:sha256:341228959cfaa10cf8904d775374061df42277710837ccda2fd8193d98a0f65b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzNjQ2NTY4YmYyYmJhOGFiNmEzMWMxZmFjMzgyYzEyNTZhZjFkYzBiYTkzM2FlNDUzNmQ1NzI2OTMwZTdhY2YiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFkZDJjOTI5YTcwNGYwZjY5M2I4YzJkYTA5MmViMTE3NzNiNTBjNWIwZjM2OGU3YzlkOWQ1ZWRjMmUwNzFlODgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJlMzI3OTdjOGI0MWQ3M2Y1YmM4ZWM5YzBlZTE4ZGNhMjg1NTEwMTE0NjY1NGJmMzcxZWNlYjYxNmU2ZDE5NWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQyNzg2MmZjYzkzNTAwNGU3ZWUxZDMzYTI0NzA4MGUzOWZlZDBmM2E1MDIzZDVjMzE5MGY2NmNjYjc4ZjliOGIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_822862b092a042e58e2d50b6b6921586",
+      "statement": "A proxy already listening on 8788 is not fought: the runner polls /readyz every five seconds and only then takes the bind, so a session's on-demand start beating the unit does not cause an address-in-use flap.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-coding-agent/_headroom-proxy.nix#L147-L153",
+          "version": "repo-lines-v1:sha256:a0dc34f05d7583a904ea4a13aaa50349d95d566b97d8bab58464e0790ad7e987:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQ0OTViMDYxYWRhOWY4ZGRhYzBmNTNkZTMzZGU5NGUxNDM0YzdkODQyMjcyNjczZDhmMGU1ZWQ2YjIyNmQ5MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGZlMmNkMGRlMzNiOGMyNmE1OWNlMTU3MzVhNzRkNDYzZTIzOTgyMWY1MTJiMTY0NmZmOTljZmY2YWU0ZjkyYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzAxMGNhNTlkNzc3ZmQzODJjOGU0Y2IyMzk1MjJlZGU0ZmM0NjgwMGNhMDdhY2YzOTYxYzgxY2M4MDQ2Yjg1YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDU2ZWRhYmYyNzhkYjBlYmUyZGUxNmU0NzA4Y2ZkMDk4N2U5OTg2ZjFmYjdkZDk4MTUzZjkxNDFkZWI2Njc5ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_47baad71cb2c4659a13e28c4f0052fff",
+      "statement": "A dead proxy looks like a dead agent: because models.json still routes opencode-go at 8788, a missing proxy fails every pi and pi-bolt request with connection refused, so /readyz and systemctl --user status headroom-proxy are the first checks; the port extension sets TERSIO_HEADROOM_PROXY_URL and HEADROOM_PORT inside Pi rather than in fish config so omp is not routed.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-coding-agent/home/agent/AGENTS.md#L437-L446",
+          "version": "repo-lines-v1:sha256:1cafadf1cad4dfec4b9f9603f723463ce8a4a8f5c751f6307825b695372e2f52:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFhY2EyNzU3NWY3OTMxNTJmYjdhY2Q5MjFiNmFkZTE0NzFlNmRmNTY1ZWI1ZTI5Njg5OWYzOWUwYjEyZTc4NWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyMzU1ZmIzMTM0OWExNjIzYThhYmFkNWY4NTkzMDhkNjMyNWQ5OGI5YmE0OGNlZDNmNDRmY2I3MGU3ZDNmZmQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQwNDBmYzdjZDgwYjU1OWEzMmFhMzAyNTFhMThjZGUwNjQ2MjEwYzU2ZWI2M2Q0MjU1ODYwODEzMjIwMDc3NTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExMGZkZjVjMWM4NWJhNjE1ZTJkZjlmMzU5N2YwMTRiOGM4ZmY0NDNjMzViMGNkZmE2ZTNjZTkwNmMwM2I4OGQifQ"
+        },
+        {
+          "resource": "repo://modules/features/pi-coding-agent/home/agent/extensions/headroom-proxy-port.ts",
+          "version": "repo-file-v1:sha256:afe5c461ebfeb4a7ae7bb684b29e05852d4ebbee06936f874367b5ef3ad265a3"
+        }
+      ]
+    },
+    {
+      "id": "claim_10ab0dd5fd9f4941aefec8e285235f2e",
+      "statement": "Tailscale itself is enabled through services.tailscale.enable defaulted to true by the shared system module, and authentication is interactive with one sudo tailscale up per machine.",
+      "evidence": [
+        {
+          "resource": "repo://modules/system/tailscale/default.nix#L9-L16",
+          "version": "repo-lines-v1:sha256:3f48eff3a82438d4911dcff383a3af0d3f40c2cf1adc4db49ae3e873e01b74e1:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2FjOTdlZTQzMWVhMGNkOTYyZGUwMTFmNjViZjU5MDhjMThhYTA3ZTQwMzk5YzIzMGFiMWVhYzZjZTlmYjg0YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQ5ZTEyNTQ2NDI1NTc2ZDNkZWFlOGM5YjlkYmYxMjhkNWQ2ZGRhZjVkN2ZlODU3OTM0OTI3ZGVmZmEzYjlkZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzMzZDBjNDUwZDU4YjJhNGVkYmEyNDc3ZTJiNTQ5ZDliOGQxYjUyNDdlZDY0OTI5NjhhZjQ3ZDM1MWFkNDljYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-29T20:38:54.907Z"
+  }
+}

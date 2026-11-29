@@ -1,0 +1,186 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:991372104b83e0af8d881bf665b46f2d9eeac108870ad73226c0a9b08e167005",
+  "claims": [
+    {
+      "id": "claim_cbcd056874fa49738aa43750b8d647c9",
+      "statement": "The frontier is derived from GitHub rather than stored: an issue qualifies only when it is open, has no assignee, has zero blocked_by issues and carries a wayfinder:<type> label that is not wayfinder:map, the results are sorted by issue number, and the ticket question comes from a ## Question section or the body collapsed and truncated to 500 characters.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/wayfinder-dashboard/app/server.ts#L208-L211",
+          "version": "repo-lines-v1:sha256:265e6013160028fa034cff3d2da6dca0bf3355c3f615c670f58cb73eaab3b316:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzVjYzhiNTA2MmU1MzE3NTczN2E1ZTBmZjY1OGIzNTRhYmMzNzY2MWNiODFmYmU3NjFiNjBjMTljMDQxNjdkNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWI2ZDIwNGM5ZDlmZmZjZWYzMGU0MDBkMDA5MGVkZTZjYThiMmJkNmEyZjNiOWVjYmFlMmRmMTIwZTgwZTY4MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzM2NWE2OWNlNzc2MGZiYWE2MGM5NjU3NmM4NGQ3NzVhOTY5NDQ3YmM0MWRkNDBhNWJmMDQ1NDBiZGI0MzliZSJ9"
+        },
+        {
+          "resource": "repo://modules/features/wayfinder-dashboard/app/server.ts#L213-L232",
+          "version": "repo-lines-v1:sha256:700ace4e43aa86073cde0355e27eb04460a4462731d5f35c0c26496a7535a127:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiYjhjNjQyZmVmNzkyZTg2YTg0MjU1NzE5NDRhYTgzMDdkN2YwMTAyY2NhMjM1MTAyNDJmZGRlMzNiZTU5ZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg0MjVhNDYxZGIzYjI2YjAxNzY2YzIyMDI5MjhjZGVlMjkxZGI2YjI4MTA4ZjIxZDkzNDZhNDVhOTg1MTI3ZTkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhNDg1NGE3NzQ3MjJmYTU2Njk3ZTI5OTYzMDViYmEyMTdkNmFlY2IzZDU3YTMzN2Y5YjBmYTU3ZjI1ZjcxNDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0d7660734be7475882cf8dac7c228795",
+      "statement": "A launch claims the ticket first by running gh issue edit --add-assignee @me, and only then creates the herdr workspace, tab and agent, so the GitHub assignee is what marks a ticket as taken before any work starts.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/wayfinder-dashboard/AGENTS.md#L14-L17",
+          "version": "repo-lines-v1:sha256:d18f67ac206340065e4fd77eb0bb5add927bace0ecaf4001a7d75135c3fafc9f:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDQwOWY0YzdjNjhlYjU3NDQ0ODc1OGRlNDM1MWU3ODUyOTBmZTFlNjczNTc4ZGZlYTliMzQ4MzYwMmQ1MTEwMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTQzNzM0NjQ4N2E4MDZmOWUyZmY1MjExYWIzMjRkMTdkMTcyYzBiZDA1MGFiNGZmZGMwYzc4ZDBiN2RkYjIxZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTkwZWM4MmYyM2ZhYmExMmU2YzkzZDcyNGRkNzA5ZTJlYzJiZGFjYTU0OTAwZWE1M2YxODAwMjMwMjBjOGQ3OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMWMyMGRkZjY1OTE3Yzc4ZjA3MTJiMTVlZjVkNzdjYWE2MjMyZDY2OGY3MDc5ZTkzOTU2MzU0ZTFlOGNjNGYyMSJ9"
+        },
+        {
+          "resource": "repo://modules/features/wayfinder-dashboard/app/server.ts#L283-L301",
+          "version": "repo-lines-v1:sha256:96980208508e5c270ed6c4ed4838f00f8b48beb37de6f54555ce10e98767af00:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlkZjkzNmE4MDRiZmNjMDg4ZjJkZDNjMmY0ZjJjZDJkOGQ0MDAyMTcyYjdhMGI3MDc1NzJlYWFmNTFlNWMzYWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIxZTZmNWIyMDgzMDUwZmU3Mzk4ZjM5Yjc3NDkzODcxMTQ4M2E0MTdmODEwNmQzMjcyOWE5Y2FhNDY4NjZjMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRiM2Q1MTBkZmIxMGIyNzI3NjIzOTEwMDM0NzM0YWI3M2M2NzY0YTkzZDczNDA2ZDdhMzg1YjQxZDA2ZGM3MzUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2NzRjNjUxN2QyODhhY2JlNTliNWY2MzdkOTFiNmJiZjA4MjJjMDMwMDA3MDY1NGRhNGFkZDhmODNkOWNlNDUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dd54bf361e6742c28ab6dec6cff3f31c",
+      "statement": "One project maps to one herdr workspace and one launch creates exactly one tab and one Pi agent in the project's checkout, started with agent start --kind pi and given a brief that ends by forbidding a second ticket in the same session.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/wayfinder-dashboard/app/server.ts#L297-L330",
+          "version": "repo-lines-v1:sha256:de26e32bb3cdb839b334677c895cfafb198d2b8374da7b0d01006af3e213512f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUwOGVjY2Q1ZGEwNWYzYTg0YmYzMjBjNDgxNTM1MmUzYTU2NjkxYWEzOGNjM2M1ZWY0ODhkOTQ3ODFmODkxMmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiMjBkZmQwMjQ2MjBiYzkzZmU1MmUxNTdiMjQyNTRhNmI0NGUyOWJiZGNiYzdhZjMwNmVlYmM5ODhkZDRjYjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQ0Yzg0MzQyMjIwMzVmOGMxZGQ5MDU0MGU2Y2FhMTVkMzkwYzE5MGUyNWM3NWY2ZDE5NTg2NjNhOGQxYjdmYTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEwMmJkZWMzNjk0YzhlNzc3YzA5YjZiM2Q2MDk1ZjA2YzMxNjljNGIxZDcwNzc2MTQ2MGMzNGRlZGQ1NjA5YjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3b55dc83d70549f1bf6d92bd6a03ad9d",
+      "statement": "ensureWorkspace verifies the stored workspaceId with workspace get and recreates the workspace with workspace create --cwd --label --no-focus when the herdr server was reset, rewriting the stored id, which makes a dropped workspace a routine case rather than a failure because closing a project's last tab drops it.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/wayfinder-dashboard/app/server.ts#L239-L258",
+          "version": "repo-lines-v1:sha256:a7078a561e4d1512407b4a1e68c09069586d2cb0e436bbd02ec6bf05abd0a247:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjNTdkMGYwNmJmYzVhM2UyMGE0NGJlMzNjN2NkMjIwNjI0ZDc5YTU0YzI4Y2JhNWRjN2ZjNTEyZWEyYzMzY2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ3ODM3YjEyNTYzOWE5ZDM5MDc1MWI5MTBjMjM5MjEzNmYwM2MzMmNlMGVmYjYzZWUzYTcyMGNiZjhhZDRhMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiM2RjNDNhM2ZjODNjNGIxZTY4NDY5ODRhNzUxMWQxYTA3OGNkYjQ0MTY1YzQ2NWMyZTE4YmJlMGI4YTQxNDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgxNjRhZDI3ZjZjM2JlMjdjODFjNmYwZTIxODRhZjAyNTJmYzIxMWE1NzMzNmJiYTc1ODgwZDMzYmRjYmJmYjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_aa8c632ba4de4f02b2023126eb85e79a",
+      "statement": "The recorded session is the entire authorization model: ownedPane requires the pane id to appear in the project's own session rows, and additionally requires the pane id's workspace prefix to equal the project's workspaceId, so a pane moved to another herdr space stops being drivable.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/wayfinder-dashboard/app/server.ts#L375-L392",
+          "version": "repo-lines-v1:sha256:55abb71ab8fcca507393f2a9ff9398807702f83489a33641ea8e625c33152bad:eyJzZWxlY3RlZExpbmVDb3VudCI6MTgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzNDI1MmMxMTE4NmNhOGU5YTJhODkxMDM5OTk3M2NmNmVkZjJkOTllMzY1YTA3NjIwMWUwNWNlOWM3NmU3MzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFjYTc4NjE0ODgyNzQyMGI1YjlkNmYyZjgwNGYwZmQzYzAyOGEyOTI1ZGMzMWYyZmE5N2ZiYTNiMWM5NmE1M2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI0NTk3NzNkYzY2ZGJmYmRhZDhmOWE2ZDg0NWVmMTlkZjc0MjQ2NGY1ZDkwNGQ4YTMyNDgzMzYwZjNhY2MyMTQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_36e68775a1d64ca6ad0d873b0aebd3a1",
+      "statement": "The terminal is the herdr CLI rather than a pty bridge: reads use pane read --source recent-unwrapped, typing uses pane send-text, and special keys use pane send-keys, with a submitted line ending in a newline needing a separate enter keypress.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/wayfinder-dashboard/app/server.ts#L455-L465",
+          "version": "repo-lines-v1:sha256:4017e76927aec4830c17bc4def39e56afd33b62ebcee920ebd86d65c938b822f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5NWZhMGYxMTE3YjVlYTQwNDM0MTQwZGRlMWEzNDBjNzIwZGRiZjMyNjIxMmUxOTE4MzhkNGIxNTZkMzE2YmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzNzJhYTFjMGQxZDFiMTUyN2U4OGVlYjQwYzhlOGZiMmMyODc3ZDg1MDk2ODQ0YjcwZTNiYmQ1NDM3MGIzYWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA3OWVhZGZhODA4ZWMwNGY5OGYwYjlhZWI0MTJkYTYzYmM1YzE2YjExZjY4N2FkZjJkYzVhMzdkM2M1YjNiYjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4ODIyM2RmMTIxZDYwMWU3OGJhMjM2NGIwYjJjMWI4MGE5NTBlNDRlYzUzOThhYzlhZTkyMWVlYjcwNThmNzMifQ"
+        },
+        {
+          "resource": "repo://modules/features/wayfinder-dashboard/app/server.ts#L785-L800",
+          "version": "repo-lines-v1:sha256:6410dc2afa0ff1bd4fa058c3f23c7e5c2c27f4efcb220a3880117ac703ab083e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMzNTY0ZmJmOGM0MGIyODA2Y2NmZjVmNDQyMGMxN2ZmMGMzZWRhYjFiZmJlYmNlMmUxYjAxNjg0NTEyM2ZiNGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMyOGE2MmI5NjU3MjBkNjE3NmE5MDBhODE3ZTQ3YTY1ZTgyZDQ5YWI5N2EzNzRkMjE1NzM1ZjcxYjk0MTYzMTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAxOTZkMjcyMTVjZTdjZjcxMGRkYjI3MjZmZDFjYWI5ZTVhNzBhNzlmYWZlYzZlYzg0N2UxZjZjYTg2ODM5Y2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiN2Y0MGY1ZDIwYTQyZTVkMzE2ODhhZTU2NTY2YTAyY2Y1NWNiYzlmYmRlNjk5Yjc2NGE1ZmYyZmZjYmYwNWUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_594f226ae4ea4fa383053bf6f11684b8",
+      "statement": "Key input is an allowlist: validKey accepts at most one modifier from ctrl, alt or shift plus a known key name or a single alphanumeric character, and anything else is refused before any byte reaches the pane.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/wayfinder-dashboard/app/server.ts#L65-L73",
+          "version": "repo-lines-v1:sha256:8a4c3d693747f2c5a1774c4c51003b4cfcf63295017d1327a7978215502b5c3b:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTVmMDQxNWM1NjMzYjc4MWYxMTQ2YzViYzczMDZlYmM1ZjU0MDY4YWVhOWM5NDljNzY5NDU0YjRiNzZhYjkzYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTY5YTg5YmQ3M2RmMzY5ZTk4YTg1ZDMxNmQxZWIyZjYxZmNkNGU2ZDVkN2FkODdmY2I2NDY1MzZiYWM2N2RkOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjZjNTQyYTJmZDc2ZjUyZGFkNWU1MjZkMjhkNDE4MGE3OTE2MDdlMjA3OTA5OTVjY2UyOWIyN2QzZDE0NDYzMCJ9"
+        },
+        {
+          "resource": "repo://modules/features/wayfinder-dashboard/app/server.ts#L795-L800",
+          "version": "repo-lines-v1:sha256:3f23ff95750af804fb6dd2cc1cacd9c23eaf42e2fa06ba7efe4396e26285a67a:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTI4YzMzOWNjNzlmZjY5OWViY2U0MzI2ZDRhM2JlZDBlOGUzNGJiYjI3NjJiNmY0ZDY2MjM4OThjYjUzMDcxNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzI4YTYyYjk2NTcyMGQ2MTc2YTkwMGE4MTdlNDdhNjVlODJkNDlhYjk3YTM3NGQyMTU3MzVmNzFiOTQxNjMxNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTUxMWE1ZDc4Yjk1YjQzOTkxODJhMTdjZWJlMTc5MDljYTZmY2Y1ZGE3MjMxODBmNzJjNDNjNWVlN2MzNDMxYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGI3ZjQwZjVkMjBhNDJlNWQzMTY4OGFlNTY1NjZhMDJjZjU1Y2JjOWZiZGU2OTliNzY0YTVmZjJmZmNiZjA1ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_785b672a2df54fb3bb8f7487c386a38a",
+      "statement": "pane send-text, pane send-keys and tab close answer with no body and therefore go through herdr rather than herdrJson, because parsing their empty output throws after the bytes have already landed and would report a successful send as a failure.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/wayfinder-dashboard/AGENTS.md#L47-L49",
+          "version": "repo-lines-v1:sha256:e890fa203c45535896bc5f197ebc46778e92f50c2eafb569e2045725a6ed7442:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOWNhOTEzNzY2MTBkMzZmYTRmOTlhYTFmZTMyZjJjODZiZTdiZWM4ZmJmMDAyMGZiZTQxOGZmMjY4OTJhOTcwOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzIwZjU2ZTIxMjYyMmIwMTI2OGZjODFlNTdiZTYwNjA1ZjhiY2JiNzRjODk5ODk1NmZlYmNiYWNiODIyMzgxMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDVlMTU4YjAzZDIwZWRiMmVjZTA1MDAyM2U3NmIxMTEwNzA0MTYxZjA0OTViMzk5ZGU1ZGUzMTBmZDNjMTUzMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjFiZGRiZTJkNzhmYzhjZDlmNjQ4MDc4ZTNjMjc3ZTk2MzlkNmY4MzMyOWY3YWFlOGExYjAwYTUzYTZmZDA1MSJ9"
+        },
+        {
+          "resource": "repo://modules/features/wayfinder-dashboard/app/server.ts#L195-L198",
+          "version": "repo-lines-v1:sha256:53606c0192045722b246929184f21de9969ac83f6767a991daf8bc0a6fc8b94a:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzhiNzVmZWRjZDhkYzhkNzdkYjdhMTNkMzg1NzIzOWYwNzdhNjM4NWZkNjE0Nzk5Mjg4NjEwOTcwNThiOTdmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzllOWZhMDBmNjFmNDkzODc3MjBlODY2MWRjZDI3M2Q1NjZlMjAxMzdlNDc4YTVmZmNlZTY0NTEwNzBiODJkYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjE1ZDY3OGQzMGE1ZDZkYTFlNGM1MzBhN2JkZDI5Mjc5ZDc2ODE1NGVmMTM0ODYyNzRjMDM2NjBjMDhhNzI4OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_ae83a8e03a4746748cd22aca82452531",
+      "statement": "Every non-GET/HEAD request is rejected when sec-fetch-site is cross-site, and a body must declare application/json, while a bodyless DELETE carries no body and therefore needs no headers.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/wayfinder-dashboard/app/server.ts#L650-L658",
+          "version": "repo-lines-v1:sha256:8c58c6de309246c2108803280ba8ebbc57caff2351502aee35f15966edb8fcdd:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2JiYjJlMjk1Yjc3YzFlMWI4YzMyZTE4NmNjMjc4MzkyNDZkNmI2NzA2MWEyNzE3ZDg2NTA5OWYyZWY1NzAyNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGI4MmNhNzIxMjNjYjlhMzE1ODE0NDljMGU5NDQ4NjAzNzcwNDNmNDRmZTE1MDRhM2U5ODgxMjI3MjhiNDI2ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTIyNWYzN2M0MmNlZGI0MjQzZGI5YmZmM2NhN2ZmNzU4YTg4NGIxZWQ4ZjE2M2Y1MTY4ZGQ2OTczNjJiODJkZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c0c1673eb10541f4bd5c33b2c5507801",
+      "statement": "Slash commands are parsed from docs/slash-commands.md at the pi package root, reached as ${binary}/../../lib/node_modules/pi-monorepo/docs/slash-commands.md, so the wrapper must carry pi-coding-agent in runtimeInputs or the parse silently falls back to the six-command list.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/wayfinder-dashboard/app/server.ts#L604-L625",
+          "version": "repo-lines-v1:sha256:9b0eb8f0c23b68d9ed78d3d4c7a39a445855348c7724164cf3f4f0d0ba734ba1:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3ZTU3ODhkNWQ5ZDczZDI0YTgxZGJjMGE1YTc0YmZhODJjOWMzYjNhZjk5ZTUyYWY3OTZlOTBiNDY4YThhM2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImExYjgzYzM1NDUxNGFiYThjN2Y0ZGQ1N2RiMzQxNDVkNzY1MGQ3Y2NkNzk5ZDNkM2Y5ZjVhZTdlNzVlNTY4YjEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwOTVkZGZiYzEzZjUyY2Y0YjZiN2Y0M2UxNTk2MDk2ZWVhNTMyMGMyNmEzMzBiMTM3MDRkMGNjMTExZjMxM2UiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQyNjI1NGNhNjdjZjZkNzUxOWJkYzcyNWYxNTA3NjY5YmMzMWM3ZjgxZTFlZGZiNWI5NGI4ODk5ZWE3Njg2MTEifQ"
+        },
+        {
+          "resource": "repo://modules/features/wayfinder-dashboard/default.nix#L23-L32",
+          "version": "repo-lines-v1:sha256:efdaf3d76ae8aa475cedf97e9cadd22bf66373c91f209b4d243b8b27830a61ad:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY4OTZkYTMwOTdiMGQ2NTc5NjNkOTEwZjQxMzRiYTAwODljNmNjODA2MzljMzA1MjVkMWJjMzdkZTkwNWQxNjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3OTIzNTE5ZTljM2Q3NzBmNTAwZDQ2OTgwMGVmNTEzOGU0NjFjODhlMjY3ZDNkMGYyYjAyMGE4NzhmNjlmNmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxMmUyNjI2OGU1ZDZkYTVmMWI0MmExNmMyYTNiZjIzMmYyNjIxN2JiYjE0NDAyZjI2ZWVlNzU3MGQ1YjE5OTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI3NWQ0MTMzNzU4MjRiYjg2ZDY0ZmI0ZjRjZDdlNjU5ZWRiYTg4OTEzM2Q2MGQxZGEwZDZjZDBkNzY3MDk0NDEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4037aba2de14468bbea7bb4cb3dab83e",
+      "statement": "The viewport meta carries interactive-widget=resizes-content because Android and Brave do not shrink the layout viewport for the soft keyboard, the dock carries padding-bottom env(safe-area-inset-bottom) because the terminal view drops the shell padding, and body.in-term makes the shell 100dvh flex so the page itself never scrolls.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/wayfinder-dashboard/app/server.ts#L474-L474",
+          "version": "repo-lines-v1:sha256:8b8c1413ffb80e4a92e55529d45a52e5ea80596c20f3351ec223e0f6902ab9fb:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGI4YzE0MTNmZmI4MGU0YTkyZTU1NTI5ZDQ1YTUyZTVlYTgwNTk2YzIwZjMzNTFlYzIyM2UwZjY5MDJhYjlmYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGI4YzE0MTNmZmI4MGU0YTkyZTU1NTI5ZDQ1YTUyZTVlYTgwNTk2YzIwZjMzNTFlYzIyM2UwZjY5MDJhYjlmYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZjM3N2UwNWNlNDhkOGVmMmI2ZDliMWMwMTNkMmIyNGQzZGVkZDhlNmZmNzI1MDZmNTJmYmZjNTA4ZmY1OGRmOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjM5ODQ4ODBjMTBjNTI3NTkwOWVjZTUyYmM3OTNkYjBhYzUwZDNmYWZlZWE3NWExODdmMDI2NGI2YjYzNzJjZCJ9"
+        },
+        {
+          "resource": "repo://modules/features/wayfinder-dashboard/app/server.ts#L517-L523",
+          "version": "repo-lines-v1:sha256:0aea399772c537a3a15f68e3e0c73af701606e96be2e6768282879d300f70b85:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTk2ZDZjODQ2YWZiYTdhYzkyM2Y3YTA0YjAwOTlkZmEwM2NkZDMwN2NjNGFlNjkxMTgwMWQzZmQxMmFhYTQwMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZmFlODhiOGViMjhlM2UxZmQzYmZiNDY0YmFjZjNjMmZkNmJlYjM4N2MyOTZhNjgzNzg5MGZlZDc0ZGJmMzYyYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNmFkZDg3ZDBhNDIxYzYzMmYyZTMzYjBiZTVhMGVmNzRkOThlYzg2M2NjMzI1NTQ3ZjJkZjBmOTU4M2EyMWRiMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjA2ZDQ3ZmM3MGU3NjkwYWM0MDgyZmRiODg1NzJhMzQ0MDU4YTNjOTExODc5ZGIyZGM4NDE3N2VkY2U4ZmYzMiJ9"
+        },
+        {
+          "resource": "repo://modules/features/wayfinder-dashboard/app/server.ts#L529-L529",
+          "version": "repo-lines-v1:sha256:0b5fd9044345c4805d3c6c390718d48ef40b44a0ee9eaf457069b3f344910195:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGI1ZmQ5MDQ0MzQ1YzQ4MDVkM2M2YzM5MDcxOGQ0OGVmNDBiNDRhMGVlOWVhZjQ1NzA2OWIzZjM0NDkxMDE5NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMGI1ZmQ5MDQ0MzQ1YzQ4MDVkM2M2YzM5MDcxOGQ0OGVmNDBiNDRhMGVlOWVhZjQ1NzA2OWIzZjM0NDkxMDE5NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDg1MGZmOWU1NDRkNjRkMjIzZjliODhhMjU1ZTkxYTlmYzlkZWY5NmUzYjdiZjk5MDZlZmRhYzY2Mzk4MGIwYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzhlMTY2M2NmMTNiOTQxOWY0YTI2MDI1YzlhMTQxYmVmMDkyMGZlMjhhZDJhNjVmYzIxOWRiNGI5MWY2NTY4YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_0680dac40c934eac85c90ccb9923d9fa",
+      "statement": "The card grid uses minmax(0,1fr) rather than 1fr because a grid item defaults to min-width:auto, so one long select option or one unbreakable URL would widen every card past the phone viewport.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/wayfinder-dashboard/app/server.ts#L486-L495",
+          "version": "repo-lines-v1:sha256:50dd5979a6cf3857d6ae5f612739e858802f77b0d86a53d27ebf62400d6557c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwOWIzNjc2ZDQ5ZjI4N2RiNjEyNGVlNjE4YWFhYTE4OWI3ZDM2NDA0NzRmYzM2NGQ1ODgyMDQ4ZjcwOTgxMDUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjMDhmOGM4NDY1ODY0YTkyMmI1YTg1YzBhMmZiMzNkMDI4MmM1NzhlNGMzNzMwN2E3Y2ZlMmU2MGFmNzJlNWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY0MmMxNGEyMWRkZDQwZWM4ZTk4OWVjNzhkMDczNTZlMzY1MDhkYzFkZjkzNTNjMmYyOTdmYTc2YzI0MzUzZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZlNTk1YTM5M2IyZjJiM2YyYzFkMzVhOGI0N2M4YjcwYzMxYzA3YjdkZGNmOWYzNGI4MTc1NjMxYTljMmYzNWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_868db2dd809c4c32b8cc1bdd2179b140",
+      "statement": "On load the app fetches every open map's frontier and selects the largest, remembering the choice per project in localStorage and reusing cached frontiers when the dropdown changes, because the first map in API order is often a finished one.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/wayfinder-dashboard/app/server.ts#L548-L556",
+          "version": "repo-lines-v1:sha256:019566accea4f40ecd6c6eafc48f0cd7fe70a3eb8f7d1c8aa34108c6d412244f:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGYxNTVmNmJiNmYxNDU3YzIxNzc4ODQyN2NhNDU2ZDQyNGM0MTA5OWMyNDk4Yzk0Y2ZlY2ZjNGM4MmFlOTQwNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDEwNzUwODg4OTM4OWRlYzM2Y2Q2NGM2ZDMxNTNjOWIyMWQ1ZTE4NWVmYjg3ODU0YzM0YWFiNWU3MWYwM2IwZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2Y5NzkyZWEyZTQwM2JjNmQ3YTYyNjViM2UwZmNkZmZlNzI3ZTE3MjVjZTZiODRjNjc1M2EzMDVmZTE3NWZmZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMGU5OTY0YmViYjFhNjg0MWFiMTAxOTM1MGExYTIyY2Q0NjNmM2ViOGU3NGRkNGRmN2VlYTRjNTY0NjE0N2QyNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_39725268f5c94f78b18cd550e3933057",
+      "statement": "The NixOS half declares services.wayfinder-dashboard.tailscaleServe, reads bind and port back from the Home Manager service so proxy and listener cannot disagree, and publishes through a oneshot tailscale serve --bg unit whose ExecStop turns off only that port.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/wayfinder-dashboard/default.nix#L148-L178",
+          "version": "repo-lines-v1:sha256:a88e4cb2f9cb11e5d59b1ab87a8b7dabb341535ad4208171f34b5cdfb6724fd1:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY2MTMyZTdhZTI1MDQ3N2VkMGY5ZTNkN2Y2NjNiZGZmOTRmOWNmYTZlZGRkNjMyYzNmN2MyOTE4YWYwNzg1MjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiYmViMmM0MzQ5NjBiMDlkYTViNzA2YmYzYmI1Yzg5ZGIzNDcxNzExNjk0NzMyNmZlYjZiNjQ1MTFjMmY1ZTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhmYTY3OTNjMDM2YzYxMGQyNmVhNjJhOTFiMDkzZDgzNTM2MzQxZGU3NzE2ZTIyYjhkYTIwZWE4ZGUzN2VkZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNhM2M1YzU1N2RhNjlkOGQwN2Y4Y2I5Y2I3M2FkMzA3NThmMTk5MzA2MGYwNDk4YTY3MmUyMThjODQyNjAxMTgifQ"
+        },
+        {
+          "resource": "repo://modules/features/wayfinder-dashboard/default.nix#L90-L100",
+          "version": "repo-lines-v1:sha256:91dbd60b6186a9530d96bd7806d36df4609c2890f948ce045acc83ebab2bc4a0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZlYWE5ZDQwZGUwY2ZmZGQ4Y2VmOTQwODA0OGFhZTg1MGNmMDYzZWNjNzdlZWEyZDUxNjEyNGU3ZmIzMTJkZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMzExOGViOGI3ZWM0OTUyMTkzODI3ZDg3NjRkM2EwZTNhM2M1OTg3OWQ1YjdhOWVkMWMzMDhkYTEwZGMyNWMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzMDkyMTRkMDQ3Yjc5ZTRiYmVlY2I2ODQ4ZDkzOTc5YjUyNzg0M2E4NmRhZTczNDczMmY4YTMzMjFiMzg0M2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJjZTgyMDg4ODBlM2JjYjRiOGZiNmExMTZiY2IwNjQwMDc4ZTcxZDhkNDgzYjk4YWI0ODg3NTU4Mzg5M2U1MGQifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-29T20:38:54.907Z"
+  }
+}

@@ -167,15 +167,94 @@ The only interception point is PATH resolution inside that pane, so:
 
 ## Extension version pins
 
-`pkgs.pi-coding-agent` is the runtime (`pi` 1.4.0). Extensions may only use pi
-APIs that exist in it, so `npm/package.json` holds the install set and its
-ranges:
+`pkgs.pi-coding-agent` is the runtime (`pi` 1.5.2; `pi-bolt` 1.0.3 bundles pi
+1.4.0 over the same config tree, so 1.4.0 is the floor for anything that must
+work in both). Extensions may only use pi APIs that exist in it, so
+`npm/package.json` holds the install set and its ranges:
 
+- `pi-slate` — the terminal UI: composer, session sidebar, and
+  syntax-highlighted `edit`/`write` cards. It replaced `@bismawy/pi-arnative` on
+  2026-11-29, together with that extension's `arnative/` state directory and the
+  `models.json.bak-model-heal` its model-heal left behind. Slate owns surfaces
+  independently and the live set is `pi-slate.json` (tracked): `editor`,
+  `sidebar`, `tool-cards` — its fresh-install default, so the file records which
+  surfaces are reclaimed rather than duplicating pi. `header`, `footer` and
+  `transcript` are deliberately left out: pi's own header/footer keep working
+  and the full transcript stays visible. It adds no model-facing tools and
+  carries no palette of its own, so it renders whatever pi's theme says —
+  `"theme": "system"` themes Slate and pi identically. `/slate diagnostics`
+  names a surface it could not take, and `/slate surfaces` changes the set
+  (needs `/reload`). GitHub callouts need pi 1.5, so they are inert under
+  pi-bolt.
+- `@bismawy/pi-decision-eye` — the maintained successor of
+  `@bismawy/pi-jev-eye`, which was **unpublished from npm** (the registry answers
+  404, so nothing can resolve the old `^0.5.1`; only the surviving
+  `github.com/bismawy/pi-jev-eye#v0.5.1` tag would). Same three layers — offline
+  destructive-command and secret blocking, test verification on `tool_result`, a
+  semantic write/diff gate through the decision provider — plus presets, folder
+  scope and an active-only spend ledger. What changes for the user: the command
+  is `/decision` (not `/jev-eye`), the inline trigger is `/eye`, and the package
+  ships **no skills bundle**, so the old `eye-judgment` skill is gone. State is
+  `agent/pi-decision-eye/`: `auth.json` (secret), `config.json` (presets,
+  backends, scope) and `usage.json` (per-day ledger) — the Jev/Clef credential
+  was copied over from `pi-jev-eye/auth.json`, whose old directory is left on
+  disk unread as the pre-migration copy. jev-eye's `routing.json` (light/heavy
+  model split) has no counterpart and was retired with the package.
 - `cc-my-pi` — Claude-Code-style rendering bundle, replacing `pi-open-tui`. It
   declares its own `pi` manifest (two extension entries plus
   `cc-my-pi-dark.json`), bundles `pi-tasks` and `pi-paster` (so a standalone
   `npm:@tintinweb/pi-tasks` must never be added), and its first load auto-runs a
   setup wizard that writes `settings.json`. 1.4.3 verified loading on pi 1.4.0.
+  It is **not in the install set today** (`npm/package.json` and
+  `settings.json` packages do not list it), so `home/settings.json` is a
+  leftover from that install, not live state.
+- `openwiki` — a linked Markdown wiki for this repository plus the ten tools that
+generate and read it (0.9.0). It declares its own `pi` manifest — skill
+`integrations/openwiki`, extension `dist/integrations/pi/openwiki.js` — so
+`pi install npm:openwiki` is **not** the install path here: that writes an
+unversioned `settings.json` entry and runs npm against the symlinked
+`~/.pi/agent/npm`, which is the lock-corruption path above. Install = bump the
+range in `npm/package.json`, `npm install --omit=dev --legacy-peer-deps` from
+there, then add `"npm:openwiki"` to `settings.json` packages.
+- **OpenWiki host mode needs no provider config.** The four retrieval tools
+  (`openwiki_search`, `openwiki_read`, `openwiki_list_workspaces`,
+  `openwiki_list_wikis`) are local, read-only and model-free; the six lifecycle
+  tools (`openwiki_begin`, `openwiki_submit_plan`, `openwiki_next_page`,
+  `openwiki_submit_page`, `openwiki_inspect_page_claims`, `openwiki_finish`)
+  own run state, the page queue, Claims and finalization, and the *host agent*
+  does the research and prose. `~/.openwiki` and the `openwiki --init` provider
+  wizard belong to the standalone CLI path and stay untouched. Verified: a
+  `pi-bolt -p` session drove `openwiki_begin` to `phase: "planning"` with a
+  durable `openwiki/.run.json` and no credentials anywhere.
+- **`better-sqlite3` is a native dependency npm will not build for itself.**
+  npm's allowScripts policy skips its `prebuild-install` hook (it reports the
+  package as "not yet covered"), but the prebuilt
+  `build/Release/better_sqlite3.node` is present and loads — checked with
+  `require` plus an in-memory table, `sqlite_version` 3.53.2. If a future
+  install ever leaves it missing, the lifecycle tools fail at `openwiki_begin`;
+  restore it with `npm install-scripts approve better-sqlite3` and reinstall
+  rather than adding a build dependency.
+- **`.openwikiignore` at the repo root is mandatory, not optional.** This
+  checkout is also the live `~/.pi/agent` tree, so generation-visible paths
+  include `auth.json`, `mcp-auth.json`, `pi-freeflow-relay-state.json`, a 555M
+  `node_modules`, session transcripts, caches and logs. Ignored paths are a hard
+  read boundary — filtered from filesystem discovery and from shell execute —
+  and the file must be extended whenever a new credential or generated tree
+  lands in the repo.
+- **Its matcher is gitignore-*like*, not gitignore.**
+  `dist/agent/openwiki-ignore.js` anchors any pattern that contains a slash to
+  the repository root (`^…$`), so `home/agent/sessions/` matches nothing in
+  this tree and must be written `**/home/agent/sessions/`. A slash-free pattern
+  (`*.core`, `result-*`) matches at any depth. Matching is case-insensitive on
+  purpose. Verify a new rule with the package's own
+  `OpenWikiIgnoreRule.compile` + `matches` rather than by eye — 18 representative
+  credential/state/source paths are the current passing set.
+- **A running session does not see the tools.** They register at process start
+  only: `pi-bolt list` shows `npm:openwiki` immediately, but the `ext` gateway
+  does not discover it and no in-session activation exists, so `/reload` or a
+  restart is required. Check registration with
+  `pi-bolt --mode json --no-session -p 'reply with exactly: OK' | grep -o
+  '"openwiki_[a-z_]*"' | sort -u` — ten names.
 - `pi-agent-browser-native` — unpin OK since 0.87.0 provides
   `ctx.sessionManager.buildSessionProjection()`; currently resolves to 0.9.16.
 - `@krtclcdy/tersio` — the package ships its OpenCode plugin entry at
@@ -200,8 +279,34 @@ ranges:
   present. The patch skips the comparison only when the host reads `via:
   package` **and** no declared file exists on disk, so a half-written tree is
   still caught; omp keeps its check (its plugin dir *is* the package), dsh is
-  exempt (`via: package` by design). Verified on 2.25.20 (latest): 2 missing →
-  0. Re-check with `npm run patch:check` after any install.
+  exempt (`via: package` by design). Re-check with `npm run patch:check` after any
+  install; verified on 2.25.23, where the pi host reports 0 missing and the only
+  remaining `❌` is omp/codegraph — omp's own add-on tree, which is
+  `tersio install --host omp`'s job, not a pi-side fault.
+- **CodeGraph's runtime is Nix's, not Tersio's download.** Tersio installs its
+  CodeGraph add-on at runtime (`~/.tersio/codegraph/bundles/<target>-<version>`,
+  npm download plus an SDK smoke check) and that install cannot succeed on
+  NixOS: the package ships its own `node`, a generic-glibc ELF whose interpreter
+  `/lib64/ld-linux-x86-64.so.2` is `stub-ld` here and whose `libstdc++` is
+  missing, so the smoke check execs nothing, the stage is deleted, and every
+  session prints `Warning: CodeGraph installation failed: Command failed: …node
+  --liftoff-only -e …`. `_codegraph-bundle.pkg.nix` provisions the same bundle
+  instead — pinned npm tarball, `patchelf` on `node` and
+  `lib/kernel/codegraph-kernel.node`, Tersio's own SDK smoke as `installCheck` —
+  and `default.nix` links it to the directory name Tersio's
+  `newestBundledLibrary` scan reads, so its download never runs. Bump = a pin
+  edit there, for both systems at once. The per-project index is
+  `<repo>/.codegraph/codegraph.db`, gitignored at the repo root.
+- **The CodeGraph worker has to be the compiled build, because `bun` is not
+  installed.** Tersio forks `extensions/codegraph/worker.ts` and, since a
+  package install puts it under `node_modules` where Node refuses to strip
+  types, expects `bun` on PATH (`resolveHostBinary('bun')`); without it *every*
+  CodeGraph call was `CodeGraph worker exited (1)` with no message, because the
+  fork's stdio is `ignore`. `npm/patches/tersio.mjs` prefers the compiled
+  `worker.js` the same package ships (`dist/extensions/codegraph/`), in both
+  copies of `client`: `extensions/codegraph/client.ts` (pi's manifest names the
+  .ts) and `dist/extensions/codegraph/client.js` (the other hosts). Do not
+  "fix" this by installing bun.
 - **RTK is tersio's add-on, not a nix package.** `rtk` (rtk-ai/rtk, the token
   filter behind tersio's `rtk=on` combo) comes from upstream's installer into
   `~/.local/bin` (musl static, so it runs on NixOS):
@@ -221,8 +326,9 @@ ranges:
   ```
 
   `agent/mcp.json` is tracked, so a fresh checkout carries it; `pi mcp list`
-  must print `tersio: connected, 6 tools` (`tersio_stats`, `_sessions`,
-  `_activity`, `_hosts`, `_modes`, `_headroom`). Three details are load-bearing:
+  must print `tersio: connected, 7 tools` (`tersio_stats`, `_sessions`,
+  `_activity`, `_hosts`, `_modes`, `_headroom`, `_codegraph` — the last one
+  arrived with 2.25.23). Three details are load-bearing:
   the command is `node` plus a `~/`-rooted script path because `tersio` itself is
   not on PATH (only `~/.pi/agent/npm/node_modules/.bin/tersio`, which npm
   recreates on every install) and a bare `tersio` in the entry would fail to
@@ -231,6 +337,32 @@ ranges:
   schema it validates. A running session needs `/reload` (or a restart) to pick
   it up. This is also what clears doctor's `Pi MCP` warning — `tersio doctor`
   reads the same `mcpServers` map.
+
+- **REA is registered by its own `setup`, which is the one exception to the
+  `pi mcp add` rule above.** `npx rea-agents@latest setup --client pi --yes`
+  writes the `rea` entry into `agent/mcp.json` (leaving
+  `mcp.json.rea.backup` beside it) and copies its skill to the **shared**
+  `~/.agents/skills/reverse-engineer-anything`, because pi is the one client
+  with no `skillPath` of its own. The writer is purpose-built for pi
+  (`format: "pi"`, upstream ships a `verify:pi-client` test), and after it runs
+  `pi mcp list` must still show the other servers and
+  `rea: connected, 263 tools`. `--dry-run` prints the resolved plan and applies
+  nothing; `--client <name>` scopes it; `--yes` is the only approval it needs.
+  Three consequences worth keeping straight: the registration pins an npx cache
+  path (`~/.npm/_npx/<hash>/node_modules/.bin/rea`), so pruning that cache breaks
+  the server and the fix is re-running `setup` — a stable `npm i -g rea-agents`
+  would need `~/.npm-global/bin` on PATH, which it is not; `agent/mcp.json` is
+  tracked, so the registration arrives as a reviewable diff, and since the
+  pre-REA content is committed, `mcp.json.rea.backup` is redundant once
+  verified; and `rea doctor` still ends `healthy: false` for reasons that do not
+  stop Ghidra — the host is classified `unsupported_host` (nixos) and
+  Hopper/IDA/Kuna are absent by design — so a red doctor is not a broken
+  install. Read the individual checks instead: `ghidra` and `ghidra-java` are
+  what gate native work, and the `ghidra` bullet in `modules/features/AGENTS.md`
+  owns what they need. Narrow the catalog with
+  `--tool-families` or `--tool-catalog-profile hot-cold` only if 263 tools ever
+  cost too much; pi already lists them as `codemode, global` (through tool
+  search), not eagerly in the prompt.
 
 `settings.json` lists packages unversioned, so a bare `pi install npm:<pkg>`
 silently un-pins. Update from the repo path instead: bump the range in
@@ -301,6 +433,17 @@ constantly. Resolve by content, never by "ours" or "theirs" as a side:
   output, rewritten by the running session. `home/.gitignore` ignores it, so a
   task pair appearing in a merge diff is upstream noise rather than repo
   content, and it never gets committed back.
+
+## Headroom on Pi — port 8788
+
+Wayfinder Relay owns loopback 8787 (`modules/features/wayfinder-dashboard`), so Tersio's default Headroom port points at the dashboard, not a proxy. Pi's Headroom proxy lives on 8788; OMP is deliberately left unrouted.
+
+- `extensions/headroom-proxy-port.ts` (listed in `settings.json`) sets `TERSIO_HEADROOM_PROXY_URL=http://127.0.0.1:8788/` and `HEADROOM_PORT=8788` inside Pi, so Pi subagents and herdr children inherit it. Do not put it in fish config — that would also route OMP.
+- `~/.headroom/deploy/pi-8788/manifest.json` records the OpenAI upstream `https://opencode.ai/inference/go/openai/v1`. The `headroom-proxy` user unit (`../_headroom-proxy.nix`) starts the proxy from that manifest and Pi's `opencode-go` provider points at `http://127.0.0.1:8788/v1`; Tersio's `ensureHeadroomRuntime` finds the live port and reuses it, so its on-demand start is only the fallback. Tersio's `ensureAgentProviderRoute` treats a provider block with only `modelOverrides` as configured, so `models.json` carries the full block (`api`, `baseUrl`, catalog models, and the existing `modelOverrides`); rerun `routeHostOn('pi')` with the env above if a Pi update flattens it.
+- Never follow the warning's `tersio install --host pi --headroom-default on` hint: in this package-mode install it copies 150 files into this checkout and double-loads Tersio. Use `tersio modes --host pi headroom on` and the routing call above instead.
+- Headroom is an uv tool, not a nix package. Its venv's `bin/python{,3,3.13}` are symlinks into `/nix/store`, so a GC used to kill `headroom` with `bad interpreter`; `../_headroom-proxy.nix` relinks them to the flake's `python313` (and refreshes `pyvenv.cfg` / `uv-receipt.toml`) on every activation and again in the unit's `ExecStartPre`. Only a host without that module needs the manual fix: relink to `$(nix build nixpkgs#python313 --print-out-paths)/bin/python3.13`. Resolve the interpreter by name, never bake a store path into a tracked config.
+- **A dead proxy looks like a dead agent.** `models.json` still routes `opencode-go` at 8788, so when nothing listens there every `pi` and `pi-bolt` request fails with `Connection error.` / "connection refused" — not with a Headroom error. Check `/readyz` (then `systemctl --user status headroom-proxy`) before touching the provider config; the unit should already be repairing and restarting it. Start it by hand only where the unit is absent, from the manifest and with no `HEADROOM_BACKEND` in the environment (`openai` there selects Headroom's LiteLLM path and the upstream leaves for `api.openai.com`, surfacing as a bogus `Incorrect API key`): `env HEADROOM_PORT=8788 headroom proxy --disable-kompress --openai-api-url https://opencode.ai/inference/go/openai/v1`. The gateway also needs `x-opencode-session` on every request; Headroom forwards it from the client, so a `400 MissingSessionID` is the client dropping it, not the proxy.
+- Verify: `curl -fsS http://127.0.0.1:8788/readyz`; `curl -fsS http://127.0.0.1:8788/stats` must show `api_requests` climbing; a fresh `pi-bolt -p …` transcript must contain `HEADROOM MODE ACTIVE` and no `does not route through it` warning.
 
 ## pi-lazy-loader and pi-lazy-skill-tool
 
@@ -427,24 +570,59 @@ though npm's allowScripts policy blocks sharp's own install script; pass
 `compress: false` when a pixel-level read matters, `reasoning: "medium"` for UI
 layout questions.
 
-## pi-auto-router — OpenCode Go off-peak failover
+## pi-auto-router — two extensions share the name
 
-The default model is `auto-router/failover`: Beam Free first at all times;
-DeepSeek V4 Pro is the second target during Go Off-Peak, then GPT 6 Luna. During
-weekday UTC peak windows the DeepSeek target is excluded, leaving Beam Free then
-GPT 6 Luna. Auto-router failover only retries retryable errors before
-substantive output begins.
+`pi-auto-router` resolves to different code depending on the source, and both
+shapes are present in this tree's history:
+
+- **policy-engine flavor** — `npm:pi-auto-router`
+  (`danialranjha/pi-auto-router`, 0.3.1): entries `index.ts` + `model-status.ts`,
+  code under `src/` (`types.ts`, `policy-engine.ts`, `display.ts`), routes from
+  `extensions/auto-router.routes.json`. It does not read `auto-router.json`. Its
+  route is the `failover` one: Beam Free first, DeepSeek V4 Pro as the second
+  target during Go Off-Peak, GPT 6 Luna last, with the DeepSeek target excluded
+  through weekday UTC peak windows. Failover retries retryable errors only
+  before substantive output begins.
+- **classifier-only flavor** — `git:github.com/lucasamonrc/pi-auto-router`
+  (0.1.x, cloned to `agent/git/github.com/lucasamonrc/pi-auto-router`):
+  `src/{catalog,classifier,router,setup,cloudflare,config}.ts`, task routing from
+  `auto-router.json`, no policy engine and no routes at all. It supplies the
+  `auto-router` model through `/route`, not `auto-router/failover`.
+
+`settings.json` declares the **git** source, and its `defaultProvider`/
+`defaultModel` name a concrete `opencode-go` model because the git flavor has no
+`failover` route. Consequences to keep straight: `auto-router.json` is the live
+config, and `extensions/auto-router.routes.json` is dormant — it is the policy
+flavor's config file and only becomes live if the source is switched back to
+`npm:pi-auto-router`.
+
+`auto-router.json` is the task-routing config: every `pool` model has an explicit
+`models` override with a `tier` and at least one `strength`, and every built-in
+kind — including `debugging` — has an explicit `tier`, `prefer`, `model` and
+`hardModel`. No model outside `pool` may be referenced by `models`, `kinds`,
+`fallback` or `direct`. The pool is cheap/free opencode-go first:
+`hy4-flash-free` (free) serves `question`, `small_change`, ordinary
+`large_context`, `fallback` and `direct`; `beam-free` and `longcat-2.5-free` are
+free light alternatives. `deepseek-v4.1-flash` serves `feature`, `frontend`,
+`debugging` and `architecture`, with `mimo-v2.6-pro` as their hardModel;
+`muse-spark-1.3-contributor` serves ordinary `writing`, with
+`deepseek-v4.1-flash` as its hardModel.
 
 `pi-auto-router` policy times use the Pi process's local clock. The earlier
 `extensions/auto-router-utc.ts` package entry sets `TZ=UTC` before the router
 loads so the published OpenCode Go schedule stays correct through UK daylight
 saving. This affects local-time handling in Pi and its child processes.
 
-The package's stock `exclude-provider` cannot exclude one model when all route
-targets share `opencode-go`; `npm/patches/pi-auto-router.mjs` adds
-`exclude-target` policy rules for that case. The postinstall and
-`npm run patch:check` keep the patch applied. The five auto-router analytics
-files are ignored runtime output; keep `auto-router.routes.json` tracked.
+`npm/patches/pi-auto-router.mjs` adds the `exclude-target` policy rule the
+policy flavor's stock `exclude-provider` cannot express (every route target
+shares `opencode-go`). It looks for the checkout in both places pi can put it —
+`npm/node_modules` or the `agent/git/…` clone — and **skips with a printed
+reason when the checkout has no `src/policy-engine.ts`**, which is the
+git flavor, rather than failing; this runs as `postinstall`, so a skip must not
+break `npm install`. The script's earlier revision hard-coded
+`npm/node_modules` and made every install exit 1 once the source moved to git.
+The five auto-router analytics files are ignored runtime output; keep
+`auto-router.routes.json` tracked either way.
 
 ## Herdr background agents
 

@@ -1,0 +1,5 @@
+# Files
+
+- [Adding a feature](adding-a-feature.md) - The end-to-end recipe for a new modules/features directory — copy the template, rename, export the right module flavour, keep derivations and data behind the underscore, symlink live config out of store, import it from a real consumer, add the table rows, and run the rungs that prove it.
+- [Changing a host](changing-a-host.md) - What a host edit actually touches — the default.nix shape, the _<feature>-settings.nix channel for machine facts, the three edits that add a nixos-hardware profile, the three keyboard channels that must agree, and why a driver package choice lives in the host config module.
+- [Rebuild and deploy](rebuild-and-deploy.md) - How a change reaches a machine — the exact nixos-rebuild invocation, why --impure is mandatory, the three helper functions (nom-switch, nh-switch, nixpc-switch), the hardware-configuration.nix boundary that keeps root and boot out of the repo, and what the ASAHI bootchain costs on every bump.

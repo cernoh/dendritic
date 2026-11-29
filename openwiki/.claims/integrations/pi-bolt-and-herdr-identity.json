@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:6ce222e25ae55813be0f68f5ab1193d21144abc77a3364245b75a94767bb267f",
+  "claims": [
+    {
+      "id": "claim_e3dbf386461248ce9f4ceade1a0c76a2",
+      "statement": "Pi-Bolt is a second front end over the same out-of-store-symlinked ~/.pi/agent tree rather than a second configuration, so settings, extensions, skills, agents and the sepia theme all come from features/pi-coding-agent, the feature adds only the binary, and the launcher is named pi-bolt so the two runtimes stay distinguishable at the prompt.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-bolt/AGENTS.md#L15-L26",
+          "version": "repo-lines-v1:sha256:250baee07aab8a525f9d3e650c935f712d379e84387b8683257666baaf125c0e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0NTZjMGZjZmViNWQ2YWJmMDA0ZmFjZjFkOTk4MmVkNzgwODYwOTkzNmQ0Mjg4MWZlNzM1M2NlMWYwZjZhMzEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVmYzU5OTczMzgxYjIwOGY3Nzc5OWE2Zjc1MDc0NTE3M2Y4NTcwNTE5YWFjZWMzOGRjM2EyNTkzYzQxNTI0ZjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0MWZhODY5M2M3ZDZkZmJhZjk0M2RmMDA3NmQxOGJmMzBkZmI1YTJhZmY2ZTUxZjhiZjQxNWM4NjY5MjkzZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQ3OWFhNzM1MGI2YWQ5Y2I1MWU2YWEzNWFlMzUxMmYxYjlmYTk1ZDdmZmQ0YjU4NTZmODUxNGE2Y2VkODcwNzMifQ"
+        },
+        {
+          "resource": "repo://modules/features/pi-bolt/default.nix#L1-L12",
+          "version": "repo-lines-v1:sha256:f92ecce1353258c250a9c012d59b480a6fc1e953c3812164e1479c781b8711c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ODEzMjg0NTgzNmE3OGQ3MDcxZTkyYjhjYzEwMzBkNDI5OWI0ZTViZWI1NjFiNzVkNTQ0NTNlOGViOTc5NDAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUwMzEyNjI3NGZmMGEwNzE5ZTVjNmZiYmU1YzEzOGJlNWIxMDk4MmQ2OTE1YmUzN2ZhZDdjNTcyOTY2MTFlMzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlYjY2YjNiOWQxYjMwMGJiMmZkODZiNWM1MTU5MWFlYWY0MDkwYWQ4Yjk5NjAxN2FmOWIxODQxZTZlZjEyNjEifQ"
+        },
+        {
+          "resource": "repo://modules/features/pi-bolt/default.nix#L48-L56",
+          "version": "repo-lines-v1:sha256:fe42cd395a0ff47804f3be95ef7e6a47ee2b155d35830bb5a0bee5c7f47e5d74:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGRmNDk1ZTJkZmJkNjFhY2M2NjExNmUwNWIwNzdmYWNkNjIxODc2MWJjOWUxYWI0OGFmYjdjN2FmMTFjYTcwYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjllYmI4YzhmY2I5NmVjNGU1NzJjNDIzODFlZTk3OTFiODEwZWEyYmRkYTM3MjMwYzE1Zjk1ZjU3NDBhZjAzNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGU1M2MwNzIxMzdkMDgyM2VlNWM3MGUzODBiYzI0NTg5YWMzN2YwYWE0ODQ2OTViY2ZjMTU1MTQyYWQ4NTk4OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5b087c22118d49cfa881136c55be9dda",
+      "statement": "Pi-Bolt's executable is a Bun standalone binary that maps its own file, so only patchelf --set-interpreter is safe: adding DT_RPATH or DT_RUNPATH segfaults before any output regardless of the rpath value, and running it through an explicit ld.so crashes with SIGBUS because /proc/self/exe becomes the loader.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-bolt/_pi-bolt.pkg.nix#L145-L165",
+          "version": "repo-lines-v1:sha256:5cef94a29b328c25dda2d744fb9519daaeabba23a8e461cbad3e32be4447a8a4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiMDA5NzNmZDhlNTdjMjY1ODdjMTBiMGZkNzlhMzc0YjVhMzY5YTVkMGNhMDUyZDdmMjBjYmEyOTUwZDg1NjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYxMWVmNjE4MjdkMDE4ZTM2ODY4OGExMmQyOGE1NTMxOGI4YTA5YTU3MjIwYWI4YmY0MGY3YWE0NmQ1MWE3YjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmODIyYjRkNzQzZGUzNmUyNmRlZjhjYTcyYjA5MTA3YTQ4MTk1MmY0MWQ3Mjg3MTM4NWNhYTljMjk1ZDYyNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYxMDYxZjQwYTM0MGZmNjIwMjJkMmQ3NzM3ZWU0ZGE4NzI0YmUzNjYwZDQ1MjlhMzAxMDg4ZjY2ODJjZjBhMDkifQ"
+        },
+        {
+          "resource": "repo://modules/features/pi-bolt/_pi-bolt.pkg.nix#L20-L48",
+          "version": "repo-lines-v1:sha256:678f2ddcad12cae6ba76a7afdb5cee30798be597c4309d4476081f7e757056d0:eyJzZWxlY3RlZExpbmVDb3VudCI6MjksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzN2ExNDgxNjM2Njg3YTY5MzhjYjA2NWFmNDcyNTA3MjNhNjRjMGEwYWRlOTMwOTM4NDgyNTM1MzAxYTU1NzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRjMjA3M2U4MmU1NWZlYmU1NGMwODQzYzIzMDNhNWMwZTM0MGNlYmYwZDkyNjk3Yzk0YTVjYjBhYTkxNDU2NzEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImQ2YjMyODcyZGIwOTY3ZGU3MzNjN2JkOTgzZjM5NzQ5MWZmNjNiODQ4NWU2ZTY0OWM1N2E1YWE4N2JhZjUzZWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEwOGM4ZWIyODNlNWJiYWFkMzBkNjUzZDAyOGFlYTRlY2Y3OThjOTQ4OGNlY2VjM2E3OWJmMzRlZjExZmRiN2IifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6aff000c27f143a2b8911cd4b56df0d3",
+      "statement": "bin/pi-bolt is a makeWrapper launcher that prepends the Nix glibc lib to LD_LIBRARY_PATH rather than a symlink, because no rpath can be set and the inherited variable is the only remaining way to resolve libc, libm, libpthread and libdl.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-bolt/_pi-bolt.pkg.nix#L145-L181",
+          "version": "repo-lines-v1:sha256:e73acd06b10cde7f682f7f0b8dda6d53cfa0236b231ae64dd4f87cbe0d91bb08:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJiMDA5NzNmZDhlNTdjMjY1ODdjMTBiMGZkNzlhMzc0YjVhMzY5YTVkMGNhMDUyZDdmMjBjYmEyOTUwZDg1NjQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk0MDBkYWI3MmY5YTMxMGI4ZWZmNzE5NDk1OTJkZjZkNmM1ZTVkZDA0YTc3ZjIzNGNkODRjMzNjZjNlODMwMGIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJmODIyYjRkNzQzZGUzNmUyNmRlZjhjYTcyYjA5MTA3YTQ4MTk1MmY0MWQ3Mjg3MTM4NWNhYTljMjk1ZDYyNTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA2MzY3OTQ3Y2RiMzIyM2M4MGM1YmUxNWY0MmI4OWE1MjBiZTQ0YzQ1YmRkNTM4NzA1NGM1NmQ4NzFhYWFhMTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_decd3f83b70940e3af35efa63c5c9ecb",
+      "statement": "The X11 native module is the one ELF that does get a real rpath over libc and libxcb, because it is an ordinary dlopen'd shared object, and dontPatchELF keeps stdenv's shrink-rpath hook from dropping that rpath or re-touching the main executable.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-bolt/_pi-bolt.pkg.nix#L166-L175",
+          "version": "repo-lines-v1:sha256:4c901cf24d1651a282eee1e32d57096e93b3ca47036e0169d74cfd7daaf9237e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5OTNiNTU1MjU3NWFlZTJmZDViNmQ0M2RiMWNmZDE1YjI2YjliYjg1ZmI1Y2E5NGJkMGZlN2UxMWY1NmRiMjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0NWQ5MmI1ODExNjQyMTA1ZmMyYWFmYzA4YzFkN2FkMTM1OWEzOTJlN2Q2ZGNiODVjNGYwOWYzOTVlMWMzYWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZlYTUwMTc5MTM1NDJlMDlhMjBlM2JjYTliOTVmZDAwZTZiNzZmNGJkMDY2MjVmZjg5OWExZTAwMTI3NTA3ZmQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjllNjExZGNlZDBiODc0ZGJlMmE0YTBmM2Q1MGI1ZGE0OTExNjU4OTIzOWJkOTkzMGNjNjA0ZjM2YzA1MTFkZTkifQ"
+        },
+        {
+          "resource": "repo://modules/features/pi-bolt/_pi-bolt.pkg.nix#L58-L70",
+          "version": "repo-lines-v1:sha256:38f21c554622c681018ad3d9f9528c575e49c113eda3cac8a5bd827883b4a637:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiYzRmMDVmNDNmMmJiMTM3N2UyMDMyZTFkMzg1ZTZjNGE4MjgzOTcyOWIzNzU3YmU4YWRlOTUzMmFlNjYyY2QiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmMGVhZWY5ZWVmNDg2YzIxZTFmM2EzMzA0ZDE0NTQ0NTk5NDhmYzRhNTM0ZjhjN2MzNWFlYmI3MjI1M2Y1MWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA1MmU4ZmQ1ZmJhMjQzNzNlYTAwZDkxMzcyZDI4YmQwMzNmNWIzMTliYjdjZGZiZWZkYzMxNmNlNjM3OTAzMzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI5NGU4ZTY2Y2RkNzE1MDdjZDA1ZTI1ZjlkNmI2NTBkN2QxYjg0YTg0MzhlNzAzODUzMGRiYTQ0NWRkMTc5MDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c3a1a978a7354cd4b8e5f9ca1441dbd0",
+      "statement": "installCheckPhase asserts both that pi-bolt --version names the pinned Pi-Bolt version and that ldd resolves libxcb from the X11 native module, because a wrong asset, a bad interpreter rewrite or a missing library all produce a binary that parses fine and dies on first exec.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-bolt/_pi-bolt.pkg.nix#L186-L212",
+          "version": "repo-lines-v1:sha256:617fa346b35ad424f04478af0da215aa8a8ffeae7a317cff3a26ae5f96d8eeab:eyJzZWxlY3RlZExpbmVDb3VudCI6MjcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjMxZjAxYWMwMDk4NmNmNWJiMWUxNGJhYmI3YjRkMTllZTNhYjg1MTFlNjE1N2ZlMzBlMjk4MDJiNTBmY2ZmNzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjOGM5ZTdiM2JlOTUwZWIwYjRhYTZkYzE1NTk4Y2YwMDc0ZmVkNGY4NzIxYjU0OTZlYjRiMDNjNzNmOGZmODkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f7d882fa88ee4b8ba4b1d403df0b5ffd",
+      "statement": "The variant follows the CPU rather than the platform: x64 requires AVX2 and SSE4.2 and dies with Illegal instruction without them, x64-baseline needs only SSE4.2 and arm64 covers aarch64, and it is a callPackage argument rather than an option because the default is right for both hosts.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-bolt/AGENTS.md#L32-L40",
+          "version": "repo-lines-v1:sha256:acc2b8c59481cdacc3d3798d997116fca30c15390db524c8b2b829ab6e8ccff3:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2Y5YWJkMmMyM2I0NWM3MzhjYTJkZDA3M2I0Zjc2ZWUzYzRiMDhmY2UwMGFhN2IzZTExYmJmYjBmOWY4MmE0ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDEyMWRiNjExOGRhYjhhMmZkMmY1ZjQzMmVlYmRhMzIzODE2MjM4ZGY0NmZjZjdmNzY2NzhlNzM2Mzc1NjkxOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmQ3MzZmMGIwMzEzZTE0MmI5MjMyMDhhM2U4MDhhNzUzMGRhNTc4MWQwZGRhMjQwNjkyNzcyNjhjMjgwY2VmZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTg3NTEzMDk1NTg5NDkwNmRmZjljYmNlMTY1MjE4NzM4OTQyZTljMjNiMmQ4ZGQxMmIxMjQ2MTI5OGEyZWY1OCJ9"
+        },
+        {
+          "resource": "repo://modules/features/pi-bolt/_pi-bolt.pkg.nix#L150-L160",
+          "version": "repo-lines-v1:sha256:1014f53fa18fb21efe1ddf46684130c3457ebced4db9dd22ae2373e679b0bd4f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJmNDFjYjg2MTIwYWJlMjE2ZTZhY2EwYWVkNTRmMjZlYWIyOWE4M2I5OWUyMjA2OWJmOTU2YmFmOTJhODczOWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhYWU4YTBjYTc2Zjk4ZjdiN2RjNzk4NDk1MWQ2M2U1N2RiM2M2NDU1NzljYTUxYmFkNmE1MzlkNjE0ZWRiYmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjkxYjFkOTY1ZjFmODUwODI2NGZmZTUxODcxY2Q3YzIyYjA0OGQ4N2I3ZmU0ZWViM2RkNDVlNmYwN2Q0M2I2YjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM1ZDJhYjZiZDI3MjA0MDViOTlhN2I0OGM1MWZhMDRjM2FjZWNlZDkyMTRkZGUyNmE5YTQwZDFkZThjMzc4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_43c3608388754477af0b026f7fd4aa04",
+      "statement": "The pinned release embeds its own Pi build which is not necessarily pkgs.pi-coding-agent's version, and because the npm extension peer ranges were resolved against the nixpkgs Pi, a bump must be followed by pi-bolt list and pi-bolt doctor to confirm the shared config still loads rather than assuming forward compatibility.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-bolt/AGENTS.md#L40-L44",
+          "version": "repo-lines-v1:sha256:3c7c861b003c52ac00be77845eaa9a7558484ef30e74c368fd1f54b1756143a1:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDEyMWRiNjExOGRhYjhhMmZkMmY1ZjQzMmVlYmRhMzIzODE2MjM4ZGY0NmZjZjdmNzY2NzhlNzM2Mzc1NjkxOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjQ1NTEzZWM4NGY1YzcxYzkzM2Q1NjBjMjYwNWJhZWFjNzYxM2Q0MGI2NmEyYjk2NzQ0Y2VhZjI5MGU0YTNiMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTZmMjZmODM1ZjBkYzY1NmE4ZWNkNzc0M2IzY2Q1ODg1OGQ2ZmIwNzVkOWQ4NjdkZTdlZDc2ZWU3ZGUwNWFhYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTA5OGZkODliMGYzMzRjMTZlZjVhYjczNTUwZDExM2IwMDc0OTNiM2U0NjU3ZDFhNmZkNGUxZGFlYTk3Mzg4NyJ9"
+        },
+        {
+          "resource": "repo://modules/features/pi-bolt/default.nix#L14-L24",
+          "version": "repo-lines-v1:sha256:48ae0c1b070e695468e9efb1f7e30dae704c7ef52fc5a54ac5e02f64337b057e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwMjcxNDFmNzcwNmM5YWFlOWNmOTNhYjliZjJiYzRjYjY0N2U1ZmZiYTI5MDUwZWJmN2ViNzlmMjYwNjA2NDQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkYzcyNWNmNjg3YzliMTk0YTI1NzViZDJkMjI4ZWQ1NWQ3NzRiYWIwNDdjNGVkZmY3MWExZWZkZTcwOWVjYzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImM1YmY5NTE5ZmJkOTJhYjIxYjkwNDE2ODY2MjY2MzllM2RmZWQ5NGUwNzJiOTIyYmY3YzE1OTczN2VhNzczZmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc0MGQ0ZWQ4YThmZWQyNzZjYzIzMGY3YmU0MGY4YmQ1ZTYyNDJlNmM5N2MxMjMwNTUxODc5MjliNDIxODI4NmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6bc2d294512d4451a437d2fdaf943d3c",
+      "statement": "pi-bolt update is not the update path: it installs a release into ~/.pi-bolt and rewrites ~/.local/bin/pi-bolt, neither of which affects the store copy on PATH, so currency is a pinnedVersion plus hash bump in the derivation.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-bolt/AGENTS.md#L44-L48",
+          "version": "repo-lines-v1:sha256:b89ac07ed49cd78d91cf27f72a5699440c5fc40dad86927acb0863f5db4cbf5e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjQ1NTEzZWM4NGY1YzcxYzkzM2Q1NjBjMjYwNWJhZWFjNzYxM2Q0MGI2NmEyYjk2NzQ0Y2VhZjI5MGU0YTNiMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWJkZmE3MzcwMzI3MjJmNTcyYWUxZmNmZjgwZGQzNzM0Nzk3MGI2Njg5ZjhiYzVhNTc0YWNhZDg2NjBlMTFlOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOTg3NTEzMDk1NTg5NDkwNmRmZjljYmNlMTY1MjE4NzM4OTQyZTljMjNiMmQ4ZGQxMmIxMjQ2MTI5OGEyZWY1OCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDZmNjhlM2RlZDE3YTA5NTNiNDk2NzQyN2M1ZmE2ZDZmYWM3Y2M1YmZlYjhhZjEwMjJiOTAwNTAxNjk1YTJhMiJ9"
+        },
+        {
+          "resource": "repo://modules/features/pi-bolt/default.nix#L24-L28",
+          "version": "repo-lines-v1:sha256:5f0947dfefdbf70c3fdd352cd4ae692e313750004cf19b02e52999964876045f:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWRjNzI1Y2Y2ODdjOWIxOTRhMjU3NWJkMmQyMjhlZDU1ZDc3NGJhYjA0N2M0ZWRmZjcxYTFlZmRlNzA5ZWNjOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjg1MDZmZDBlZDMzMzRiNGI3NjA0MTU0MmU2ZDg2NTUxMjZlMTIxMTg1ZThjMmI4ZjYxZjE4ODRmMTEzZWRiMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2JlN2FhYzlkMjU0MjgzMzI5ZGM5MzhmMTFkNDQwZGViYWQxYzUyZDZmYTM1ZmY5MTdlYWQyYmU2NTMyNzdmNiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzJkMDEwYTRjMTNjNjI5YjgyNzM0ODE0MzEwYjk5OWRkZTlmYjNiYzIzOTQxMGYyZjY0NDU5NWI3OWRkOTg2NiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fb1e3e2e5f1b4463b97bc53824d1d62c",
+      "statement": "herdr grants pane lifecycle authority only to a hard-coded (source, agent) allowlist in its own binary, and Pi-Bolt's compiled-in reporter identifies as (pi-bolt, pi-bolt), which is not on it, so herdr keeps screen-scraping the pane and misreads a working Pi-Bolt as blocked.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-coding-agent/home/agent/AGENTS.md#L78-L88",
+          "version": "repo-lines-v1:sha256:f3adac78378c32d4d58cfc51ef1f658df031657ac18d7887b2a4bbd2714f226b:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyMzVmMjRhY2ZkMWU2ZTI2ZjFmYjlhM2Y1MzM4MjlmNmI4OWFmOTZkOTcxYjYzMjU2NjYxZTUxYmNhNDVkMDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRlMTVlMWFkMTgzNjM1MzBjMDg0Njk2YTkzMmQ4NzA1ZTIwMzMwOGJhYjk0ZWZjZDM2YWI1YmZhNTA2YWVlMDgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjFiOTEzZmJlYjVhOTljYmZhNzgzNDA3MjVlYjNkYWQwNmNiN2Y0YWM3NTkzNjFjOWQwMjU5Yzc4YTFjNWZjYWMifQ"
+        },
+        {
+          "resource": "repo://modules/features/pi-coding-agent/home/agent/extensions/herdr-pi-bolt-state.ts#L1-L30",
+          "version": "repo-lines-v1:sha256:31a330cc7a2e5bc1bd438347c3914889ca498c6bf04bb05f122a7f68a3afb6aa:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFlMWM5N2QxZjE4MGIzNWUzMDZlMGMzNzU3YWJkNTMxZTZmZDRjM2NiZGM3MWRlNzFhYmJhNzk4ZWYyMjc5NTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjljYjRlMzExMjVkMjYzY2FhMjg1YWQwNTg4OGZhNDMwZjBjYTA0MjIwZjY5MWJiOWZiMGM4NDJlMDFlMWE4ZmMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0OTAzNTk0ZjlmNTE3ZDk5MDAwZmYwM2RmZjQ2Yzc3MTIxNzBmMWE5MDQ1OGRhMDNmODRkODBjZTg5NmJmODQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2d874f70080e442ebadf4c33420389d9",
+      "statement": "herdr-pi-bolt-state.ts reports under herdr's own (herdr:pi, pi) pair with pi-bolt --session as the resume command, and no-ops unless process.execPath matches pi-bolt or PI_HERDR_NO_SELF_REPORT is 1, so plain pi keeps using herdr's integration.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-coding-agent/home/agent/extensions/herdr-pi-bolt-state.ts#L110-L120",
+          "version": "repo-lines-v1:sha256:07b01125d464a8b75bd52ef355d71fb4cfbe0fcbcc8594253fa9eec7de498f74:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlOWEwNjE3ZDhmNTgyYzQ5NjgyNjU1ZjBiMDk3ZTM4MGJhZjM0MmM0MDczNDJiZTEwZWM2NWU5ZTNjNzM2Y2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVjZjFlYzgzYzcyM2QwOTQ1YmY2YzQ1OWY4MTdkOTBkYzM4Y2Q1YzdiYTI4NTZkYjVkMWEwMWFmMzI0NDJkOTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2OGU4MDI3ZjMyNjYyMmU2YmI4NjA2MThhMDgwOTA0OGJlZTU4MzJhN2Y2NTI3NWMzMjY4YzAyNzkwYjU5MTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImJmODkxOWJhNjg1MTY5MDNjNTJjYjI0NDQ2ZTk0YzhhOGEzYzdlMzUyODlkOTVjZDhmMTAwYjA0ZDVkZjFhNmYifQ"
+        },
+        {
+          "resource": "repo://modules/features/pi-coding-agent/home/agent/extensions/herdr-pi-bolt-state.ts#L33-L51",
+          "version": "repo-lines-v1:sha256:6fbd82db3355776ac2683c8cf331122543a614408f42a9edf535f3e3c2072a64:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZiOWMwMTU0NGYwY2FlMGVkNDhkN2UxMDVhZWVlMjVmOTYyMWVhNDY1MzI0NWQ5OTE5NTQwZmJkMTZjNGM5MDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwNGUzMWQ4ZWQ1Y2IyYTA4OTQ5OGU0YmMxYWM5YjBjM2U1MDYyYmJhYzlmNTM0NDY3MjI3MGE3YTdlOGY0YjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImY1NDJiZDc4NjgzYWE3MTIyZDcyZmY1OTJjZTczODU2NzU4MWU0YWQ3ZDU1YmI3OGVkODJkOWE1OWE3MWUxZjUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4NWQyMWY0ZDA3NDc5Y2Q1ZjAwMzRkODczOTBlZmQ2MzFlM2YwYzc5NTc4MTc0ZDY5NjJhNzA4NzVkMTQ5ODIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_cf1b1f810e9148cf9b965668c520c633",
+      "statement": "The extension file must not be named herdr-agent-state.ts because Pi-Bolt skips that name as herdr's own Pi integration, and the two reporters cannot coexist because herdr keeps exactly one hook authority per pane so the last report wins and a second wrong reporter flaps both state and label.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-coding-agent/home/agent/AGENTS.md#L88-L98",
+          "version": "repo-lines-v1:sha256:fd6dd5473f618594cc9ddd4201c450c55bc264c2a4166ca3d4f1b40af8f64a16:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYyMzVmMjRhY2ZkMWU2ZTI2ZjFmYjlhM2Y1MzM4MjlmNmI4OWFmOTZkOTcxYjYzMjU2NjYxZTUxYmNhNDVkMDkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjY0YzlkYjk3Y2FkZmE0OWE1N2E3MGU0OWVjNWY3YTI1ODFiMjU5YzAwNzU4OWRjMjc2MzJlMDIzZTQ1NTQ3OGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNjYjk1ODhjODJkZDNhYWY3MGY4MzRjMjA0NzM5MTAwOGQyZjBmNTlhNzdkMjc5N2ZhYjAzZjRhNGFiMDdjYWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg3YWQ0YTljYmM0MjhmNGY5MmFiY2YzODI1ZTg4ZjIzNjY5OTI0OGYzMTk5NTZiOWU3YTNjNjJiNTdhMzdhNzEifQ"
+        },
+        {
+          "resource": "repo://modules/features/pi-coding-agent/home/agent/extensions/herdr-pi-bolt-state.ts#L17-L29",
+          "version": "repo-lines-v1:sha256:cd36d3e489d89f9ec9d73a8d273da2c5d4fb1c782fe812c2a22ae0127a53b0bf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQyODQyYzdiZDAzOGZhYjQ0YjVlNzU4MjYyMjQ4NTgwNGRjZDlhY2Y0M2FlZjAxZDJmZjY5YzZlMzY0NGZjZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQzMjUyMjkyOTgyYzQ3NmZkY2NhM2EzYjQ0MjUwYWE5Mjk3MWQ4YTZhMjU3Yjc4NjQwZGFlNGI4ZDllYzliNzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY1NDJiZDc4NjgzYWE3MTIyZDcyZmY1OTJjZTczODU2NzU4MWU0YWQ3ZDU1YmI3OGVkODJkOWE1OWE3MWUxZjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5cca6518741d470aa4c6636dc73f21b6",
+      "statement": "The DOX contract states that settings.json carries \"extensions\": [\"-builtin:herdr\"] to turn Pi-Bolt's built-in reporter off, but the tracked settings.json's top-level extensions array holds only /home/davr/.local/share/opencode-console/cli/pi-extension.js, so the documented opt-out is absent from the committed file and both reporters would load.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-coding-agent/home/agent/AGENTS.md#L100-L104",
+          "version": "repo-lines-v1:sha256:f1c29466d4ed1b0a1d3b1f38c93889a15f0d64a130cb613a19b2e5e28ff25de4:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2EyNzhmYzE3ODMwYjVjNjk5YWYyNjQ2NjIxMTUzZWNjNDU4NDAwZWI3YjFiOTY1MjhhYWQ2ZTk3ZDcxMDNmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTJhNGMxNWMwMjIwMGNlMTExZTRhNTc0NTJkZWFhZDA2NjViNjk5ZjVjMTVkYTVmYTg2NjViMGUxN2Q0MzBhNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDkxODdiNjg5YjNhZDQzMjVkZTEzZmJlOTYwM2Q2ODNkYzgwZjlhZWI0YTJiZjlhODUyOGNkNDQyODJhNWYwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiM2IwMGJlZjNiNzYyY2FmNzhlM2M4YzJmMjU5ZmY4NTM4M2I4MjYzZTMxZTBmNmM4ODk5Y2EwYzJlMzg1MWY4NCJ9"
+        },
+        {
+          "resource": "repo://modules/features/pi-coding-agent/home/agent/settings.json#L78-L80",
+          "version": "repo-lines-v1:sha256:38db8419be6f3570638808b27a2fbc0dea98abc70cf58667ec99ca44f50901ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzdlNzUwZjkyM2JlMjMxNjc4YjdiYmVjN2I1NDA5ZDFlMTRiYzJmZTk0MjhkMTcwOGE4ZjhmMzcxZmVlZDRkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzA2NDhmNzdmZDVhOWM2M2IzY2RkMGFmNDlkYWExMjk5MjIwYjc1NDFlODhjYTE3ZWZlMWE2YTExNGI5ZmYyYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOWVjN2U4MzE2YzExY2U1NGQxOWQwODA5YTY0OTJjOWZhZmJlZDg5MzYxNmM4YjczMDhlOWQ0YzJiNGM5MWIzNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDEwYjM2YWE3NGE1OWJjZjRhODgxODU4MzdmNjU4YWZhZjM2NDZlZmYyYmIxNmMzOTI4ZDBlOTMzNWU5NDVkMiJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-29T20:38:54.907Z"
+  }
+}

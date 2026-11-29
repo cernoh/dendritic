@@ -1,0 +1,43 @@
+# OpenWiki read boundary for this dendritic Nix flake.
+#
+# This checkout is also the live out-of-store runtime tree for `~/.pi/agent`
+# (via modules/features/pi-coding-agent/home/agent), so it holds provider
+# credentials, agent session transcripts and multi-hundred-MB generated state
+# beside the source. Everything below is excluded from filesystem discovery,
+# from shell execute, and therefore from the generated wiki.
+#
+# Anchoring matters: a pattern containing a slash is matched from the repo root
+# (never at arbitrary depth), so nested trees are written with a leading `**/`.
+
+# --- Credentials and provider secrets: never read, never described ---
+**/auth.json
+**/mcp-auth.json
+**/pi-freeflow-relay-state.json
+**/.env
+**/.env.*
+
+# --- Installed extension tree (~555M): vendored third-party code ---
+**/node_modules/
+
+# --- Agent runtime state: session transcripts, caches, logs ---
+**/home/agent/sessions/
+**/home/agent/pi-sessions/
+**/home/agent/cache/
+**/home/agent/tasks/
+**/home/agent/git/
+**/home/agent/pi-freeflow-daemon-src/
+**/home/agent/*.log
+**/home/agent/*.log.*
+.pi/tasks/
+.pi/delegate/
+
+# --- Generated indexes and scratch worktrees ---
+.codegraph/
+.worktrees/
+.jj/
+SLSsteam_Download/
+
+# --- Build outputs and crash artifacts ---
+/result
+result-*
+*.core

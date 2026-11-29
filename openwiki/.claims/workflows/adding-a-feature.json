@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:f0ac69cc98e1d090269baac4667ae4a56f594f805667b1d77103f41069970a6f",
+  "claims": [
+    {
+      "id": "claim_4a19ae3716ad432bb2c6adc6bf618980",
+      "statement": "Copying modules/features/_template to features/<name> and renaming is the only step that registers a new feature, because the leading underscore is why import-tree skips the template directory.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/AGENTS.md#L56-L56",
+          "version": "repo-lines-v1:sha256:be96602aa9a21b3be2c29ed7daff3c2f8f6d6711e9f7b13db110c1c6a81db84d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU5NjYwMmFhOWEyMWIzYmUyYzI5ZWQ3ZGFmZjNjMmY4ZjZkNjcxMWU5ZjdiMTNkYjExMGMxYzZhODFkYjg0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU5NjYwMmFhOWEyMWIzYmUyYzI5ZWQ3ZGFmZjNjMmY4ZjZkNjcxMWU5ZjdiMTNkYjExMGMxYzZhODFkYjg0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWIzY2VlNGM5MjdjMzBiZGJiOWMxZGFhYzhkMmFlYmU4MTdlNGQwYmQwMTFlZGJkODNiMjdhZTQ5NjM2YzQ3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDhjOWE0YTVkNmYyM2I3ZDhjY2EzMDk4OWJhN2YzOGE5YjgxMDZlZDZlZTI4YjQ3YTgzNWE5ZTk1YzcwZDM0YiJ9"
+        },
+        {
+          "resource": "repo://modules/features/_template/default.nix#L1-L11",
+          "version": "repo-lines-v1:sha256:4e8130f7fcc2775aea769fab6f789145536e8ce8b173c48759f323e1a99e5bed:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFjYzcwNGM1OWNkYjRjYjJhOTdiN2ExNGUzNzNmMDBiM2FlOWZhZDcwZTU5MDJhYzlmMzEwMzQ2NmU3YzA2ZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg5YmQ5MWY4ZjkxOWMwZjIxMTAzMzg5YzFjNDViYmEyODM3Y2I0OWE0MzUwOWZhNmY0YmY5M2M4MjRlM2VhNzgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE2MTBiZjEzNjZmODA3NGVmNmZmNWM2YTJjZGQwMjMxODAyNTg1NzcwZWVmMjcwYThlNzdhOWIwNWJjZTY4ZjkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3e33e5bd3a874ddbaa396a92c6bf73f1",
+      "statement": "The template ships both module halves stubbed plus a single let-binding for the name, so exports, option prefixes and any ~/.config path derive from one definition, and the half that does not apply is deleted rather than disabled.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/_template/default.nix#L30-L90",
+          "version": "repo-lines-v1:sha256:8373615fb512d7a830d0a19c248f6919f83b4590ea02aeba4fc218e2fb8ca3a5:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjU2M2ZmMjIwNGZiYjkzMjUyYWM5Y2E5MzQzNWRkMzI5OTI3YmI3Y2UyZTZiMTU5NDQ2MDEyNjQyNzE0NjlmODEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFlZjc1ZGY5MjBhY2JmMDk4MzllZDk2M2Y5ZDQ1MjgzMmM0N2U4NzRkYTJhZWJkZmQyYzE2NzBlYzBiZWI5YjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8513e716c2ce4649a36f46039ed22242",
+      "statement": "The module flavour follows the scope — flake.nixosModules for daemons, system packages and NixOS options, flake.homeManagerModules for dotfiles and user units — and moduleWithSystem is only needed when the module reaches this repo's own per-system packages through self'.packages.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/AGENTS.md#L11-L14",
+          "version": "repo-lines-v1:sha256:53e69e595c8dec5364cd8db50255924395693a1daba190811cbe9b2e7fbfbb86:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTE4OGU1ZmRjZWI3ZDkyM2NjOGIwODk1MTU0ZjVlMmQ0YmFiYWI4NWRkYmQ0MTAwYzBjZDM2ZTRmNjcxZWU4MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmZhNTE0NjFmOGNjZWJiMGQzMWI1NTc4MmI0NzQ1MGMzMWUyYWZlNDgwZTU2YjY3ZDYzNjc0Y2E1YjY0NDNjOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmFmYjljZDNiNTVlNmI0M2QyMTY1OTQyNDg2YThhY2RiNjdlYmVjMDkyOTgyNWI2N2NkNmMyOGNkNTMzZTBjNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzQzMzIyMGE0OGRiNDQ4ZmJiZjZjNDBlMzQ0MzU1ZTFlZmVhMmY5YzRlOTA2MGM1ZjQ2YzMzMDgyYzljZThhOSJ9"
+        },
+        {
+          "resource": "repo://modules/features/_template/default.nix#L62-L78",
+          "version": "repo-lines-v1:sha256:163b7a842592302076e2b114af938157bf3ea59d5e04b52390b7f664a1484b9f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ODZlMzkyMjZiMWU0ZTJiZjBkYmNjOGNhNzZjMzlmMzlkNDRiNTQxZWU4MzNjMWM2NmYzM2E4ODJjZDM2YjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFmMWY2N2YxYTQ4Zjc3ZDAxOTFjNTc2OTk5ZGVmY2EwYTY5MjUxYjIxNDAwNmMwYTVmYWZlZjY5MGE3M2M5MjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE3M2E2NmEwNjhiNzZiY2RkOTJlMmFhOWUzZGY3MDI1N2QyY2U0NDg3ZDdlNzEyODJkNjQzMjI4YmYxMWRjMWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiM2Y1OWEwOTY4MjhiMTVkNDI0NmZiYjM2NjgxZTk5NjRhMjgwZjkyNWUxYTA0NGZjMWRmOWZlODY3Nzg5YTkifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1eae26448e9a49c6ad3a683e84b57914",
+      "statement": "A feature that must reach only one host exports a NixOS module whose body injects the home-manager half through home-manager.sharedModules, so the NixOS import is the whole enable switch and the other host never builds the service or its package.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/herdr/default.nix#L155-L165",
+          "version": "repo-lines-v1:sha256:18f69e1f3fe793a32dbfda78653d33f46bc856a89d43ec6f87a08e565e2e9a6e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0YzkxN2U1OWEyOTNhMjc1MjI0MTBhM2YwZjlhYzRkOGVkZWM2MWU1ZGJkNDUwZGY0YWM3N2Y3M2JjM2IwYTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY2NGQ3MGZhMmIxYWRiNTE2OTAzNTdhZmJlOGE4ODM3ODI3MmFhN2QwYjQwNWViYjhmODBmMDIxZTMwNDRhYWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_8c0483e435b246bb9700e34f3a4c6e23",
+      "statement": "Non-module files carry the underscore prefix and are imported explicitly, with _<name>.pkg.nix holding a derivation from a pinned flake input that the module exposes through perSystem.packages.<name>.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/AGENTS.md#L24-L25",
+          "version": "repo-lines-v1:sha256:9f98cb98e1829a85a4a426095d41995b75b88514cb751a67091d563bdb69f10f:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNzk5M2YwMjdkMjM1ZWE2OWIxMWZjNjI4OGU3MmVlYjc4OTU1ZDU3NzZjOTVmNzQ5Y2M5Yzc2NDM5YjcxZGYyOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTY3M2NmYzUxOWMwNmNiYmE4Njg5ODc3MmJjN2VlZDFmNWNiYzRmY2RkOTJhYTI2ODcxODNhNDU3ODRkZmYzYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2I4MjZmYjMxZWIwMWY3M2YyM2I0MGJhNGFlZWNlYWNhMDI0MDM0MzFhYWM1MThhOGNkZDFmMDc1YmJjNjIwNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGVmYjg1M2QzMmQxODBiODVmYzdmZTAyMmU1OGJiYTNjOGE4NTk2NWY3Y2M3NDBlMmZjZmQ4NmEyNGNmYzI4ZSJ9"
+        },
+        {
+          "resource": "repo://modules/features/_template/default.nix#L20-L32",
+          "version": "repo-lines-v1:sha256:1a69b09376fdf05d9a7cf4106ee1c14f692f7a7af0098f07bdd2742a77ae7606:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBhZTg2NDNmMThhNjBkM2FlOTcwZmQwMzY5YmFlNjFkNWNlZTMzZDgwNzA2OGFiMzFhMWVlNGViYmZjZmUzZTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZmOTkzN2EwZGI0NmE5YzcxNGNjMjMzMjAwOGVjYTRkMjVkNTY0ZDA1MDZlYmEyMTg2ZjY2NzkwNWRmZGE2MDkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjQxZGI3OWQ4NWFhYmI1OThkNjA4N2MyZGMzZTdjMzdhMmQ4MzUyZjA4MmEyMmUxMjRkMjViOGZjNzNmMjVjOTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUxOGNlYTJhODZmMmUwMTQ5ZTI3NzY1ZmEzMTNjMmE1YTMzNGI1NzUxNDliYzJlMTc0MWI3Mzg0ZjViZWZiNzIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5a56868d9f4048abb30c2f37e281c4ce",
+      "statement": "Config the user edits is delivered through mkOutOfStoreSymlink rather than copied into the store, and because nothing re-renders such a symlink on a switch a startup hook in that config must resolve its binary by name instead of through a baked store path.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/AGENTS.md#L15-L16",
+          "version": "repo-lines-v1:sha256:cbfaf687a10e7d22108ffd125e4157f9c858329f3331157a7bb93f9d6d37afac:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU3ODc0ODQ0ZjgzOWEyYjQ1OTllZmQ0MmIxNGM3ZGVjYzUzZGQ4YjY4YWI3MzhjM2E2NGNjZTJmMmJmZGY2NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTJmNmNiZGFmMmM0OGUxN2RmZWIwN2UxZjMyOTAzMTQzNzVhNTU0ZGM4ZGVkYzRmZDViZGRmOGYwMzVkNzhiZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTg5MDg2MWNlM2E2NzI5ZjAxZWIxYWY1YWIzMTNjOWRkNThlNjM2ZGRkZjgzNmZmYjA4Mzc0ODljYjQyODVkMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjQ3MzkzZGE1NjhkZmM1MzM1ZGNmODMzYzNiN2I1YWNmZDVkOTdhYjE2NmQ0NTlkODUxYWJiYzIxMTQxYjZkMiJ9"
+        },
+        {
+          "resource": "repo://modules/features/_template/default.nix#L68-L76",
+          "version": "repo-lines-v1:sha256:5c4579698108c3a508b00f47e62a839a1203641794be3aea89935962a4602e32:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTYwNmNmMTMzZDdhOTA5ODYyOGY2YzcyNzE3OTkwMzdkOGYwYjBiOGM1ODYxODllY2RmNjM1OGJjZjZlZTk1OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjUwOTg5NzFhMjE1YzgzNmEyOWUzMzY0YmMwY2IwNWY5NGI2MmIwZWI0YWM0ODU3ZWFjNjIyNmUyMmYwNTRiZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNjNlYjhkNzNkZGYzODAwN2ExOGMyMjM0ZWNjYzU5NzNkYWM4YTllODk4MTM5OGViODdhMTA4NTg5MjliOGQyZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzhhYzE1NTJlOGZlNjM5OWJjOTU0MjhjZTM4MzUzZDg0OWJhNWY4NDQ0OWUzOTM1Njg2MDA1NDcyNzM4ZDFlMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_31d125f5534840f5a40c2aa564ffc3d2",
+      "statement": "A feature must be linked from a real consumer chosen by scope — a machine-class bundle in attrs, a cross-host system module, a host preset, or another feature that cannot work without it — and never inlined into an existing module or host preset.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L62-L70",
+          "version": "repo-lines-v1:sha256:455cea049fccdaf81de4d5fc5d5c8b84023a018ec2b9cc053dbbad7d14e56de7:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTEzNWE2MGI4YzRiNzEyOWZhYzhhODE1MzE3Yzg3YjEwNDUxMGU1NjMwY2Q3YTE4MjI4NmQyYWVjYjdmMTg0NyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDAwNjdiNjM2MDRkZTFmMzQ0MGRhZDlhNTM4YmZmNWNmYTA0MzJhODRlZTE4NDU0MGI1MDdjMTU0M2ExMDE0YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNjOTI3MzQzMDRhYTJkYzkzYzliZTg0NmUwNzA3ZmI0NTk1MDAyMzNjNTg5ZjMyZTFiZDQyM2M3ZGFhNjFhNCJ9"
+        },
+        {
+          "resource": "repo://modules/features/AGENTS.md#L56-L59",
+          "version": "repo-lines-v1:sha256:8723fdd46a9ab809bb1766808648080515589ad1f5b3166d96399929b0769c42:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU5NjYwMmFhOWEyMWIzYmUyYzI5ZWQ3ZGFmZjNjMmY4ZjZkNjcxMWU5ZjdiMTNkYjExMGMxYzZhODFkYjg0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTIzMGYwODgzNzIxZTI1Mjg3MTFhMjg1ZDcxYjEwYTE4ZjdhMDM5MDk0MTFjZDljNGNkNjVhMGZmZjRiODVjNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWIzY2VlNGM5MjdjMzBiZGJiOWMxZGFhYzhkMmFlYmU4MTdlNGQwYmQwMTFlZGJkODNiMjdhZTQ5NjM2YzQ3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjMwYTE2ZWEyYzA5MTA4ZGFiMDU1MWY5N2YyNzJmMmFkMzE1NTBiYjJjNDU4YzM4Yzc1NTNkYzgxN2E2YTRhZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_92ae7220af0846cb8f79b9fb5dea627b",
+      "statement": "Three registers record a feature: the Feature table bullet and the Child DOX Index in modules/features/AGENTS.md, and the Features table in README.md; the child AGENTS.md is added only when the directory owns contracts of its own.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/AGENTS.md#L56-L56",
+          "version": "repo-lines-v1:sha256:be96602aa9a21b3be2c29ed7daff3c2f8f6d6711e9f7b13db110c1c6a81db84d:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU5NjYwMmFhOWEyMWIzYmUyYzI5ZWQ3ZGFmZjNjMmY4ZjZkNjcxMWU5ZjdiMTNkYjExMGMxYzZhODFkYjg0ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmU5NjYwMmFhOWEyMWIzYmUyYzI5ZWQ3ZGFmZjNjMmY4ZjZkNjcxMWU5ZjdiMTNkYjExMGMxYzZhODFkYjg0ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWIzY2VlNGM5MjdjMzBiZGJiOWMxZGFhYzhkMmFlYmU4MTdlNGQwYmQwMTFlZGJkODNiMjdhZTQ5NjM2YzQ3ZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDhjOWE0YTVkNmYyM2I3ZDhjY2EzMDk4OWJhN2YzOGE5YjgxMDZlZDZlZTI4YjQ3YTgzNWE5ZTk1YzcwZDM0YiJ9"
+        },
+        {
+          "resource": "repo://modules/features/AGENTS.md#L66-L79",
+          "version": "repo-lines-v1:sha256:afd2a29d8a410e4bb6cbb85bafd40cdb1fef628d12d398fc665f9c14e133b3b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdmMGMxMTk0MWY5YzRhNmNjYThhMzg4ZGYxOWVjYjBiODdiMjAwZTc1OGYwYTE3OTM5MTJhNTM4NjM2ZDA4NzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI2YmRlZjE2OGFiYjMzZmE1ZGZkNDA2ZTljZTE0ZGE1ZGQwZDQzZTE0YjZiNTlmODZkNTE4NzZmY2RkNDAwMDAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYwYjg5YTBkOTc4NmRhNWY0ZjRjYWMyMzI4NDZjZmM2YzcwM2IzZTM2MjQwZTRhN2E1NDE1ODA0ZGU1ODNiZDYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_77789c642e13470181f1cefda55a8017",
+      "statement": "A feature that behaves differently per machine declares dendritic.<name> options that each host assigns from its own _<name>-settings.nix, where an undeclared key is a hard eval error, and reusable values are published at the part's top level as names rather than derivations.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/AGENTS.md#L23-L23",
+          "version": "repo-lines-v1:sha256:80c79b89d2f4c5a077645cb90f10a33e88f8b6171e48ecf196a40109b8ddbbe1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODBjNzliODlkMmY0YzVhMDc3NjQ1Y2I5MGYxMGEzM2U4OGY4YjYxNzFlNDhlY2YxOTZhNDAxMDliOGRkYmJlMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODBjNzliODlkMmY0YzVhMDc3NjQ1Y2I5MGYxMGEzM2U4OGY4YjYxNzFlNDhlY2YxOTZhNDAxMDliOGRkYmJlMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDdhMGI5YzBmOTNhNjljZjZiNGExMGVjOWI1ZjE3YzUzZGZiZDYyOGU4ZGU2NjM2ZjNiMjYxMGFhNGFjMzVkZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGI0ZDg5M2JiMzZjOGUwYWU0ZWVjN2U5Y2RhZWQ0NmFhM2E3MWI2YWFkZTY0Zjc4OTAwMjVmNTFiMjFjNmMzNCJ9"
+        },
+        {
+          "resource": "repo://modules/features/AGENTS.md#L25-L25",
+          "version": "repo-lines-v1:sha256:a673cfc519c06cbba86898772bc7eed1f5cbc4fcdd92aa2687183a45784dff3a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTY3M2NmYzUxOWMwNmNiYmE4Njg5ODc3MmJjN2VlZDFmNWNiYzRmY2RkOTJhYTI2ODcxODNhNDU3ODRkZmYzYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTY3M2NmYzUxOWMwNmNiYmE4Njg5ODc3MmJjN2VlZDFmNWNiYzRmY2RkOTJhYTI2ODcxODNhNDU3ODRkZmYzYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTMyMzFjZjhkMzJjNzc2NjE5NGZjNTEzOWYxMjQxYjcxYTVjNDNjZDcyYmJjNjMwY2YxNmIwNzA2Y2U5MjhhZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGVmYjg1M2QzMmQxODBiODVmYzdmZTAyMmU1OGJiYTNjOGE4NTk2NWY3Y2M3NDBlMmZjZmQ4NmEyNGNmYzI4ZSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_760a0d4a944540c582d38cc68cbcc962",
+      "statement": "Verification starts with nix-instantiate --parse on the new default.nix and a host eval of the resulting option, and the nix flake check ladder covers all features through host imports.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/AGENTS.md#L17-L17",
+          "version": "repo-lines-v1:sha256:3b25d5872a9c3682afb5ad179a6fc9a365ab69daf2a569a29eec0b0161cd27f1:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiM2IyNWQ1ODcyYTljMzY4MmFmYjVhZDE3OWE2ZmM5YTM2NWFiNjlkYWYyYTU2OWEyOWVlYzBiMDE2MWNkMjdmMSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2IyNWQ1ODcyYTljMzY4MmFmYjVhZDE3OWE2ZmM5YTM2NWFiNjlkYWYyYTU2OWEyOWVlYzBiMDE2MWNkMjdmMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDFjZGI2MmIwYzExYTliNTAyYTc0NGI2ZTZjMDFkZGNkYjJiYmQ1MjEzM2ZjZjE4ZThiMWFhOWMzOGQxZGFmMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTlmZTFmN2Q0NzdiNDljZWIxZTViY2E1YjE4MmU0OWFkZDdmOGQ4MWVlN2MyYzNjZWViNGUyNGUxNTQyYzA4NyJ9"
+        },
+        {
+          "resource": "repo://modules/features/AGENTS.md#L62-L64",
+          "version": "repo-lines-v1:sha256:f41321cc3e308a9dbf1d2ded17f7f3ff211d95df14ae737df8e8ebaab06c722b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGZlOWFmMDMzNjcxODNjMjUzMjNkMWEyNDRjNjNiODU5ODNiYmNlYzA5OWUwMjAwNzQ0ZWZiNGJlNTMxMWIxOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2MwYmYyZDRhM2IzY2I4MDMyYWE3MmM2MmE4NjgzYzZmZjQyNGJiMjFhZDRjNmMxM2RhYjAzNGNjNmZmNGNlYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTE4NWVlNjM3NTMzM2FhMDkyNjY1YjBkN2Y2NzIzOWM3OTAzNzkzNDY3OGU2NDZmNDQ0MmQzNGZmN2Y2ZWZlZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTEyYWEzZmU1NjM0NDBmMzZjOGU3ZjJhMDcwZTE4MWU2MGI5NjU1ODE5ODUzYjkxYmE4ZTQzZmFiMTJiMjRkOCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2f7420b245794a6bb7130666a937f33f",
+      "statement": "Two registration traps have diagnostic error shapes: a missing attribute means the file was never git added and is therefore invisible to the flake source copy, and an option does not exist error means a custom flake output was defined inside perSystem instead of at the part's top level.",
+      "evidence": [
+        {
+          "resource": "repo://modules/AGENTS.md#L19-L20",
+          "version": "repo-lines-v1:sha256:1be56f2b1809b3cf8bba0f27e96324150f33301ccd080ae9426259d11201c2c0:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNmEzZDg0ODg1YjJhYjlhNjFmYzA2YWU3NjQzMzIxZmM0MTVlYzgyNmRjYmRhOTJlYzhkMzQ3OTNkMzI3N2E4NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjdlMTc4OGZkNGU3OWRjZmMzY2Q1OTgzY2ZjMGYyMzFlNzY2YTQyY2VlMGVhNjU5Y2MwODFiMjM5ZjE5NmQ0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYmZkMTM5N2YwOWJlNTRiZWFiMzYzYjEwNTZlZjI5N2ViMDNhMzk0N2U0NWJhOTkyMjY4NDQyODVjNGEwNzljMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTdiOTNhZjA1NzViNzljODA5ZjM5MDE4MTdjZTM4ODg3NDYwOTJmYTZmNzI3NjlhNjNlMWQwM2MxYmMxNmQ3MSJ9"
+        },
+        {
+          "resource": "repo://modules/AGENTS.md#L22-L22",
+          "version": "repo-lines-v1:sha256:cf5e915deee29ae7ee6bf5b14e893cb0aadccba64d931a2caeb6acc1f58d47af:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2Y1ZTkxNWRlZWUyOWFlN2VlNmJmNWIxNGU4OTNjYjBhYWRjY2JhNjRkOTMxYTJjYWViNmFjYzFmNThkNDdhZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2Y1ZTkxNWRlZWUyOWFlN2VlNmJmNWIxNGU4OTNjYjBhYWRjY2JhNjRkOTMxYTJjYWViNmFjYzFmNThkNDdhZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGZlY2Y3YmJmYTY5NjRlMjY4MzNjMzZkNmI2OTk1YjUxYzhjODE2ODc3ODAzM2IzNDMxZDVmOTNmYTE5OWFiYyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDY5Mzk1M2JjN2M5NjgwM2Y3MTk5YzM1ZGYxMDc1YWY1NDNhNWFlODY0ZmE0YmNhYjIzOWUxMDVhZDZjYWY1OSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_2238fd7b538441e48d0da6d04a682e62",
+      "statement": "The template's AGENTS.md scaffold states that a feature with no contracts of its own should not have one at all, because a copy of the parent's rules goes stale the moment one of them changes.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/_template/AGENTS.md#L1-L14",
+          "version": "repo-lines-v1:sha256:2baae71869277d09453e05deb302ad476cd013403df0715f72bc5f0c9af70de9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMzOTdhZjYyNWZhN2QzOTYwNzAxM2I2NmEwMzk5ZDAzNzkzY2NhNTU5ZmViMTdjMzM5NmNkNzAxNzE4MDg0NWYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM2NmZmZjRkZWYxZTM5YmVlYzhmMGQ4ZDYyMDdlMTViNzA2YWQzZDQzODVkNWY4N2FjNGZkZTNkOGM1YTljMTkifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-29T20:38:54.907Z"
+  }
+}

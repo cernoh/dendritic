@@ -1,0 +1,168 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:c9220cec85735f12b65c57d3cfc4538980a1c462a97b1e7b718be625dbb72330",
+  "claims": [
+    {
+      "id": "claim_362b6acf381d4d9ba5cfa0796919d381",
+      "statement": "A deploy is sudo nixos-rebuild switch --impure --flake ~/.config/dendritic#<HOST>, with the flake path passed explicitly because NH_FLAKE is not set in every shell.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L13-L28",
+          "version": "repo-lines-v1:sha256:6631dab14f0b0daf919108a1af2d0b278aaac8251acf782a2fdeaf7a8df1fb59:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiMDk5ZTE2NDY3N2FkYjIyZTQzMTcyYmJjNmFhZTExNGQ4ZWJhMTFkNzUwZmYyNWRkNjhjMjNhMGM2Njg0ZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2MjlkY2I1NzM1NzNiZmU5NWNjZTA3ZTk4ZGVjMWY5ODliNTI4NzVhYTM1NjcwZDc3YzVkZGYwYWYyYzJhOGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhNWMwM2FiODljMzZkY2M0NjUzYjc3ZDY5YjcwMDQxYzE5YzYwZDQyNzRlODlhY2VkNDNhYTgzZjQ2NDY0MzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0ZjIxYmJkOGY3NjgzM2U0YzI0NjNjYzNmZmU0ZTM4MjJmZmU3ZWRlOGVhNzllZTQyYmU2ZGQ4MWEzNjEzMTIifQ"
+        },
+        {
+          "resource": "repo://modules/hosts/AGENTS.md#L19-L21",
+          "version": "repo-lines-v1:sha256:27e83376f09f9d676304061266ca2519788bec68912e4d1d4acb84f7af9586b2:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGI5ODRkOWM0MTY5ZTA0MjBjNGE4MDRkOWFhZmEyMWU2M2UzOTcwZDZjMWM0ZDljMjc4MjcwYzM3OTI3ZTg3ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2YyYTUxMzNkMzg5OGU0OWIwMDM3Y2Q1NTE0NjhiZmM0NTVhMTA4Zjk4ZGRmMWI4OGQ3YzFlNThkNzEwOWM5ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjhiN2VkMDllMWJlNzFmMWYxYzc0YTEzNWQ3NTk1ZTZmYjY5ZWM0ZDBlNGE1ZmI2ZDUxZTYwODFlNjEwN2NhYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDQ5YjZhNjhhNTQ1NTJiYWRlMDE1Mjg4NGFhMTg3Njc4NWMwNzM5NTY4NTIzZmEyZjdhYWRjMTQ4MDVmZDQyMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7be6732568d64b469433e9dd137495b9",
+      "statement": "--impure is mandatory because hardwareFromMachine imports /etc/nixos/hardware-configuration.nix only under an impure evaluation, so a pure switch would build a generation whose root filesystem is the placeholder /dev/disk/by-label/nixos with no warning at switch time.",
+      "evidence": [
+        {
+          "resource": "repo://modules/hosts/AGENTS.md#L18-L18",
+          "version": "repo-lines-v1:sha256:edd832dd2ff5a5c878a00b3f36e6d27a6aaf41269ee6a14b279d278cd7a0c06a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRkODMyZGQyZmY1YTVjODc4YTAwYjNmMzZlNmQyN2E2YWFmNDEyNjllZTZhMTRiMjc5ZDI3OGNkN2EwYzA2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRkODMyZGQyZmY1YTVjODc4YTAwYjNmMzZlNmQyN2E2YWFmNDEyNjllZTZhMTRiMjc5ZDI3OGNkN2EwYzA2YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWM0NDEyNWRiMmMwNTJhMDQwMGFlNWUyYTY2MzJiYmM1NTcwNjUyMTdmNTY1NGNmMDQ0OWFlOTg0MThmMWExNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjdlODMzNzZmMDlmOWQ2NzYzMDQwNjEyNjZjYTI1MTk3ODhiZWM2ODkxMmU0ZDFkNGFjYjg0ZjdhZjk1ODZiMiJ9"
+        },
+        {
+          "resource": "repo://modules/system/core/default.nix#L54-L92",
+          "version": "repo-lines-v1:sha256:00d6b24626c12a4e0bda0dfe031a6097dba16787af20af3cce834b552c0ce101:eyJzZWxlY3RlZExpbmVDb3VudCI6MzksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFkOWUxMjU0NjQyNTU3NmQzZGVhZThjOWI5ZGJmMTI4ZDVkNmRkYWY1ZDdmZTg1NzkzNDkyN2RlZmZhM2I5ZGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyMjU1NDliZGY4ZjNiYTVjZDg1M2VmNWFiZjgxODk0MWQ5MDA1NDVkZWZmOWE0MTk5YzZkODk0ZDJhMTQ0NDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhZDk1OTUxNTRlN2MzYTIxN2ZkNWI3NDI1NjU1YTY3NWUwZGIxODg5YjY4YzBlMTY2ZmZjNjU5MGE2NDNjOTgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzZWJiNTJjODViMjdhZjQ0MDA5NTRjNjhkMTBkMGY1YzM3MTYwN2Q4N2IxYTczZGM0OTI3NTlmOWE4YzY5N2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c2ff170b36eb4e2fa2ee77984d604f88",
+      "statement": "Root and boot come from the machine rather than the repository: the shared core module does not import the hardware file, and any off-machine evaluation substitutes a placeholder root filesystem plus a warning so evaluation still succeeds while deployment stays machine-only.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L30-L42",
+          "version": "repo-lines-v1:sha256:d2cd2d57d5fcf491b6eca649ad2f7aa0f372eb39da9be9547d54e915d00c276c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ3NmY2ZjJkZTYyYjdkNzE1MzYzMmY4ZmEyZGE5NzQ2MmZiNTBjYTQzOWQ2MmY5NGE0MDM0MjQxMDI5OTkzNzIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRlYTIxZWU4OWYyZTNlMjg0ZTJiMmJjMTk2NjFlYzgzNTJiYjVkYmE4ZjczNmQ3YWU0YWRjYTYyMjM4Y2UxM2UiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMyYWEzMWMwMzg5ZWM2YTQ1Y2MyOTQxZDAxZTBiMjk4NjJlNWM4MmEyMTJkNzIzNjA5ZmRiZWZkNGViN2QyZmEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5MmJlYTAxZWYwOTM2OWY5MGE0MmY5M2NkZjkyMDllODU1MDEzNjYwNmZlODI3ZjEzNjYwNzA2OGZmNDBmYWQifQ"
+        },
+        {
+          "resource": "repo://modules/hosts/AGENTS.md#L18-L18",
+          "version": "repo-lines-v1:sha256:edd832dd2ff5a5c878a00b3f36e6d27a6aaf41269ee6a14b279d278cd7a0c06a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRkODMyZGQyZmY1YTVjODc4YTAwYjNmMzZlNmQyN2E2YWFmNDEyNjllZTZhMTRiMjc5ZDI3OGNkN2EwYzA2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRkODMyZGQyZmY1YTVjODc4YTAwYjNmMzZlNmQyN2E2YWFmNDEyNjllZTZhMTRiMjc5ZDI3OGNkN2EwYzA2YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWM0NDEyNWRiMmMwNTJhMDQwMGFlNWUyYTY2MzJiYmM1NTcwNjUyMTdmNTY1NGNmMDQ0OWFlOTg0MThmMWExNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjdlODMzNzZmMDlmOWQ2NzYzMDQwNjEyNjZjYTI1MTk3ODhiZWM2ODkxMmU0ZDFkNGFjYjg0ZjdhZjk1ODZiMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_76682aa77e3c4cdaaa70922ae4e65d56",
+      "statement": "nom-switch pipes the rebuild through nix-output-monitor with |& rather than |, because nix writes its internal-json log to stderr, and it reads the exit status from pipestatus[1] because the pipeline ends in nom.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/fish/home/.config/fish/functions/nom-switch.fish#L1-L12",
+          "version": "repo-lines-v1:sha256:f24f9520a3a7b8e1e555aed6939c4f08131bc484810118641c98d883a424dde9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJjODVhYzg1NTY3ZGQwNDk3Mjg5ZjEzYWZjNjY4MTk4MTUzNGFhZWQ1NmY1YjFmMWYxY2JjOWQ1NDQ2NWJmMzgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiNDY5ZjMzMmE5YTlmMTU1ZTRhNjM1ZjJlYjJjZDk1Y2RkZmYxYjU2ZWNlZjAxNjRhZjZjY2IxNzAxOTBlOGYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImFhYTQ3NDk1MGZhZjMxNDYyY2UwNTYxOTlhOTNkNmFkNWUxY2VmNmVhYjU3NzgxZWNmNzMxMjAxOGEyNGMyYjcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_1c9e932573a54ca2a68d3fd87397f073",
+      "statement": "nom-switch primes sudo with sudo -v before starting, because sudo's password prompt goes to stderr which the pipe captures, and falls back to nix run nixpkgs#nix-output-monitor for the first switch after the function becomes live when nom is not yet on PATH.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/fish/home/.config/fish/functions/nom-switch.fish#L25-L40",
+          "version": "repo-lines-v1:sha256:4d9be2e56295f501b3d785fd48a1f1f6e9ce8cf10359272cb68eb3e831e36696:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzMDg2NmUxYmNjNWFiNzZlM2VmNTkwMTJkMGFkMzlhNjg3YWJlMDAyM2I0MzhhY2IxMTMwYTE4ODI1ZTgxOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlZGNkMmU3MjZjNTYzZDg5ODI5NzExNmEwY2VhN2NiYWY0MjlhODFlZDg3YzgwNDM0YzZjNWMxNmNkZjZmYWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJiY2U4MzIzZTk2M2YwYzk4MDk3ZjA1Y2QwZDRjOGZjOTA2YTliNDY4NTQzOWVhNWEwNTU4OTM1MGZhMTE1MjAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_15b21bcee5e04a3d8b6d7ce7ef23891d",
+      "statement": "nh-switch runs nh os switch with --impure because nh does not add it, and nh is a thin wrapper over nix build of the host toplevel that never inspects the flake, so the flake-parts layout does not affect it.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/fish/home/.config/fish/functions/nh-switch.fish#L1-L20",
+          "version": "repo-lines-v1:sha256:a10287a3ecfb56111460a49568dadfc57cc8c9a803ebe4ce40720a3d495dca3b:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcwYmUwNGRkNTFiNzA1ZjRmY2UyZGRlYThlY2VhODk4NTM5MmIyYTgxNzJlMTUwZGRjOTEwMGY2MmM2YTIyMDciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwODgxNTZjOGU0ODhmNTlkNGExYzhjMTJhMDNlNjEwODRhODkzMzdjNjE2MzNjMGNiOGY5ZGQyZmQzNWI5N2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJhNmQ4MmNkMjNlMjdiMTJmZDk1ZGZhMDlkYjYyY2FiZTQwNTU5MjhiMDY2NTIwOWJmZDQ3MWQ0ODFjNjIyYWIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_43de63e244f54e7787f62ffa15b1562c",
+      "statement": "nh-switch refuses an unknown host by checking modules/hosts/<name> exists before evaluating, runs as the normal user rather than under sudo because nh panics as root without --bypass-root-check, and strips a leading -- from the extra arguments because nh would forward it to nix build as EXTRA_ARGS.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/fish/home/.config/fish/functions/nh-switch.fish#L30-L78",
+          "version": "repo-lines-v1:sha256:c9f2a210ce80cbcb3b886d7ec23f103c439f4ce10f33541c2ad4e7afb9b15729:eyJzZWxlY3RlZExpbmVDb3VudCI6NDksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzMDg2NmUxYmNjNWFiNzZlM2VmNTkwMTJkMGFkMzlhNjg3YWJlMDAyM2I0MzhhY2IxMTMwYTE4ODI1ZTgxOTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4MzMyZmU2NjdiYzUxYWM0YTUxYmEwZWZlNzM0NDQxYzkwZGVmNTVjNjBhMjZkN2RiMjc1ZWNiYmNmNDJmMTUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlZGNkMmU3MjZjNTYzZDg5ODI5NzExNmEwY2VhN2NiYWY0MjlhODFlZDg3YzgwNDM0YzZjNWMxNmNkZjZmYWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRiZTBkYzNhZmM3NzdmN2E5ZWRlOGMwMjFjYjRiN2UzMTFhYWJlYzQ5YTdkODY2ODNmOWNmYjJkM2Y3OWMzNWMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_5eea8e9de7ea41c4853c9e903a576dd6",
+      "statement": "ASAHI builds every derivation locally by force: nix.buildMachines and nix.settings.builders are set empty with lib.mkForce, and the Mac still advertises big-parallel through nixpkgs' default system-features, which is the only feature gate linux-asahi needs.",
+      "evidence": [
+        {
+          "resource": "repo://modules/hosts/AGENTS.md#L28-L28",
+          "version": "repo-lines-v1:sha256:33e59062d7a141f60bef60df8f15ae0657265481e43cd2bc04431ef1548037ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzNlNTkwNjJkN2ExNDFmNjBiZWY2MGRmOGYxNWFlMDY1NzI2NTQ4MWU0M2NkMmJjMDQ0MzFlZjE1NDgwMzdhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzNlNTkwNjJkN2ExNDFmNjBiZWY2MGRmOGYxNWFlMDY1NzI2NTQ4MWU0M2NkMmJjMDQ0MzFlZjE1NDgwMzdhZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGVjMTdmMjExYzljMDE4M2FhYzJjYjEzNzFjNjI1ZDEzZjQwZTljZjQ5OTliZDYwYTkxOGFiOTFhZjg2MDU5YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjMyODg4NmNlMGFjMDNjZmZlZjFkM2ZhM2RkZThmYTk3NzdkNzYwMTY5NjRmNTcwYTVkMWVjZGM4NGJkM2JlOCJ9"
+        },
+        {
+          "resource": "repo://modules/hosts/ASAHI/asahiConfiguration.nix#L83-L94",
+          "version": "repo-lines-v1:sha256:6b99c257aa9d9fb6d7fc0dfe8d245afc896f578979dd13de64fd8253109903f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhMTRmM2I1ZTE2MTQxOTdiYWYyNDUwOTFiZGM4ZjY2OGRmMzYyMmFkODE2ODI0YmJiNGVmZDA0OTIxZjk3OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiOThkODM0NDk2MjQ1OWI2ZDY4MjIwNDNmYmM3YjVlMmIzMDEwMDNhOTYzOTE2ZWExMjZjODY4MDUyNWNjNWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzNmUxMTMwZWU0ZTllMjQzOTBkYWZkY2E4NDk2MDI1MDJmYmY1MTVkY2RjNzZlNzVjNWEzZWFiMjVmYmNkZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlNjI5NDY0MzgzODhlYTg2MGNjMDBhYzljY2U3ZjhkOGYzZGVkZmFmNzAzZTcxNzIzNzE1ZTYxODNhN2Y2ZGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_429f367047bd44789195a98f51fd8a75",
+      "statement": "The Asahi bootchain is uncached — nixos-apple-silicon.cachix.org covers most packages but not linux-asahi, uboot-asahi or m1n1 — so every asahi input bump rebuilds roughly four heavy derivations locally and only takes effect at reboot.",
+      "evidence": [
+        {
+          "resource": "repo://modules/hosts/ASAHI/RESCUE.md#L1-L15",
+          "version": "repo-lines-v1:sha256:38810d972320d6b42ffd900e96fc991f514f5db781e45aa71daf19cde3c7f8b9:eyJzZWxlY3RlZExpbmVDb3VudCI6MTUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzZWU1YTU0YjM5ZmM1YzUzYzFjMGMwOWM3YjlhMWExZGZmM2ViYmYxNzhhOWNiY2QxOGRiZTllZDcyYzNkOTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijg1NjIwMDQ2Mjg5MjIyYjhhZTBmNzk1NDM3Njg0NzQ1NDJjN2M3Y2M5YTc0YjEwZWMyYTMwZTQ5ZTA1NWE0NGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEzNDE2ZWUzNjU2ZjkyZWQ3YzZiMzNlNWFjZmZlYTM0MGYzYzg5ZTU3NjIyMTQwMTM2ZTdiYWZiZmRmMDhjOTMifQ"
+        },
+        {
+          "resource": "repo://modules/system/core/nix-settings.nix#L10-L25",
+          "version": "repo-lines-v1:sha256:d8084f3d113fcae4e956e06870a9033b2a5d7bbca3482ce92f31f3f893ddf421:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIxMjJjYTg4NGU0MzMwOTEzZjBlYWQwNzU3NTQ5OGFhYmNjYjI0MzFkMmIzNDNiMDMxZTQ1N2JjMjdjZWE3MGMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhNmJmZDg3NDJmNDY5OTQ3NzA0MjNiODJlZWQyMjc0ZWVhZGVhYmYyMzM3ZDc2YjAzODIxZmVkMzQ5NWRlNDYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5NjVhM2Y4ZjU1OGQzMWRjMDM4ZTA0NjkxM2NhOTg0MWMxOGQwZGNjZDRlZGQ5NjRjYmIwNWEyNjVmNjFhN2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhYTE4MjYxY2VmMjcwMjgwZDk0YWY0Zjk3ZWUyMDI0ZjJkMDdiZmZkNmZjNzE5ODBjOWRiMWJmNzY5NWVjZDYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_11448ac0ca1d433694ffeb8f859fa091",
+      "statement": "The ESP payload is only reinstalled by a switch, never by nixos-rebuild --rollback or by selecting an older generation in systemd-boot, so a recovery has to follow the rollback with switch-to-configuration switch from the desired generation before rebooting.",
+      "evidence": [
+        {
+          "resource": "repo://modules/hosts/ASAHI/RESCUE.md#L17-L40",
+          "version": "repo-lines-v1:sha256:06f9bf6ad6ef1e1999716cf26fb0454972e44c4b3284752f0fa0d85a8e004445:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRjMWI4YzJjMDk5ZGZjODJkMzhhM2Q5ODFlOTA5NjBlNDkwOTMyZTIxZWQ1ZTQzYjVhNmQ5Y2MyMWM1OWQ1OGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjNzNmYTY4MThkNTU0NzY1NTBhYjU4NGZjZDlhNjc2ZTE2ZWFmNzQ3ODk3MTBlY2NjZTIxNDg3N2UwOGU1MzIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNlOTVkYzI1Yzg2MTFkNTZmZTc1Nzc1MGVhNWRjZWVhMzgwMjU0MzY5MTljZWYxM2E1M2RiMGJmYTlmNDM1Y2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA4MjY3NTE4NjFmZjhhNDc2NzI3YThlNzBiYTA1Y2VhMGYyZjcwY2MxNTcyZjNmYTFkNzAyNWY5YjBiMDRhOGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_efaa49454bc24d4c803b683f0b354628",
+      "statement": "core/boot.nix pins efi.canTouchEfiVariables only on x86_64 because U-Boot on aarch64 does not implement EFI variable writes, so the m1n1 stage 1 to U-Boot to stage 2 chain on the ESP is managed by the asahi tooling rather than by bootctl.",
+      "evidence": [
+        {
+          "resource": "repo://modules/hosts/ASAHI/RESCUE.md#L7-L15",
+          "version": "repo-lines-v1:sha256:01727d5398660796819d9d718fb68b7111a9678b51c91b58eb877c035d367e11:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiODc4NGM5MTU2M2I1NmIwZjZkZDU5NmZjOWE3YjQ0ODBlY2JjNWE5NDc0MmQ3Mzg2ZDJkMzI4NDk4ZGRmNGNjYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiODU2MjAwNDYyODkyMjJiOGFlMGY3OTU0Mzc2ODQ3NDU0MmM3YzdjYzlhNzRiMTBlYzJhMzBlNDllMDU1YTQ0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTc5YWU1N2JkNjFiMDFhMmU2NTBiZjA3Yzk1ZWIyNWU3YWE2NDRiOWFlOTRkNWNkNDk4NzhkOTEwNDAzMzNlYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTM0MTZlZTM2NTZmOTJlZDdjNmIzM2U1YWNmZmVhMzQwZjNjODllNTc2MjIxNDAxMzZlN2JhZmJmZGYwOGM5MyJ9"
+        },
+        {
+          "resource": "repo://modules/system/core/boot.nix#L1-L30",
+          "version": "repo-lines-v1:sha256:fef45540f2ee249e03d873df44cf4947ae8a5f4f131ce7339076f87dbf0b2e13:eyJzZWxlY3RlZExpbmVDb3VudCI6MzAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEzODQyMmFlNDAwMGJiNGY1ZTgxMGQxNTk3Mjc1MjQwNjYyOTVlY2Q1ODRiMTMxZGU1MzQ4YjAxY2MzODc2YTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ddc76272b0a348998b91992bfe110417",
+      "statement": "A bootchain bump does not change the running kernel, so drivers/asahi.nix writes /run/reboot-required and ASAHI runs a one-shot asahi-reboot-notify user service at graphical login to surface it; ASAHI's stateVersion is 25.11 because stateVersion must never move backwards from the shared 25.05 default.",
+      "evidence": [
+        {
+          "resource": "repo://modules/hosts/ASAHI/asahiConfiguration.nix#L125-L132",
+          "version": "repo-lines-v1:sha256:14cabf4b653a70a559ea635606cd4a81e8f11655ba3d2599e0f38858f33205d4:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTdkZDUyYWEzMWJmNmExZjk4NzYwYzZlMzZmOTUzOGZjYjJlYmZiMzRjZThkMzIyZGUzMGJhMTVlNmMwMDViNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDc0OWI5ZWI5YmM4ZWE1Njc5ZjU4YmM5YmIxMGY4YWIwNjM0NDUwZjEzNjk4YjUwNjg2MmQyNGMwN2ZiNDcwYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTkxNmU0ZjEyNGY3ZWFkNDQyNDdmNDIxNjlmZmE2NTMxOWNmYjJjZWUzNDE5MDk3MzhlNDljNDA5NjQ0YmE0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDE0YTZkNGE4ZmYwYzU2MGY5ZDJjYTE0NmMxMzIzOGY5MzBiNGFhOThiY2M1ZjhmNjkzNzNjNGIxM2JlNWE1YyJ9"
+        },
+        {
+          "resource": "repo://modules/system/drivers/asahi.nix#L45-L65",
+          "version": "repo-lines-v1:sha256:1ab19747bdd8b4e94b4311e8b91d07a870234644722f31dec72fda2d0a675fb9:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM4NDE2ZWEwOWQ4NTc5MGI2MGIzMzVmN2I3ZDFkYTYxMTYzODgwYThjZjVlM2U1OGQ2NDlmMzI1ODVmZDcxODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmYjQ4OWI4MWM1NjIyYmQxODAzODA5NzY1YTdjZTI2MmZiZjljM2IwY2RjYzZlMzI5N2MxNDMyM2RjOTJkZmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjUzYjFmNTAyMTBlYzA5NDRlMzllNTQyZGI3YjM4OGIzOTVlZTI2N2UyNjFhZjEzNDA4NDcwMTFhZDZhN2Q4NWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc5M2IwYWRkM2I4ZmY5NmI4YWI2MWFmYWRkODE0NTBjY2RmZjM4NzY2N2I1NDIxOWFhOGMyMmI5NGM1YThkYjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2af0d65fdcd4487bad53f784285a59d6",
+      "statement": "A rollback target is only usable while its store paths survive GC: nh clean keeps five generations and fourteen days, and a collected path is recompiled from source on the way back.",
+      "evidence": [
+        {
+          "resource": "repo://modules/system/core/nix-settings.nix#L78-L90",
+          "version": "repo-lines-v1:sha256:eb9c5acf96e70e05ea34ee1d67b45cb6583837e9a58814f2bb86cd910a8b5ddc:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMjQyMzliZjQ3NzY3YzEyNGFhYTkwNjE3YzBhMGVkOGJmZTFlOGE3MjhlNTYxYjUyNzA4MzEwMmZlZWI3ZTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU1NGM5Y2NkYTYzNDRhZjA3MWQ2MTcwZDE1N2QyNjliMzNhZDFlYmUwZDhhMjgxYzAzMzkxMGViNzJmNDk0ZDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjFhNjBjZDViMTNiODE5ZWUxNjUwNDY1ZjIwZWRlZmIwMDAwZDBmNGU3OTMyMTE3NmY5NDJhOWUwY2MxOGMyZjkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImY5NzJlMzJiNjI0ZmQyOThkYmQxNTQ2MzIyYTA1NWMzMDBkNDRlM2RkYzJiNWU5NTdiYmQzMmRlZGE1NjYxZDYifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-29T20:38:54.907Z"
+  }
+}

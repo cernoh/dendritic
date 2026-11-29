@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:e8e1bbe69cb95fc64e590d5edd8e380a3059b3a10320ce16fe6fc1dbb41031de",
+  "claims": [
+    {
+      "id": "claim_ebf42d1ba12341a89622f7af1baa68a5",
+      "statement": "The parse gate runs nix-instantiate --parse over every *.nix under the flake root and prints FAIL parse with the first lines of the error for each failure, which matters because import-tree turns every file under modules/ into a module so one parse error breaks the whole flake.",
+      "evidence": [
+        {
+          "resource": "repo://modules/AGENTS.md#L16-L16",
+          "version": "repo-lines-v1:sha256:4755d9880ace3d6612ea8d62ab5f3e04b856a7e058e908b0fb90e64a6804135e:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDc1NWQ5ODgwYWNlM2Q2NjEyZWE4ZDYyYWI1ZjNlMDRiODU2YTdlMDU4ZTkwOGIwZmI5MGU2NGE2ODA0MTM1ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDc1NWQ5ODgwYWNlM2Q2NjEyZWE4ZDYyYWI1ZjNlMDRiODU2YTdlMDU4ZTkwOGIwZmI5MGU2NGE2ODA0MTM1ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTRlNjczNzg4MGZiODJiMTY1MWViMjRmMmU4ZTRhYzdkNjcyOWI4YjdlZjZkNTUwZWY0YTMzMWI0YzcyMzAzZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTAzZTlkYzU4YTNjYmZlMjkzZDliODc0NWQ2NzcxMTU3MTg0MGFmOTNjZTk4YjUyNzEzZGU2MjM3ZDMzYmFkOCJ9"
+        },
+        {
+          "resource": "repo://modules/verify.nix#L40-L51",
+          "version": "repo-lines-v1:sha256:10a96bd75e3d23b07a34fd49849efe731d01b43680f846558f3209bfd7b515db:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE5ZWUxZmMxNjhlYzhlMjRmOThlOWUyYjE5ZGI2Y2QzYmEwN2Q0ZGFmMzM3OWJjNmIwYzVlZDI1Y2E2ODA5NTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MzllMzJiMDM3NDE2NDgzYmIzNmEyNzRmYWRiYjIwYTQxMTk5NGViMTllNThkZmJmMTE0Y2E5NDlhMDVkNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg5YzU5ZmQ3YTMzZDVhZTI3YjM2NDVmZDllYmEwNDEwMmUxMzFiNGFlMDY5NjdhYmI4NTgzZGM1M2I2OTU4ZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk5Nzc5NmIyNWI5MWMzMmFjMGZmOWVlZTNjZGRiMDk0ZTI2MTQ3OTYwMTdjZjBhYzFjN2FlMGJiYTA0ZTRjN2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_26956d9fa02e41cb9ddde5a6e6fd3dc1",
+      "statement": "verify-eval-pure and verify-hardware are deliberate stubs in the sandbox: they print their PASS lines without evaluating anything, because a sandboxed derivation cannot read /etc/nixos or evaluate another host's configuration meaningfully, so the real versions live in the verify app.",
+      "evidence": [
+        {
+          "resource": "repo://modules/verify.nix#L53-L66",
+          "version": "repo-lines-v1:sha256:0fe67514cf47bf00b682673f51bb65898045997d2c4d9d086fb77f4c5be31eda:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhOTIxOGZlYWQ1NjRlOGFiMWU5MTU4NzY3MjEyY2E3NGVmNTE2MmM0OGUyN2M5ODc5NmI4NjliMjliOTNjNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0OTM4N2RlMmRjMjlhZjgxNTc4MjNmN2VhMmViYzE3ZGM0YjBlMDMzMGUzYTRjMDg3NGYxMDQ0MzYyN2NjMDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3NWViNzI3Mzk4N2U5ZjkyZTk0NGM4OTMwYTBiYThlMTRkYmNiZTg1NzM0Y2RiMjIxY2UwNTU2NTQ3Njg3NjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyODFjNTlkNzExZTYzZjcxNWI4Y2U1MGZiN2Q2MTc3MDEzYTU3MThjMTQ2Mzg0MTYxMTg4YTYwMWYwZDMwMjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ef43615161bb48f2b46476669bcac6d6",
+      "statement": "verify-fmt checks nixfmt --check over every *.nix in the tree rather than only changed files, and the aggregate verify check cats each gate's output derivation so it only succeeds when all four individual gates did.",
+      "evidence": [
+        {
+          "resource": "repo://modules/verify.nix#L67-L74",
+          "version": "repo-lines-v1:sha256:e4e61833edbd80a69ee3f221ad979eff4bb1c757abe634c8f615e607f5f8adfd:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDAwY2UwNDIzYjgwMzQ0YzE2ZWI5YjdjMTllN2Q0ZTQxNTgwNDljZjc4ZTA2OWIyMTk1NGI1Mjc5ZGU2OTRmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzY5MmNiYzYyMzk0Y2I2NzgzYjg2MTA5YmUwZTE2MjhkZjU0N2NiMGQwNWZmNGY1NTkwMzgyNjUxOTdiMGEzYyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDY5YWM2MjhmOTgyN2E4MzE1OThkNmY4Nzg3MmZjMmJjZDllM2I2MWNjMTZhODQ0NWJiMjE4YWQ4YzBiNTg4NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWY4NDNiYTAxYTNlYzgzNjUyZWJjOTY1ZTc2YTAyYjUxZTkwMmU3Nzk4NDRmZTRlNjNjOTEyYzc5YTY2YjNjYyJ9"
+        },
+        {
+          "resource": "repo://modules/verify.nix#L76-L89",
+          "version": "repo-lines-v1:sha256:c930c453a1bb3be1f4d3e6a607421f03fac05b825bf17fcb380b77a2ad6f8438:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzNDg5OTcxNzcxMTZlY2ExYzg2NmFmMTUwZjQ3YzBhZmI1ZTg2OThiZjg5OWUxNjhkYTQ5OWI0NjEzY2IzODIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEwZDY5MGJlOTQ3ODVhYTBiMTRiYmE2MzAyYzBlOTAzYjNiMTU4ZjkyZTA0YmM5OTBjZDEzZTUwZDgxYWQ1OTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImE5ZjgxZTFmNjliYzcyYmUzOWYzZGYwYzBjZWQ0ODVlYjUyZDA3ODNjN2VhY2YwZmFjNTM3Y2QwYzc2YjYxMWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZiYWE2YmZmODNhMTAwNzM4ZWVlZjk5YjUwY2UzZDczNGMyYzViNDI3NzA3Yzg4NDgxZjU3Yzg0MTZkZDZkZjUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_92643985ad3747e294a06adebbf38c91",
+      "statement": "The verify app accepts --host, --hosts, --system and --systems filters, upper-cases host names for comparison so lower case is accepted, and reports a filtered host as SKIP rather than as a pass.",
+      "evidence": [
+        {
+          "resource": "repo://modules/verify.nix#L91-L182",
+          "version": "repo-lines-v1:sha256:6463e3f52d43d4dbb77aeb8059e25a691b65f84c1f98a0f9e835ef9c456dfa3e:eyJzZWxlY3RlZExpbmVDb3VudCI6OTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRmYTBmZGRiMGM0YjUwYWU4MTk5NjQ4ZTc5Y2Y3NzBhZTRkYWE5ZTc3ZjdhZTc1ODc3ODFkZDM2ZGVjNmUwZjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4MTZiZTM5NGYzZDcwNWVmZDU1Y2FkYmNhZThmMTYzMDMzMGM4MWNmZDIwNmVmZjFkODE2NThmZmIzMGMyMjUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhYWZkYjIyNTJmNTA1ODM5MTQ2ZDMzMzUwZTRjZDE5MjA2NDRmODliODQ1YjU1MmZhOTZiMDZjYmRjYmM0Y2MiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjEzOWRjNWJjYTU5NTZiZDRkMjY4ZWUzNmY5NWZlYmMxODFhZjM2NWM0MGIyODJmMmE4Mjc4NGNkMjBhYjIwZmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_66aeec9d618941558c26515e16b2b378",
+      "statement": "The real hardware gate branches on whether the current system is the host's own: natively the warnings must be empty, the root device must not be the placeholder /dev/disk/by-label/nixos and hostPlatform must match, with an empty warnings list tolerated when /etc/nixos/hardware-configuration.nix exists; cross-machine a placeholder is expected and an unavailable eval is a SKIP.",
+      "evidence": [
+        {
+          "resource": "repo://modules/verify.nix#L183-L235",
+          "version": "repo-lines-v1:sha256:04731c041e49bc8b80333c684bde5200b5c757332fa836fd5d02973251654bc3:eyJzZWxlY3RlZExpbmVDb3VudCI6NTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRkNWU1YWZiZDY2ZmVkZWQ2OTFhMmFkMDFlMjMwYTA2MTNhYzE1MWJiZDM3NmVkNDM4MWNhODQyMWQ3YmFkMGQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFiMTg2YWFhNWM2NGFkNTE2ZmQzMzA3NGUwNTY3MTc3ZGQyMGE4NDc0MmMzMTNhMDQ5MjFiOTNlMjdhODkzZWQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE1M2M0N2UxODgyMzkzMmZhYTE3MmEzZDkwYjNkZDI0NTVmZDQxODc3NmVmNTU5YThhNjgyNDVlNjMzMjZkMTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijg4ZTAyNzYzNmZmYmExOWM3ZTAxMzMxNzIyYjk3ZmFkMDQ2MGRkZjEwZmJhYzA2NDYxOWZkMzZmMjFlZGFiZTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_59dadac8031f4336978ceefe5b38384e",
+      "statement": "The verify app's eval-purity gate evaluates each host's system.build.toplevel.drvPath without --impure and then requires config.warnings to contain placeholder, so a host that stops producing the placeholder warning off-machine fails rather than silently agreeing with a real machine.",
+      "evidence": [
+        {
+          "resource": "repo://modules/verify.nix#L140-L160",
+          "version": "repo-lines-v1:sha256:4da3de11fe9e674d6175776616b7f3d48d9781d58d23e5d14186dbcc84c8fb6e:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjZhMWJjZTkzOGM2ODIxZTNkZDIxYjg4NDA3NGU4ZjA0YTgwMGViZjY2ZTBjY2E2NmJmOWEzMzY1MTUzMGFjN2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmZTRmMWNiYmQ5NGNlZDA0ZGQ3MWIyNjRhMTAyYjI3NDkwYTI1MDNhOTIyODNiYjllMWI0YTA4ZjdhMDQwMGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE4MmY3ZjY1NjM2MjFlMDA3ZWMxOWU4OGU1ZjE5Y2E4MTAwMTUwMjBlOTdiZWYwM2IwODY2ZWEwOTYzZDFiYjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImE1MjdkZDBlYWY3MjdmMDc5NWI5NjkxZmJjYTc5ZTIxNmM3NGFlZmJlYTk5MDVmNTMwNjFlMjhlYzlkYWZhZDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6838c85d51704ca5afd8751a48f5f140",
+      "statement": "CI splits two jobs by purity: Evaluate <HOST> runs a matrix over NIXPC and ASAHI with a pure nix eval of the host toplevel drvPath and is the purity gate, failing when any reachable package fetches without a hash because Home Manager's manpath evaluates every entry of home.packages.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L18-L43",
+          "version": "repo-lines-v1:sha256:0388ccb3736b0f6f13e483d061119c75d9599031faa9beedf08107c37819d8ef:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdlMjc0MjI0ZTk4Mjg4MWQ5ODFiOGFkZGZkZGM5ODgwYjJmMWQwNzgwMzE1ZDcwZDVkNTE5MWM3NWY5NWE1YjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjgwMGY2NTgzZjNhOGQwN2ZjZmI5N2ZkYWNlYzQwNzRjN2U0ZGVkZWVhZTU1MDAyNDZiMmI3ZDE4ZTMwMmNlZmUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_77ab974fe7834400b6818f2358b02676",
+      "statement": "The second CI job runs nix flake check --accept-flake-config --impure and is the sandboxed ladder gate, in which the hardware check stubs itself out, while nix run .#verify is the same ladder on the native machine where impure hardware is visible.",
+      "evidence": [
+        {
+          "resource": "repo://.github/AGENTS.md#L16-L16",
+          "version": "repo-lines-v1:sha256:c9eb1b4a85eee08686d6705ed68f20b460382e53b18c937f3cab1dae57ec0fe0:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzllYjFiNGE4NWVlZTA4Njg2ZDY3MDVlZDY4ZjIwYjQ2MDM4MmU1M2IxOGM5MzdmM2NhYjFkYWU1N2VjMGZlMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYzllYjFiNGE4NWVlZTA4Njg2ZDY3MDVlZDY4ZjIwYjQ2MDM4MmU1M2IxOGM5MzdmM2NhYjFkYWU1N2VjMGZlMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMDE3ZTJiMjUzM2M2ZjIzN2IwMjUyYTlhMGI4MmIwNDY1M2QxODRjYzljYWUyYmY5ODJkOTQ4ZjM5ZDk0ZjYwNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzE4NWMxZDE2M2I0N2QwYjQ1OTgyOWJmN2ViYTRiMjNiYjBhYjIzYWM0NWU3YjQwZmRkMzcyMGQxY2ZmNDQ2ZCJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/ci.yml#L44-L51",
+          "version": "repo-lines-v1:sha256:c5e0eef7fbd1cfee809704466c0a40e27a9c13039ceb9ed871fe90874ced72ab:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzU3NjBmMGY3ZGI5MTBmYzYzYzc1OTRmZGM0OGVlMTFjZTM4YTFkYTVjMzFmMGM0MDcwYTA3MGMxZjJmMjA5ZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2FmOTEwMTBmMzY0OGNmNmNlMGNhMDQ1NzBhMzNhZTkyZTU4NWIyMzU4NDAxZjMxNzc4Nzk2MzIxNWEyZjkyMyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWM2MTk5YTMzNzY0NjU1Zjg0NDYxYzI3YmE4ZWE5ODQ0ZmFlOWFkYWJmMDEwMGQ2NGEwNmY5NDY4YTlkN2QxMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_7915b030364f4146a23dd06a33b1e8e3",
+      "statement": "The formatting workflow uses a three-dot diff against the default branch's merge-base and keeps only paths still present in the checkout, because a two-dot diff on a long-lived stacked branch reports files that exist only on main and nixfmt --check crashes on a path missing from the checkout.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/quality.yml#L25-L48",
+          "version": "repo-lines-v1:sha256:4ee8da804013860c5d0fb8ab568b8feda4cf482e2cae8bb72398e142ea83c242:eyJzZWxlY3RlZExpbmVDb3VudCI6MjQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiMzJiOTg3MjYzZGYyMTYzZTcyNmQ0OGI5MmY2Zjk2NTE0OGNiNmI2ZDI4MzE3OTE1MTRjOTM5ZjgzN2ExNDIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjYmJmMDlmYmYzMmYyM2RkMTVhYzY2NGQwNzViNjFjOGJkYmY4OTgyNTNjZDE3YmNkZTNkNzIxNmE3ZjM3ODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijc1ODJlYWI4YTU5N2E4NzA4NGM2NDExMjE4MTNiMGRlNmY2Mjg3ZDhkNWViMTc4ZjMzNDdmODAwYzQ5ODc5ZWQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdiMzljY2M5NDkzZjVlNjlkMjUzZjljOTllYjgxM2E0MzEyYzBkOTgzYTdkZTFiYTkwMzE1OWIzNDczNzJkMGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_705c3a9b6e304db9832a121586749900",
+      "statement": "The prose gate concatenates a pull request or issue title and body into prose.txt, runs ste-lint.py into report.json and enforces total == 0, skipping any author matching *[bot]* and upserting a single <!-- ste-lint --> comment on failure and deleting it on pass.",
+      "evidence": [
+        {
+          "resource": "repo://.github/AGENTS.md#L18-L22",
+          "version": "repo-lines-v1:sha256:05d30e0dc61a4b37cda6d0725f6556474f1d3c9abfde32932799f4ebf007a4d8:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTg2ZTZkZjRkYjdhZjUzOWNhMmQ4Y2NjMTdiYjRiNWY1ZGVmM2U0OTljMTNhNDY1MWQzNDNkNjA3MjdjODQzOCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDQ4Mjg0N2QxZDUxNGM4MjNmOGM2ODZkYTVkOGFiODEwMDY1OGZiYzM3ZDVhYWU1OWU3NjM4YzNmOTllNzI0ZiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2E1MmNiMDZlMWU1OWU4Njc5M2FkZmE1NTZkYzUyZDhmN2M5M2RmYTYxMDBlNWY3YjM2YjBmNjQyNmI4NDQ0MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTY0NzY0ZDNmMDgyY2E0MTM2MjFiZTk3ZTE0NzdlNjkzNTI0NTJkMGI3NmFkODlmNmUwMzRlNWEzOTRlN2EwNCJ9"
+        },
+        {
+          "resource": "repo://.github/workflows/ste-write.yml#L12-L45",
+          "version": "repo-lines-v1:sha256:08eb650168105817fbec7b13e81916e620107b49c603da4ece8d01a59247e08b:eyJzZWxlY3RlZExpbmVDb3VudCI6MzQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE3NDNhMmEyZmI4MmVhZWQyNDg4ZTI4NjRkNDIzYmViNTAwNjFkZDQyM2Q4MGI4NzIxZDNiYWU1YTY0N2E3ZjYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJhMjA5ZTgwMjcyMjM5N2ZhMzAzNjcyODNlMGFkNTM5YWZlZmQ1MDc4OTNiN2NlNWYwZWY1YzMxNmNiYzdjNzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNjNjcxMDE4YzM2NTI4ZjI5NTNhZDc2MDk1YTk2MTk1YjhhOTVlYjk1NGQ0MDA3MDZhYjAyNTA2MDFlOTM5MDAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImExMjYzN2MyZmUxNmM1YTVmNmU1YWI3OTI0ZjczODQ4MGY1Y2QxNzE3NDJlMzY0MDg3NTFiOGE2MzdlZjMzYjQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_eb5bdc5897964e21aeb5612cee638840",
+      "statement": "Both Nix workflows trigger on changes to **/*.nix, flake.lock and .github/workflows/**, on pull requests and on pushes to main, so a change to a workflow itself is validated by the same gates.",
+      "evidence": [
+        {
+          "resource": "repo://.github/workflows/ci.yml#L3-L16",
+          "version": "repo-lines-v1:sha256:8536f499d60ee5be6dcc605f7eb174d8ca408c6040365697578cc391324e7489:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5NmRjNDgxNDlmNWE4M2QxZWQ2ZGJiMzliYmM3ZTJiOTAyYWEzZDM0ZDZiZDVhZTRiMjkxYjY4ZGYwY2E3OWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM1MjYyNDdlZGUwMDZlOWJkYWI5YzY4NTA3Mjg0MjVkMWI0MTY2Y2FmNWNhYzUwY2YwOTU1YzQ0ZDI0YzFhOGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjoyLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjhkZWMyZDk5NDQwNmVmODk4M2M4NDczZjdkMjlmODIzNTExODY4YWI3NzY0NjczMmI3YTU0NDVmOGU0OTlhNTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjJjZGRhZTRlN2E2MzZjMjBmNTUwYWNiNmE1NGYyNzA5YWUyY2I0Y2RhNDE1ZDNhN2U1MjQxZTM3MTg1Njg5MjAifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-29T20:38:54.907Z"
+  }
+}

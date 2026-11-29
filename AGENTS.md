@@ -12,9 +12,10 @@ exclusion, `flake.nixosModules`/`flake.homeManagerModules` as values),
 (`flake.nix` + `modules/system/core/nix-settings.nix` stay in sync; an input
 whose packages upstream publishes to a cache MUST NOT follow `nixpkgs`), one
 color source (`self.scheme` from `modules/features/scheme` for everything nix
-renders and never a hardcoded hex; GTK, Qt, MangoWM and the terminal are the
-documented exception and follow the Dux shell's wallpaper-derived palette at
-runtime), `nixfmt` (RFC style) formatting.
+renders and never a hardcoded hex; GTK, Qt, MangoWM, the terminal and the Pi
+TUI are the documented exception and follow the Dux shell's wallpaper-derived
+palette at runtime — the Pi TUI through `"theme": "system"`, which reads the
+terminal's own colors), `nixfmt` (RFC style) formatting.
 
 Verification ladder (cheapest first): `nix-instantiate --parse <file>` →
 `nix eval .#nixosConfigurations.<HOST>.config.<option> --impure` →
@@ -166,6 +167,9 @@ relevant child AGENTS.md
     - `modules/features/funes/` — pinned prebuilt `funes` binary plus its
       mandatory `hf` and `trufflehog` companions, no auto `funes add` →
       `modules/features/funes/AGENTS.md`
+    - `modules/features/hoard/` — pinned rleeon/hoard game-save CLI, GUI AppImage
+      (`hoard-desktop`) and its `hoard.service` user daemon, NIXPC only, no
+      overlay or upstream self-install/upgrade → `modules/features/hoard/AGENTS.md`
     - `modules/features/noctalia/` — Noctalia shell, the `cernoh/terminal`
       plugin, `ghostty-term` helper → `modules/features/noctalia/AGENTS.md`
     - `modules/features/nix-crab/` — NIXPC-only Steam stack: upstream
@@ -175,9 +179,13 @@ relevant child AGENTS.md
       `modules/features/AGENTS.md`)
     - `modules/features/omp/` — Oh My Pi overlay, HM wrapping, managed-skills,
       agent definitions, plugins, `~/.omp` → `modules/features/omp/AGENTS.md`
-    - `modules/features/pi-coding-agent/` — Pi extension set pins, the PATH `pi`
-      shim, tracked runtime state under `~/.pi/agent`, `npm/patches/` re-apply
-      hook → `modules/features/pi-coding-agent/home/agent/AGENTS.md`
+    - `modules/features/pi-coding-agent/` — the `headroom-proxy` user unit on
+      loopback 8788 (uv-tool interpreter repair), Pi extension set pins, the
+      PATH `pi` shim, the pre-installed CodeGraph runtime Tersio would
+      otherwise download, tracked runtime state under `~/.pi/agent`,
+      `npm/patches/` re-apply hook →
+      `modules/features/pi-coding-agent/AGENTS.md` (config tree:
+      `home/agent/AGENTS.md`)
     - `modules/features/pi-bolt/` — Pi-Bolt release pin, the Bun ELF patch rules
       (interpreter yes, rpath never), version skew against
       `pkgs.pi-coding-agent` → `modules/features/pi-bolt/AGENTS.md`
@@ -198,3 +206,32 @@ relevant child AGENTS.md
 
 > Nearest AGENTS.md controls local detail; parent docs supply repo-wide rules.
 > Walk root → target, reading every AGENTS.md on the path.
+
+<!-- OPENWIKI:START -->
+
+## OpenWiki
+
+This repository has a generated `openwiki/` evidence index. It is optional just-in-time context, not required startup reading.
+
+- Do not enumerate, preload, or search wikis at task start. Use retrieval when the user asks for it, when unfamiliar architecture or dependency behavior materially affects the task, or when source inspection leaves an important uncertainty. Stop once the question is grounded.
+- When those conditions apply and OpenWiki retrieval tools are available, use `openwiki_search` for just-in-time context and `openwiki_read` for the relevant complete sections. If search returns `workspace_required`, ask which listed workspace to use and retry with its ID.
+- Use `openwiki_list_workspaces` or `openwiki_list_wikis` when workspace membership itself needs to be discovered.
+- If the retrieval tools are unavailable, read `openwiki/quickstart.md` and follow its links to the relevant pages.
+- Treat source code and tests as authoritative. A brief's unknowns and review items are verification gaps, not automatic requirements.
+- Prefer the narrowest quiet validation that proves the changed behavior. Preserve complete failure output.
+
+Use the repository's documented maintenance process to refresh generated pages after source changes. Check its configuration and completed runs before relying on automatic updates. Do not hand-edit generated OpenWiki pages unless explicitly asked; prefer updating source code/docs and letting OpenWiki regenerate.
+
+<!-- OPENWIKI:END -->
+
+The block above is OpenWiki-managed. OpenWiki rewrites only the text inside its
+own `OPENWIKI:START` / `OPENWIKI:END` marker comments, so every DOX edit stays
+outside that region and the two systems never fight over the same lines.
+`openwiki/` is generated output — pages, `.claims/` sidecars, `.run.json`,
+`.last-update.json` — and is never hand-edited. `.openwikiignore` at the repo
+root is the generation read boundary: this checkout doubles as `~/.pi/agent`, so
+it excludes provider credentials, session transcripts, caches and the vendored
+`node_modules` tree. Regeneration runs in Pi host mode through the `openwiki`
+package's lifecycle tools; the pin, the native-dependency gotcha and the ignore
+matcher's anchoring rule are in
+`modules/features/pi-coding-agent/home/agent/AGENTS.md`.

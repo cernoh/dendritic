@@ -1,0 +1,156 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:9e688aa8087a0133c7830d203c6ff9048e4d852ef90048eef176c37bdb947a30",
+  "claims": [
+    {
+      "id": "claim_4a77e86fedac4530b489f86d07e9495c",
+      "statement": "funes is a prebuilt release asset pinned by version and a per-system SRI hash rather than a source build, because the crate links lance, faer, tokenizers, safetensors and the Xet client and would need vendored openssl on aarch64; upstream publishes only x86_64-linux, aarch64-linux and arm64-apple-darwin, so any other system throws.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/funes/_funes.pkg.nix#L179-L190",
+          "version": "repo-lines-v1:sha256:bf96dc7e3b795c1047ff47417d3f3bfcebf48e138a1f75c05f97ac5c4c6cd484:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY1MzliNTE5MDRlOTdiNTk1ZjRhNTIxMTFjMzdiM2JhNmM0MWI2MWU3YWQzYzcwZTM0MzA4ZjA2ZWRmODYzN2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM0YWNhMDkyZWQzOTQwYTY1MTE1MTc5N2EwMDU3MmQ5N2VjMzNiOGUwMmQ2ZjUwOTY2MjdiODdjODJjNzdjMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://modules/features/funes/_funes.pkg.nix#L70-L100",
+          "version": "repo-lines-v1:sha256:4ee6e7d98ba0beee0dab076e357c22788335cd5ac1a1821cacef13067aa20046:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBmN2RlZmNlZDZjOWZmMjY1ZjliZGU1NGQzNzQ3YWFmYTY0YjI5MDllNTAxY2RlNzIyM2UzM2Y3ZDE1YzFhNzkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNkYWYzMWRhNjIyYmQ1ODlhMTMxYTY4YTEzMTFjNTU1MTFjZmM2NzMzMDllOGNhMDc4YmJmZTU2OTQwYTRkYWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjgyOTFjYmRkZWNlYjNkNzI5YmMwMjEzYzE3NzY3NDBhZjBlMTg4YmVjNGZlOWUyODVlZjMxNjEyZjg1YTg0NDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI5ZTcwM2M2OTkyZTI0ZjJkMjZjYjA0NzQxNGViNjg4OGEwODYzMzg1Nzk5ODc2MTFjM2UyZTM4NDcwZTA1OTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_84e9d827d8cc484f8287b4c9a8110424",
+      "statement": "The interpreter and rpath rewrite must live in preFixup rather than patchPhase, because patchPhase runs before installPhase so $out/bin/funes does not exist yet, while preFixup runs at the start of fixupPhase and still lets fixupPhase's own shrink-rpath tidy the rpath afterward.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/funes/AGENTS.md#L36-L46",
+          "version": "repo-lines-v1:sha256:4ec232cff1a36d2850f161c53bddf5e9cd3438f55d8f6f95442f8851c36f1d47:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZkNWZiZDM2NmJjYzllYTNiZWNjNGZlZjllMDJhNjBjNWJhOThmMWEwMzc3OTZlZGNiNGJhOTI5MjdmOTE2OWMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk5YTg1Yjk1YTIzYTE3ZDIzYmQ2OTgzMTQ4OTNkNDMxMGVmOGY4NGEwOGM5NWY4MjMzMmM5NDY0OTViNTliNzYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdhZmY3MWI4ZmEzMjQxYjBhMTIxOWEzOTZiNjM4Y2IxZjNiZWRiZTg2YjEwY2YxYzQyYWI3NjFiYmU4NWJiNzEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZiZDA1YTNiNzc2MGRhNGQ0YzgxNjYxYWRhODI0MjU2OTAyZTk5OWY3MDhlNGJhMGFkN2NkMGVkZDU0OTEwZGIifQ"
+        },
+        {
+          "resource": "repo://modules/features/funes/_funes.pkg.nix#L104-L153",
+          "version": "repo-lines-v1:sha256:cf75688097e5a2d614d85cd6afe74eb21761a7825f89ad0fb5959a7eb134a405:eyJzZWxlY3RlZExpbmVDb3VudCI6NTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4OGNkYjY2ZTE2NmVhYmU1ZjQ2Yjc4YzE5NDczMGRhMmRiYmRmNDlkYjAyOTMyNmI0MzYwOWZhYzljZDhhNzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3YzBmNWQwZDZmYjc1NTViZDc0Yzc4ZTkxOTRlNmU1Y2Y3MDcwYzU4OWVjMDg5YmQwZGNmZDRiZDQ5ODlmYjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImI5ZTcwM2M2OTkyZTI0ZjJkMjZjYjA0NzQxNGViNjg4OGEwODYzMzg1Nzk5ODc2MTFjM2UyZTM4NDcwZTA1OTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1MGJmMjU4NTMxZTVkMzNkMmQ3MDBkOWRiN2Q0MjlkMjQ4MWVhNTdmMDM1NmU2NmFhNjBkNDAxNTM5OGVhYmIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d0b33846c3894500be6f58486b0edb2f",
+      "statement": "A preFixup body must not call runHook preFixup, because stdenv already runs that hook from fixupPhase and re-invoking it from inside itself recurses until the stack overflows, producing builder failed due to signal 11 with no diagnostic and no output from the body; installPhase may call runHook preInstall because a phase may invoke its own pre/post hooks while a hook may not invoke its own name.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/funes/_funes.pkg.nix#L126-L147",
+          "version": "repo-lines-v1:sha256:04560873bbda24ba8aa0572dafb189031a09a46ccc7dd7981870ca8a76a03b95:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZmOGNiODk0Yzc3YzQyNWZjY2Q1OGVhZjJlZGY1MjcwZmFiMjljOGQ5NmFkZjExNmEwNTIyN2I0ZWUxMGM3OTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlODlkZTZhOWY4ZTdiN2RhOWIxNmUwN2Q4ZWFjMzI3ZmRkNmU1MWVmZDI0MGVhZDIxMzBmY2FkZDE2OWM2ZDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzMmFiYzBjNzAwNzhiYjBmMWMxYzY5ODE1YWE1MWExYzlkMWYwODkzZjJhOTgyMjBhNDIwOWFmYTc5MzA4MmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjAyMjJhOWEzMmM5Y2FkZWQ4ZjE2Mjk3M2VmMDI3MmIyMjg5YzQ3ZWMwNGYzOTBlNTI1OGUwZTczYjY0MjkzNTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ae96d984d751454facb9fccba1039e05",
+      "statement": "The interpreter and rpath must come from stdenv.cc.bintools.dynamicLinker and lib.makeLibraryPath over stdenv.cc.libc and stdenv.cc.cc, because in a mkDerivation with no buildInputs $NIX_DYNAMIC_LINKER is empty and $NIX_LDFLAGS is only -rpath $out/lib, which segfaults patchelf instead of reporting an error.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/funes/_funes.pkg.nix#L148-L157",
+          "version": "repo-lines-v1:sha256:0ff9295e322d4346212a1168c3f01eb7d3c6b60e0cdfca0d9490c23ed9182e91:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRlNGJlYmYzNjIyYjdlMmE4MWY2YTE0MzU3YzI4Y2FkNjdiN2FmODAwMjBmYzM5MDQ2NzE2OGI0ZWI4MzVjOGUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjI3OTNlN2IyYTc0NTcxZWJmZjAwNmQxOGYyMDAzMTQzNmFkZmI5MGU1YWRkNTU1ZDk3NTY0MmY2OTNkMTQwZjQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcyMzQwMjU1NjE4MDA2YWE4NWRmODllNTdhMDYyZjBkYmNjNjQyZjRiMWY0ZjlhYzRkODRkNmQ3ZWQ2YjQ0MzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE2NTYwNTE0MmQ5YmU5MTU0ZDQxODUzYzkxZTk2YmQxZDI5YTc0YTcwNzg0N2VhMTQ3MjdlZDQwZDZlY2Y0NDAifQ"
+        },
+        {
+          "resource": "repo://modules/features/funes/_funes.pkg.nix#L27-L36",
+          "version": "repo-lines-v1:sha256:46dd8c2ef9d27f19f08ad4a06e3f9c495b5001cd0ddcf1d5c5dbe05e714a95e6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM3YjliYmE2YmU0N2ZkYzU3MjQxN2M0YTEzOWFkN2U4MjBjOTg0ZjVmZjEzMWJkNzdiNDEwM2FkZTY2N2Q2MTkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3ZDU3Zjk5NGFjZDEyMmUxNWQ3MmE1OWNlNGI0MjdlYjk5OTRjMmMxOGY3Mzk2ZTA5ZjZkYzE5NmY5YzAwMDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImIyYzljMjlmMTVlZmVjMDNiZGQ2MWY0NjIwNGMxZWY5NDlhMjQxZGJlNzNhZjdiMTc2Mzc2NTMyNmI5MDllM2QiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI2YjdhNDg3NWRhODExYzE4Njc3YWE4MTM4ZDdmZGI2N2VkM2ExMWJmY2MzZmVkNzA0YTkyZTI1ZTI2MWY5MjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_9567ed743b324026a1e1c22da6ef356a",
+      "statement": "The installCheckPhase asserting that funes --version prints funes <pinnedVersion> is what turns three otherwise-successful builds into failures, because a wrong asset, a broken patchelf rewrite and an unresolvable interpreter all link and die on first exec; the very first build here succeeded and produced a binary that failed every exec.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/funes/AGENTS.md#L46-L50",
+          "version": "repo-lines-v1:sha256:c8a46563cd9e6e228a6f8f7cd9903971fc56ff5540b74d235bb030c35785a5f8:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTlhODViOTVhMjNhMTdkMjNiZDY5ODMxNDg5M2Q0MzEwZWY4Zjg0YTA4Yzk1ZjgyMzMyYzk0NjQ5NWI1OWI3NiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDc1YTQ2Yjg0M2EwMDQ1MThkODdkYjFlNzQzYTAxOGIxZTk5NGNhYWQ0YWRlNmRlZjFiNGQ0YWIyOWMwOTkwOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDRiZDliZWMwY2Q4MmNlYmI0ODk0ZjhmNmJiMjllMWNjZTY4MjM0MzY0YTc1NjNhYzFkMGRlYzRmZjYxMzljNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWE4ZWQzMzhmNWFhOWFmNzBmYWIxN2MwZDUwOGY1OGE2NTE1NzU3NGY2Njc3ZWExMjM4NDA1YTAyNGVhNzc0OCJ9"
+        },
+        {
+          "resource": "repo://modules/features/funes/_funes.pkg.nix#L163-L178",
+          "version": "repo-lines-v1:sha256:84fb029b170b9ecd0bacf89e60b96170fc4fa941ebc7b6ebd352d0a447baa03c:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImMyOTkzNDBhMGU2OTgyNGUzMTYwNTlhY2I3NmY2M2M0NTZjMGYxMTQ5MGIwYTg4NWJhNTUwZWI2ZjdmOTJmODQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRhMTQwOTQyZTgzNTdiY2FhMjMxOWU1ZDdlYWZlMzdmZTQwMDk5ZmUyNzNmYTExY2VlNmJiNjYzMGI5OGE4YWEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwM2FmMWYzZWMxZTM0MzRmYTNjZjRlZmIzY2M0MzIxZTc4ZGY5MzA4YTNlOGRjZjFlN2VjODgwMjY2YjA5MmYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e18be72cc58e412ca5fd71c326e43f1f",
+      "statement": "The NixOS module installs three packages, not one: the pinned funes binary, python3Packages.huggingface-hub for the hf CLI that is the only supported way to write the Hub token funes reads, and trufflehog, all in environment.systemPackages because the funes MCP server is spawned by whichever agent is running and that agent may be system-level.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/funes/AGENTS.md#L10-L20",
+          "version": "repo-lines-v1:sha256:6f3d98d640d49e15fa15a64ff7f70e992150907f84d5dae8c9099c50a04531e4:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3ZTVlYWU1NDU1NjNmYzllZGM3OWM2OGJiNmY3OWVjOWZjMjcxMDMyZWY4ODRhYWYyNmJhNTg4YjA5YWQ3OTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjcxNjQ1ZThjMjcwMzk5YjZlM2ZkNmUwYzRlNmQ2N2QxODVlZjgwMDI3ZWE3YmYxNGI2MmQ3YzA4Yzg2ZDM2ZjEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIxZDViNWVhYzIzODUwOTFmNjZiNmZkNjU0MDViNTkzOWUyY2EwNTk2MGNiZGMwYjBmYWE3ZDZkODM3NTY5OTIifQ"
+        },
+        {
+          "resource": "repo://modules/features/funes/default.nix#L115-L128",
+          "version": "repo-lines-v1:sha256:da43aeb9e41d2a8d66da56b599156a80b120dd97542c6cca2a424bbca51ba403:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjBiMTdkMGU1Y2MyNzUxNGY5ZDU4ODMyNjNlMDE3NGIyZmUyZmEwMTI2ZGU1ODlkZGY3OTQ5Zjc5YmUwNGM2NWUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk4M2YyZDQxN2Y4NzUyZWFkMGNlNWQxYzE2Yzg5OWY5ZTlhNjRmZmY0NjliODVhZmM4NjFlN2I3MjY1YTE0YzQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY4YWIxNjBlMGNjMWJlNjkzOWY1ZDE5OGY4NGY2M2UzYmQyZmJmODE4YWU4ZTZmMWQ4NTM1ZDliY2ViNjA5OTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjhhNTEyM2E0OTA4YzFhZWY5Njg0YzdiNDYyNDI2YzA3MWViM2RlNjc5YTY2YzhmNGI1NDEyODBjMThkMTQ0YjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e97a2d05395e452bb49552e9b0335197",
+      "statement": "funes push refuses to publish unscanned: it resolves the scanner from $FUNES_TRUFFLEHOG then $PATH then Homebrew and fixed directories, and on a miss aborts with The secret scan is mandatory - refusing to proceed unscanned before writing any chunk, with no in-binary fallback and no skip flag.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/funes/AGENTS.md#L71-L79",
+          "version": "repo-lines-v1:sha256:3765bd1356161b73a1fcb5f6d43b51da1745b395474a39c8ac7cdbcc45b0aeb6:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTI1ODc0OTYzMmY3ZjVmMmU2M2U2M2JhN2QzYmQ4N2NhYzI5M2RhODI1ZDA5NTI1YmMxODMzZGY2NmIzZjg5MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTMxMDg4MTMyOWMxMjUyM2ZiODYxZGQ2YTk2YTU2YWNjMjg3ZjZhZmRkNDRjMjg4NGU4ZThkZWQ1MjQwYThiNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmU5NTkxMjY1ZjE5YjNlYWUwNjRiYmE5MWMxMmEwNjQ4MzUxYjE3ZjJiZjliNGE2MjIwMTk0YWYzOTZkNzg3OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiODA0NTQwMzFjMGNhNjMwZTk4ZTBhZDgwYmIwMGI1NTZiN2ViOTk4MDJmYjM0NDA3NTk5ZTUxZTVkYjBlYjI4ZSJ9"
+        },
+        {
+          "resource": "repo://modules/features/funes/default.nix#L20-L40",
+          "version": "repo-lines-v1:sha256:162f4b9eb4d0ef155f3d3ecbf92304cc5d7896306d391ec903ff27105b6c43c7:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmNTBhYzU5MTliN2VlZTQ3NGFjMzFmMjM0MzFjYWY4ODU1MDRkYTcwMTRhYWI1MTg0NjAxNmM5ODA0MWRlOWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAzZTUwMmJhYzU2MTQ3M2E5YTYxMjdkOTUzMjJkMGVjYzhkMjU5NWI3Y2M5ODFjNjQ4NDU4NmJiNDE2OGI2MmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI0OWQxNzQ0YWU3ZmVhZTI1OTU0MTk5MjEwZjkxNzY0OGI4YzAzZTZlOTBkYzY5NzdjNjFjNzBiYWZiNDg2YjYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU2YzA5N2Y2M2Y3NTZlNzY1ZWQxNjJjYjFiODg3Njk4NGZmODc2ODA4NTQzOTczMzRjNjIwYWVlYzFjOTNmMzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c2e0ca9d598e4a398421c0e4de650b83",
+      "statement": "The trufflehog-funes shim exists because funes passes --no-update and nixpkgs' trufflehog wrapper injects its own, which the kingpin parser rejects as a repeated flag and which makes funes treat every scan as failed, killing funes index as well as funes push.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/funes/AGENTS.md#L80-L100",
+          "version": "repo-lines-v1:sha256:288560e27f1f18d4eec18d950c1590da326d5821e4905e6a2a91b70ca1f65997:eyJzZWxlY3RlZExpbmVDb3VudCI6MjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjZGVlNDVhNzgyMzAzMTJlMDJhODRjMWI5MzJhNTg5MzcxNjQ2YzU0MzM0NGE1NzI3ZGZiMTEwMWRhY2JkZTAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjcxZTVjYTUyNmMwN2Y0OTc2MDQ1Y2ZhYzNmMjYxZTUzOTMwNzQxYzhjOTc3YjFlNmRlNmYwZDc0OGU3ZDE0ODAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjM1MWM4ZjVhZGUyNTI0MjI1ZDBhOTQwZGM5MDE4NGZhZDUxZjVmMzUyYWI5ZWEyNDUwNjYzMWVkMjk3NDZkZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYwYjRkOTI2YTJmZWQzZjZkMjE0ZWI3N2Q1NzNkYmZkNjljOGQ3ZmMwOWM0Njk5MWJiOGUyYjMxN2E0ZDY0YWQifQ"
+        },
+        {
+          "resource": "repo://modules/features/funes/default.nix#L92-L105",
+          "version": "repo-lines-v1:sha256:7d04c45cbe32216c4e131720d09875c68b125c2612d1135bc7152a9936741acf:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc0NDA0MThjMzRmMzY5MjIzMmY2NTBkOTgxNTgzZTRmMDAwZTM4ZTMxYTViYTQzMzVhOGZhYWYyODNiODljNDEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlmYjQ4OWI4MWM1NjIyYmQxODAzODA5NzY1YTdjZTI2MmZiZjljM2IwY2RjYzZlMzI5N2MxNDMyM2RjOTJkZmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNhNTc5MGI5OTA4Njc5N2NjZWQxMDUyZjUwNDdkZjAxZDZlYzQ1MzU5NGE5OGZiOTkxNzc5ZWUwZjYxZTYzMTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImU4ZjIyOTA1ODc2OTQzYmNiMzAzZWU5ZWZlMzM2ZTYzMDFiNWQ2Mjk4M2QxZThiYWZmMTY4OTkzNWRmMjVhN2UifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_2dce39bdad3c47b18302793b449d354b",
+      "statement": "The shim is wired through environment.variables.FUNES_TRUFFLEHOG rather than a patched pkgs.trufflehog, because that variable is funes' own first resolution step, needs no overrideAttrs and so no rebuilt Go derivation, and leaves a human typing trufflehog with the untouched nixpkgs wrapper.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/funes/default.nix#L123-L128",
+          "version": "repo-lines-v1:sha256:17f8894225531370cfa7e476a2528812770315e07bf38980bef25fdabb389508:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMGY3M2YwM2FkNjI2ZGFiNDNkNmE4MzJhOTViNmU4MWMyMDA2Yjk4MDlhNDZiNTdjYzYwYmM5MGFmMzc0MTMxMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOTgzZjJkNDE3Zjg3NTJlYWQwY2U1ZDFjMTZjODk5ZjllOWE2NGZmZjQ2OWI4NWFmYzg2MWU3YjcyNjVhMTRjNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzYzNjE4MmYyYzEwNmUzYzg2M2YzOGVmYTgyYjg3ZmYyOGUwYzI1ZDMzYWRhMzRhZjNkMDEzNGY1M2MzNDRlZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGE1MTIzYTQ5MDhjMWFlZjk2ODRjN2I0NjI0MjZjMDcxZWIzZGU2NzlhNjZjOGY0YjU0MTI4MGMxOGQxNDRiMyJ9"
+        },
+        {
+          "resource": "repo://modules/features/funes/default.nix#L55-L62",
+          "version": "repo-lines-v1:sha256:aab7133b8e9663df3f9adee973461657c11b2db77097ac73c9caa505070ad3fb:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTcxMGIzNjIzY2EwMWVmYjVmNDkwNTExZjg5ODYwOTI2OWQwMzFhNDc4NDlkNzI3YjJhNDQyMjgxM2Q5ZThhZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZDMyOTg0NmI3NTc4MjgzY2YzYzU0NGZlNmMyN2YwNzNhNzQ1ODljZTg4NWNjOThjMTliYjEyOWE3YTg4NjFjYSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGU5OTljZjgxNTgxMjRjNWJiMGFlNDBkNjk5YWUyNGM0MTZhMzljMzE1NWI4OTc0NjFjNThhNmUwYTE4ZDMzMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjc0MzRlZTVjNjlkZDk0NTUwZjk1OWE5YzkzM2I0MWQ0NDkyMDk4Y2MyMjJiNTRlNmZlZTEwODZmMzVlMjU2MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_034ecb31652a4e0eb76b3c8dcf88aec5",
+      "statement": "The flake never runs funes add, for two independent reasons: it is interactive and refuses to run unattended off a terminal, and it writes into pi's settings.json, which is tracked in git because ~/.pi/agent is an out-of-store symlink into this checkout, so the next home-manager switch would revert the registration.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/AGENTS.md#L42-L42",
+          "version": "repo-lines-v1:sha256:5508fd1ef939b34f3b1a2a3b47d9ac8b55d9cb822206ba239a8fefa9c51e7490:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTUwOGZkMWVmOTM5YjM0ZjNiMWEyYTNiNDdkOWFjOGI1NWQ5Y2I4MjIyMDZiYTIzOWE4ZmVmYTljNTFlNzQ5MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTUwOGZkMWVmOTM5YjM0ZjNiMWEyYTNiNDdkOWFjOGI1NWQ5Y2I4MjIyMDZiYTIzOWE4ZmVmYTljNTFlNzQ5MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2M5YzEyYzY4YjY5YzYxYTQ3YWJiOThiYTA0M2ExZDgxNzNhNDVhNGJhN2Q0ZmRjZWE2ZmUyZDU2MmIwMDRiNCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmM0NWExOTk3NmQ4NmU4NjFhYmViMzNjY2E1MDdkMDk5ZjE5YWUxOThiY2NiZWM4MWIyNWQxMzUxZGQzNzhlMCJ9"
+        },
+        {
+          "resource": "repo://modules/features/funes/default.nix#L9-L25",
+          "version": "repo-lines-v1:sha256:25fadab8e778c0b1a7a786b7cf3344126459cda603473d799cc625771727f0ae:eyJzZWxlY3RlZExpbmVDb3VudCI6MTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwZmYxNmY5OWU0NTc2OTk5YjU3NmJlMWViMjBkY2VlYjQ1NDUzNGFmNjk1YTBmMTAzOTIyNjg3MzU4OWRjZmMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5YTRmMmNkZTMxN2JkNjE1MjQ4NGZhMGJiZmIyNTkyNmRiNjY4N2I1ZjQ2NDUzODc0YjhmY2RkODQ4NTFhODciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmNjg0ZTUwYTdmNTZmMzYxNDllNmM1ZjZkYmYyMTZhYjdmZTNjYjEzNjI5YzY0MjM3N2FjNDk5ZDJjZjgxMTAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImMxODI1NzJmMjQxNjQwODZlYmNlYmE0ZGM1MWNmMTlmYjJjZjgwYzBiZGI5NmUwOGNlMGY5YzAwNTdmNTY2M2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_757814c7589b4ad4a859a7fbdfb80262",
+      "statement": "No token may be materialized by the flake: hf auth login writes ~/.cache/huggingface/token and funes keeps its state under ~/.funes/, both outside the checkout, and a token in a store path or environment.variables default would be world-readable and survive in a GC root.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/funes/AGENTS.md#L20-L30",
+          "version": "repo-lines-v1:sha256:37b20ff146bcc0e052062c92ce5625987f39240be07359c41db3b2f985366f7f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY3ZTVlYWU1NDU1NjNmYzllZGM3OWM2OGJiNmY3OWVjOWZjMjcxMDMyZWY4ODRhYWYyNmJhNTg4YjA5YWQ3OTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImEzZjJlY2Y3MjkzZjBhYWUyM2IyZjY0ZTMyMmQ4MTkwZWM3YzAzOGZmMjgzNWMwZjA5YTY5OWY1MzdhZDEzNDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkZGMzNjhlMzE3ZjllZmMzNTAyYWJlNDEwZDAyZjQ2OGNkNDJkZmNlYTdiOWU2ZGVmNjRlYWU5MjU5Mzk4NTYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImM1ZGRjZDlhZDVlM2Q0Nzc3N2ZjNjQ3Y2I3NDEwYzYwMWYzZmM0NTRlMzM5NmM3NTA0YjQ2ZTc5ODNmZGYzODMifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-29T20:38:54.907Z"
+  }
+}

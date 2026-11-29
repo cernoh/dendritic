@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:fe6f0ce5d1e1f80c5a3f15f7c50a89deafadc282f7026cce1bb9105a359014bc",
+  "claims": [
+    {
+      "id": "claim_99a9a3b6b2de4e11a30f23e4c0b62cf7",
+      "statement": "A host's module list is ordered for a reason: hardwareFromMachine comes first because it decides whether the machine's /etc/nixos/hardware-configuration.nix is imported or a placeholder root filesystem substituted, desktop is the shared base, and the hardwareProfiles list is spliced on at the end with ++.",
+      "evidence": [
+        {
+          "resource": "repo://modules/hosts/NIXPC/default.nix#L104-L104",
+          "version": "repo-lines-v1:sha256:e6a993bdcd1a8766d1d7aa6af8549b4f7ef3a9b7268bfd0e746e8f1cbbb609ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZhOTkzYmRjZDFhODc2NmQxZDdhYTZhZjg1NDliNGY3ZWYzYTliNzI2OGJmZDBlNzQ2ZThmMWNiYmI2MDlhYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZhOTkzYmRjZDFhODc2NmQxZDdhYTZhZjg1NDliNGY3ZWYzYTliNzI2OGJmZDBlNzQ2ZThmMWNiYmI2MDlhYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTYzNDQ1ODZhNzA1ZWZlNzE3ZTBkMmU4MTUxZmFjN2JmNDI3MmFlZjI3MTU5MTcwNGY3N2VmN2NiNTMyNDQyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmU3MGQxYjM0MTBhZGVlYzhmOTgwMzU4ZTUzYzllZTM5YzU1NDVjZjQ5Y2Y3ZTIyZTU5NmQ4Zjc5NzgwZThjNCJ9"
+        },
+        {
+          "resource": "repo://modules/hosts/NIXPC/default.nix#L14-L24",
+          "version": "repo-lines-v1:sha256:187453464235c6631a0952daefd398742b60000ec64c4a89a583802b7aacb331:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5ZDZhNThkMGRiMTNiYzQ2OGM2MzRhZmUxNzQxOGYxNTRlYTUyOTQ3OWMyOWExNTJkNjg3NDIyMzA5ODc3ZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0MGI2NmNhNGE1MGE2Mjk5YzNmN2JmNzQ0NTQxNjQ1MWZjYTM3ZjNjYzQwNzYxYWVhZjJmMTViZTM2Nzk2OWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwZmU5YjhiNmFjMDM1YmFmZjRiZjg3MjA4ZTJhZTMxNGFhYjk5ZDQ5ODQzYjQzODU1YTFkYTkyZGY4NTM3NzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhMmMwMWNjYjI5MTBkZjk1OTJiNTQ2M2M5ZTM3NDUwNzk2N2ViYzVhOWQyODBjY2E5MTIzOTEyNGMyN2FkMDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ad68a52e9a054978aed51bed9bc4a5cb",
+      "statement": "A per-machine fact reaches a shared feature through a _<feature>-settings.nix file imported by the host's configuration module and assigned to a dendritic.<name> option, and because the feature declares only specific keys an undeclared key there is an unknown-option eval error rather than a warning.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/mango/default.nix#L412-L447",
+          "version": "repo-lines-v1:sha256:6de3e329c0834fda4b5a446185ab9df2bf6d854d929ff40526a15c2b27bf1ded:eyJzZWxlY3RlZExpbmVDb3VudCI6MzYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM0OWJhYzJlYWM5NjEzMWY1ODFjZDVkZWM5ZmRiNDk5NTQ2MDllMGU0YTNmNWZjOTc3NDk0YTk1M2U0MzMyYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImVkNDRhZTE2OThjNDg0MzI4MWFkZmMyN2ZhMDcwNTc4NWIwMjY2OWQ0M2U5YTFjM2UzNDFlY2I5ZGZmNDIwNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImJjN2RmYWQyODc2ODU5ZjdmYzVmYzc2ODEwYjZhMWNkNGVkZWRkZWU5ZTk1MzdmNDY2NmRmY2EzZGViMDkzODUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk3MmI2N2JhY2I3NTk0YTlmNTk0NzBjZTI2MDcyY2ZlNmM1MGM4MmEwNzNiZmExOGZjMGZiNWYzYmVlNWIxYzgifQ"
+        },
+        {
+          "resource": "repo://modules/hosts/NIXPC/nixpcConfiguration.nix#L12-L19",
+          "version": "repo-lines-v1:sha256:6ba6c52c8d88b0573173fb2abf5f435335c738dd28b6a557113aeb0b9e3fc026:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjNiMDM0OWVmMzViYmNkY2E4MDJhODk0NDI5YmU1YmFjMjViMjUyZjlkZTlhZTNjMmM3OTJkMGU2MTdhZGJmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGZmOTE0ZTcwZDJjYzc3Yjg4YmI2YTk4ODcwOWRkODNkZjM4NGU1MjRmM2FhMThiMWM5MDBmZmU1NTI0ZGIzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGNmZTZlYmUxNDhlOTJiNmU0MDA3ODYwMDdhMzAwYWI5YTk0YzRjY2I4MWYzNzEzZjgxYmM2MGY1YTJjZDAwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjIwZjM2MzQxOWU2YTg0YjJiOTVkMjM1Y2EwNTJhYzk2YzhmMTNkOWNkOGMwYWI3ZGFkMjkxZWU1NzM5NDNlOSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_05284fbdce7d4d5eb3852295b396f49a",
+      "statement": "Each host's _mango-settings.nix holds only what that machine knows: NIXPC carries two EDID-verified outputs, the NVIDIA/Wayland extraEnv list, two tagmon binds, gaps 10, borderWidth 5 and xkbRulesLayout gb, while ASAHI carries one output at scale 1.75, gaps 16, borderWidth 4 and xkbRulesLayout gb(mac).",
+      "evidence": [
+        {
+          "resource": "repo://modules/hosts/ASAHI/_mango-settings.nix#L1-L25",
+          "version": "repo-lines-v1:sha256:0df8fe995a34ae5df3dc4a18a6d4d525da0b83d1d53d9dab961c3a67204f54c8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjJlOTlhZTU0Zjg5MmUwZDMzOGI2ZmRkNjRhNTAzMmExNjEzN2ZjODYwYWE0NmM1N2U5OGM5NzY3Mjc0OWEzOTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        },
+        {
+          "resource": "repo://modules/hosts/NIXPC/_mango-settings.nix#L1-L48",
+          "version": "repo-lines-v1:sha256:2f3816aefd262c5ceb4ac4f47226274029bc682b53187506cc6f5c78cb87e77f:eyJzZWxlY3RlZExpbmVDb3VudCI6NDgsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzYzRiZTc0N2VkNGNmZDFkNjlhMWUwMzg0NDU0M2ZmMjI4MGMwN2NkMDU2MjdlZGJmY2JjZGE0NDY2YmFjNWQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQyZDVjNzY0OTViMzEyMWE5MjM4MTQ3ZmQ3MTUxNTY4ZGNiNDRlZDBmYTdiNTVhZTY3YzY3MmY2OGM0YzVhZTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e22331d94c5e43f5ae18d3a4fa4bfa5d",
+      "statement": "The hardware-profiles registry publishes flake.nixosHardwareProfiles and exports no NixOS module, because a module cannot import conditionally on its own config and the upstream profiles set their values unconditionally, so the import lives statically in the host's module list.",
+      "evidence": [
+        {
+          "resource": "repo://modules/system/hardware-profiles/AGENTS.md#L19-L37",
+          "version": "repo-lines-v1:sha256:84b4e08c9fff4041ef31c92bbff432ed72b02aa96e8c5a467b75f1dea5ac1bbd:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjdlMTU2MzdkZTFiZGIwYzY4YTNlYWM4YTY3ZGM3NGJjMjE1ZWY5MzNjYzdmM2NkZTlhYWE2M2MzYTYyMjMxODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzNTliYWRiMDM0ZDZmMzhjYTBiZTNlMTQ0OGZiMTUxNjYxMzA5NGFlZjc1OTg1YjgyYTNiODZkMWI3MDM3MjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiMDAzMDg0NmZlNGNjNjBiZTkzMTFhNDM4Nzg3ZjkzY2FhZTMyY2U5ODFhYmJhMDQ3YjJiYmJlYzM1MzE0YjgiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0N2ZkODU0NjliMmVmYzNlZjE1YTdkNDlhZDY2ZTRjNGQxNDJhZDhiZDE3NzRlOWFhNTJhOWQ2NDhhNDI3YWIifQ"
+        },
+        {
+          "resource": "repo://modules/system/hardware-profiles/default.nix#L16-L24",
+          "version": "repo-lines-v1:sha256:51021ab2ec68655b8f9aca41be7c4b22e80c54b46893dba6b1da5d58d91b4d8b:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYzQzM2E4NWE2YTU2YmRkYjMyMmZlNDZiZGI5MDY2OTRkZDVhMDVlZGZkMjM3YjkxODUwYTljNjNlZGE2Nzg5MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMzJjNDg1OGUyMmNjMmM5NjdiNDIxNTBmYTU1MDU2MmEyYzgzOWMyY2ViY2FhYjkxY2FiZGY2ZjRkYTAyMDAyMiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmFlNTg0MmJjMzM0MjJkOTAzOWY3Y2E3NmJiOWIyYTgxNDMzMjEyYzdiMmI2MzNmZDhmZjdiODI2ZDRiM2RjYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmVjOGRlZTI0ZjA5NGIyZDMzMTFmYTY5YmZlZTk4YTNiYmRmMTMyNmUzZTE1NzdiYzNhZjNhM2M2ZjRiODg4MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_740797fb3f7040ef96363c03556ea394",
+      "statement": "Adding a nixos-hardware profile is three edits: a registry row in default.nix, a key in the host's _hardware-profiles-settings.nix, and a coverage-matrix row in the directory's AGENTS.md; a key not in the registry fails evaluation with a missing attribute, which is the typo guard.",
+      "evidence": [
+        {
+          "resource": "repo://modules/system/hardware-profiles/AGENTS.md#L28-L36",
+          "version": "repo-lines-v1:sha256:9fa154a200aa00207725568b6b775ee26e1167989033698f2c79fd328db15672:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWI0ZTFiMDIyZDg4NWU2NDkwM2QzNzVjMjJjNzJhZjliOTI3NGIyZDliMTZkZDk0ZjVmMDdjNzU1ZmVhMjRiMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjY2MGY4M2ZhZmE5NjQ5MzE1Mzc1NTg2NWE1OGU2YThmZDcwMjFhNjQxNmM5NzRkMGJmOThhZWQ2ZjkxYjM0MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiY2Q3ZmI3NTEyODdkODFmY2VmMGJkZWJhMjkwNDNmNDMwNWE1MzUxNDY1OGVlNDk2YTQ1OTg5Njg1NzVmMDBiZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmU2YzY0NmEwMGU5ODVkM2E4ZGMzMjkyNmRjZDZiMTY1MjExMDg1YTU0YzA1ZDcxMTBkMjM1Mjg4MzlkZGY5YiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e9ae2a7676224cfdbea3a1364140e94a",
+      "statement": "The coverage matrix records rejections as well as applications and a rejection row is never deleted: common-cpu-amd-pstate is rejected because it sets amd_pstate=active for any kernel at or above 6.3 with no CPU-family gate, so a wrong choice costs a boot rather than a rebuild.",
+      "evidence": [
+        {
+          "resource": "repo://modules/system/hardware-profiles/AGENTS.md#L58-L92",
+          "version": "repo-lines-v1:sha256:87b42f444f14e8c46815b77a336d377a005cd1dc52d101e8dba047766715aae0:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjVjYjA2ODJiYzVlZWM2YWY3ZDEzMzBjOGQyYjlmZDNhNGE1MGE1ODkxYmM1YWNkYzMxZjhkYTA2ZTIzMDhkZWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYzNjRlZjMyYjE5MjhhZjg3NDExOGQ3NjNkZTk0ZDJkMjA5ZmQwY2MzN2JjNTQyOTJkZDliZDRhOWE5NDQxMGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImNmZmQ3NDgwZGI2MmQ1OTQ0ZmMxZWU0Y2E3ZWY2NWNlZmZlZTI3YzZlOTFiY2YwMGFmMjMwMzA1ODc4YmNhZGYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkN2I5MDU2ZmNlMTA3ZmE3ZDE2NDAwMWRkYTI5YTcwMDQ5Y2Y1MTgyYTQyMDVhNmRmMTUxYTU3YTIxYWYzZGYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ee206e395b9b45b991cf23a43f87f05f",
+      "statement": "The keyboard is three channels that must agree — services.xserver.xkb.layout and variant, console.keyMap, and dendritic.mango.xkbRulesLayout — and system/core/locale.nix defaults all of them with lib.mkDefault so a host overrides by normal priority; the compositor's own keymap is the one that actually types, which is why ASAHI sets gb(mac) in all three.",
+      "evidence": [
+        {
+          "resource": "repo://modules/hosts/ASAHI/_mango-settings.nix#L22-L25",
+          "version": "repo-lines-v1:sha256:7299ed2034209971bc75411fafbb16f42a70b0bf160b1a48b6878e2c8a8fc71b:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDQzMGNiZDVlZDVhYzc1OTVlNDkxNTg3MzE5ZGE4ZTI5MjU1MzlmMDRjNzZmYWZmMjFhOTkxYWZhZDJiMDU1MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWVhNjhmYjVjZjcwZTNmMDkyZTQwYWIxYTZhNGI3NGIwNzVjMDA3MWU1NTMzNWY4NmNhOGU5ODIyMGIyM2VmYiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        },
+        {
+          "resource": "repo://modules/hosts/ASAHI/default.nix#L52-L62",
+          "version": "repo-lines-v1:sha256:fe4f96e9d0cbfc162de7b98347c63d851e0199bcfe6e29dbf604302de94dfb70:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzOGY5MWNmNzBhMDgzZDI0Yjk1YzBjZTc2OTUyMjNlNzYxNjlmMDVhNjU4NmVhYWMzY2EzODU2ZGI5NDYzNjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmN2VjZjFlZWE1Y2FmZGJiOWIxOWE2YzBjZDcyMWY4ZWY3MmEzMGJhZmUwYmFkM2MzYWY2MjU5NzQ3ZWNjNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3YjMwNzM0NTk3N2ZiMDMxMWY0NTI5MjZkMTg1NTRkMTk2MDMwMDdmZjA2ZjU5YzJlZTcxMjlmYmQwYjQ5YjgifQ"
+        },
+        {
+          "resource": "repo://modules/system/core/locale.nix#L29-L37",
+          "version": "repo-lines-v1:sha256:1e3d44ca8df1a45fb2f9d88d71bab30500c12653e5a38dbdbb1b0020c062e54e:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOGIzYzIxMTEwOGJkYWQxYjNmNzA2N2NjODJlZjViZTQ4MDgxZGEzNGQ2ZDRmMTk0YjJjNzAxZTBmZTdmZWFjYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYWQ5ZTEyNTQ2NDI1NTc2ZDNkZWFlOGM5YjlkYmYxMjhkNWQ2ZGRhZjVkN2ZlODU3OTM0OTI3ZGVmZmEzYjlkZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNDI4MzU2NTJmMzRhMTJkMDgxYzI0NTQ0MDFiMjg1NzdkYTg4MjNiNWIxMjQ0NzA1ODViNWFlYjE3MGRlMzY3MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjEsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bec3479420134672b74ba5c698ebab19",
+      "statement": "A per-host driver package choice lives in the host's configuration module and not in the cross-host driver aspect: system/drivers/nvidia.nix assigns no hardware.nvidia.package so a host without a line of its own still gets whatever nixpkgs calls production, while NIXPC names nvidiaPackages.latest where its other machine facts are visible.",
+      "evidence": [
+        {
+          "resource": "repo://modules/hosts/AGENTS.md#L29-L29",
+          "version": "repo-lines-v1:sha256:b45b59abdf414a9dc3ee4fee6abb25b10b9f054503492fd7f3417b80c969b1f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ1YjU5YWJkZjQxNGE5ZGMzZWU0ZmVlNmFiYjI1YjEwYjlmMDU0NTAzNDkyZmQ3ZjM0MTdiODBjOTY5YjFmNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ1YjU5YWJkZjQxNGE5ZGMzZWU0ZmVlNmFiYjI1YjEwYjlmMDU0NTAzNDkyZmQ3ZjM0MTdiODBjOTY5YjFmNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTZiZjU1NjBhZWZiNDJhZmQ4NWQ0NDFjYjk5NTg5YWYyY2FhYjJhMWM4NjEzZGNhZWZiYTE4YTMxYjQxMDAyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTFkZDQ0NmQ1YjUxMzk1NDliNzI2ZWQ1YmZlYTBhMjk5YzU4MmJiYTIyOTU3NzljOWMwZTIzZTRmNmNmOWJhZCJ9"
+        },
+        {
+          "resource": "repo://modules/hosts/NIXPC/nixpcConfiguration.nix#L31-L52",
+          "version": "repo-lines-v1:sha256:cbd8d46b29630d339946d1e19ee527dba07a216260f4cd66c309991d1a00dda5:eyJzZWxlY3RlZExpbmVDb3VudCI6MjIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNmYmE5ZTc5YjlmYjgzNjNmYTRlNTkwODYyMzBlNGViY2QzNWM2NGUwYmZlMGRlNDdjMTgxYjkzZTc1YWMyYzQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE1MzAxZWVlYzY1OWFjZDliZTQ1ZTc2NTA4ZGUzNGY1NjI4NDdjOWJjNmY3YmQ4NWEzNGUzYzg4YTUxYjNkODYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjEwNjBmZDgwNzA3ZjNhZmViNTVkYjZkNWRlMjhjNzM1NzhiZTM2MmE4ZDU2YWZkZDA1ZWQ4OGEyM2ZlOTVhZWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdlMjVjZjEyMDcyNWU3ZmEwMDI5ZWFjYTdhMmQ5OWYxMzRiZjA0MmU5YzU3Mjg0MzM1ZDUyNzRlYjg3ZTBiNDQifQ"
+        },
+        {
+          "resource": "repo://modules/system/drivers/nvidia.nix#L1-L20",
+          "version": "repo-lines-v1:sha256:18ff811eeac2cc41eb5ae2c613a92d68d3f875aa5ef8a1d97ccbc897b51140d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0MTdhZTE0ZjFkZjI2MDUxNDZkNTAxYmRmNTFkYjNlNDc1YjQwMjY0OTU3NTJlYWExYjA5NjJjMDZiNjgyN2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiOTcyZjkyOTFjY2VlNjc2ZmVmNGEwNGUzMjE5ZmU2Y2I3NjE0YTEzZWY3NDhiYjc4ZTc1NTkzNDNmNTIwYjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwZmZhMmJjYTkyZDQ4MWVmY2RmNmE4ZTc2YWM4ZjIwMTQzNmZlZWNhNjkyM2U3MThhZDRkNWMxMWIwN2RmZmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_44f6d5eadd3e4b4fac8566fad6f05a1c",
+      "statement": "A host must not import portals directly because wayland imports it, and must not import docker because attrs/desktop reaches it through act — a second import defines the module twice and duplicates the docker extraGroups entry.",
+      "evidence": [
+        {
+          "resource": "repo://modules/hosts/AGENTS.md#L22-L24",
+          "version": "repo-lines-v1:sha256:449b6a68a54552bade0152884aa1876785c0739568523fa2f7aadc14805fd422:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmUwNTFmODVhNjBlNGRlMzIzYTczMDAxMDdiZTcyMjg3Y2FjYTVjOTg1OTkzNGNkODMzZTQyM2MwMDE2YjU1NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiY2QyNDJiZjNlNWE5M2NlMmVlOTU3NTkxNzMxNmEzM2ViN2Y1NzkxNzE0ZjQzZTcxZTI5Y2IwMWE5NzNlYWVkZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjdlODMzNzZmMDlmOWQ2NzYzMDQwNjEyNjZjYTI1MTk3ODhiZWM2ODkxMmU0ZDFkNGFjYjg0ZjdhZjk1ODZiMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZGVjMTdmMjExYzljMDE4M2FhYzJjYjEzNzFjNjI1ZDEzZjQwZTljZjQ5OTliZDYwYTkxOGFiOTFhZjg2MDU5YyJ9"
+        },
+        {
+          "resource": "repo://modules/hosts/AGENTS.md#L37-L37",
+          "version": "repo-lines-v1:sha256:4b519516c9367b49ad74eff214cb71f3afa42107528d9665fc657eb5ae7e419c:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGI1MTk1MTZjOTM2N2I0OWFkNzRlZmYyMTRjYjcxZjNhZmE0MjEwNzUyOGQ5NjY1ZmM2NTdlYjVhZTdlNDE5YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGI1MTk1MTZjOTM2N2I0OWFkNzRlZmYyMTRjYjcxZjNhZmE0MjEwNzUyOGQ5NjY1ZmM2NTdlYjVhZTdlNDE5YyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmM0NTJiZTIxMjgxMTYyZWYxZTk2MjkyYTQ0MjlmZGIwY2Q5OGI2YWJmZmVmOWEwZWViMGE1YzI0M2U3YjBiYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNGE4MTYwNmE1ZGExZDQ4MzZkZWQxYmI1YWUxOGQzZjZiZjgzNjhlNTU0Y2MyZTYyN2U3YWJmYTllYzA5YmE2NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_adee9a991d2f44e0b39282092cc51edd",
+      "statement": "ASAHI's exclusion of the build link is enforced by force rather than by the missing import: asahiConfiguration.nix sets nix.buildMachines and nix.settings.builders to empty with lib.mkForce so no future import, overlay or extra-platforms setting can hand work to NIXPC again.",
+      "evidence": [
+        {
+          "resource": "repo://modules/hosts/ASAHI/asahiConfiguration.nix#L83-L94",
+          "version": "repo-lines-v1:sha256:6b99c257aa9d9fb6d7fc0dfe8d245afc896f578979dd13de64fd8253109903f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhMTRmM2I1ZTE2MTQxOTdiYWYyNDUwOTFiZGM4ZjY2OGRmMzYyMmFkODE2ODI0YmJiNGVmZDA0OTIxZjk3OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiOThkODM0NDk2MjQ1OWI2ZDY4MjIwNDNmYmM3YjVlMmIzMDEwMDNhOTYzOTE2ZWExMjZjODY4MDUyNWNjNWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzNmUxMTMwZWU0ZTllMjQzOTBkYWZkY2E4NDk2MDI1MDJmYmY1MTVkY2RjNzZlNzVjNWEzZWFiMjVmYmNkZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlNjI5NDY0MzgzODhlYTg2MGNjMDBhYzljY2U3ZjhkOGYzZGVkZmFmNzAzZTcxNzIzNzE1ZTYxODNhN2Y2ZGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3487f2d196a34d0393ebd99516171c11",
+      "statement": "boot.binfmt.emulatedSystems registering aarch64-linux on NIXPC is a host fact, not a cross-host one, because it is what lets that machine build ASAHI derivations locally under emulation.",
+      "evidence": [
+        {
+          "resource": "repo://modules/hosts/AGENTS.md#L20-L21",
+          "version": "repo-lines-v1:sha256:b9cfb07c62621e70bdd151f6277bbd7cef2bfc27ec45621aaf6092bf0838f5c1:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTQzY2Y3ZDJlZjVmMDNiYzFmOWQ3Mjk3ZGMyNzNjMDY3NTQ5NjE0NmNmYmRlMWEyMjNjODcxNGU3Mjc1OWI2MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2YyYTUxMzNkMzg5OGU0OWIwMDM3Y2Q1NTE0NjhiZmM0NTVhMTA4Zjk4ZGRmMWI4OGQ3YzFlNThkNzEwOWM5ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGE0YWYwMzRkODExMTdkMzUzOTcwMjA0ZjUwMWE2ZDI4MzlkNDI5ODk3YTIzNTRkYjZkYzg0MWQ0ZGU4Mzg5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDQ5YjZhNjhhNTQ1NTJiYWRlMDE1Mjg4NGFhMTg3Njc4NWMwNzM5NTY4NTIzZmEyZjdhYWRjMTQ4MDVmZDQyMiJ9"
+        },
+        {
+          "resource": "repo://modules/hosts/NIXPC/nixpcConfiguration.nix#L56-L56",
+          "version": "repo-lines-v1:sha256:bb620104522dcbd00ab3aef68a46701390e53037bd01134c356331b407a52f8a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmI2MjAxMDQ1MjJkY2JkMDBhYjNhZWY2OGE0NjcwMTM5MGU1MzAzN2JkMDExMzRjMzU2MzMxYjQwN2E1MmY4YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmI2MjAxMDQ1MjJkY2JkMDBhYjNhZWY2OGE0NjcwMTM5MGU1MzAzN2JkMDExMzRjMzU2MzMxYjQwN2E1MmY4YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2UyNWNmMTIwNzI1ZTdmYTAwMjllYWNhN2EyZDk5ZjEzNGJmMDQyZTljNTcyODQzMzVkNTI3NGViODdlMGI0NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjhiYTdiZjgxZDBjNzNmMWM2MzY4MTJkNDIxNTE5NWQwZmRjZGNiYTA1MWQ5NzAwYTAzN2FkN2MwMzRmOTI5ZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_bc747e94afa546c4a3631fd92466eb66",
+      "statement": "An off-machine evaluation of a host prints the documented placeholder root filesystem warning, which is the cross-machine branch working rather than a failure, and only the impure hardware gate run on the host itself can distinguish a real machine from the placeholder.",
+      "evidence": [
+        {
+          "resource": "repo://modules/hosts/AGENTS.md#L15-L18",
+          "version": "repo-lines-v1:sha256:3cd791d3c877997201f29e05aabd4f68d7cf37ee6541c57e9337a7171e064e95:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDA2MTdiNzU1OGZjMmQyOWQzMTYxY2MzNTY1MmIyNjMyNDc4MTkwMmQ0YjI3NjhmMTFhYTQ0ZTQ3MmU2YTcwNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRkODMyZGQyZmY1YTVjODc4YTAwYjNmMzZlNmQyN2E2YWFmNDEyNjllZTZhMTRiMjc5ZDI3OGNkN2EwYzA2YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYzc4NTA1N2I2NGRiMmUwMTgzNjQ3MTU0MzIwMmJjZDdjOGU3YTZkOWJlZTI0OWM4NDkzNzdiOWIyN2M3NDM0YyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjdlODMzNzZmMDlmOWQ2NzYzMDQwNjEyNjZjYTI1MTk3ODhiZWM2ODkxMmU0ZDFkNGFjYjg0ZjdhZjk1ODZiMiJ9"
+        },
+        {
+          "resource": "repo://modules/system/core/default.nix#L62-L92",
+          "version": "repo-lines-v1:sha256:59e31ddcac992b6eee252b5ba5d4fe4eaf8e58be98579e1629d78ef851a7978c:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE4YTg5NWNjODBjMTQwMTkzOGZmNWYxMGFhZDk0N2MwNzY3YmUzOGQ3ZTI5ODQyYjU0ZjNmYjY0YmFmN2RiY2EiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyMjU1NDliZGY4ZjNiYTVjZDg1M2VmNWFiZjgxODk0MWQ5MDA1NDVkZWZmOWE0MTk5YzZkODk0ZDJhMTQ0NDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjE2OTFjNTA5MTlmZWY3ODc2OWEzY2Q2YjFmNjIzZGNjZjJiYWYwMjUyYzQ3YmE1NzI3MjQzMzgwM2M3MTM2NjAiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzZWJiNTJjODViMjdhZjQ0MDA5NTRjNjhkMTBkMGY1YzM3MTYwN2Q4N2IxYTczZGM0OTI3NTlmOWE4YzY5N2YifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-29T20:38:54.907Z"
+  }
+}

@@ -1,0 +1,158 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:dad36c993983157f51ef03c36e7621bae383b11c724cd97cee297139368d614b",
+  "claims": [
+    {
+      "id": "claim_7688f199052549ffbd690873e8b992ce",
+      "statement": "attrs/gaming imports assella, hoard and nix-crab by name and sets programs.gamemode.enable, and it is imported by hosts/NIXPC alone, so importing the bundle is the whole enable switch for the gaming surface on that host.",
+      "evidence": [
+        {
+          "resource": "repo://modules/attrs/gaming/default.nix#L7-L29",
+          "version": "repo-lines-v1:sha256:c93629cf8cf8e66e2c2ef82b56c2c789a816353c72eb686c60c9c4427f4bd881:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkwMWQ2ZjRiOWZkMmU5ODEzOWYxZDMyMzFjM2RjYzkxMjVhMDBmMDNlYzk1ZTE0NWI0MTJiMzY3OTQzNWFlNmQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijk1ZWYwMWJjMDhkYmMzYjYzZTRlNzVlYTNkMjZhNWI5NDE4OTE4NzdlMjdhZDg5MTMyOWM4NDExZDdkOGRjNGQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjczM2QwYzQ1MGQ1OGIyYTRlZGJhMjQ3N2UyYjU0OWQ5YjhkMWI1MjQ3ZWQ2NDkyOTY4YWY0N2QzNTFhZDQ5Y2EiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoxLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjQxMmNhMzQ1Y2NmNzViZjljMDgwNmJjZTY5NWJlOGRlODA4Yjc5OTg0MjUxYTdhNTRkMjAyY2Y2MTAxZGQ0NTEifQ"
+        },
+        {
+          "resource": "repo://modules/features/AGENTS.md#L35-L35",
+          "version": "repo-lines-v1:sha256:01e5a254fb71027a26772f572e2602268fc03c265e97ce18d5c6a98e6c336148:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFlNWEyNTRmYjcxMDI3YTI2NzcyZjU3MmUyNjAyMjY4ZmMwM2MyNjVlOTdjZTE4ZDVjNmE5OGU2YzMzNjE0OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFlNWEyNTRmYjcxMDI3YTI2NzcyZjU3MmUyNjAyMjY4ZmMwM2MyNjVlOTdjZTE4ZDVjNmE5OGU2YzMzNjE0OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzg5ZTkxZmI2NzQ5OGQyZjZiZDdmMWI1ZWUwYTlhY2JhZjEzYmYyNGRmMmZjYjIxZTk1ZDQ3NjkxYzc0NTk3ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjMwZGU4NWQ2ZGVlNTdlYjY0ZmM2MTJlNmIzNGUxMWI3N2RkMmQ2NjdlZDFjYTZkNGIwZTY1YzljNzY3ZGJhMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_1e4b5b53dcc1493794bf0f6a0df7290e",
+      "statement": "nix-crab's current upstream publishes one flat programs.nix-crab namespace and one nixosModules.default with no home-manager half, writing user-scoped files from activation snippets during switch, so importing that one module is the whole install.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/nix-crab/default.nix#L1-L14",
+          "version": "repo-lines-v1:sha256:868e7ae4a40b54cb3d6e313e5d7324fdef422eee35e71eea6f10461e73cc892a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImUxNDU0YjQxMTExYjFkNTMzYTI5NDFmZDRiYTk4ZTI1ZTU1ZTVhM2Q4YmVmZjA4NzBiNjg1YjJjYTc3MDMwY2IiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyOTJiODBiMmM5MGEzYzdmYTZkMmYyOTcwNGU4MTA3ZThlNGQ1NTc4ZjIzY2E3NTQ2ZTAyZDhjNDQwYzRlZjgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI4ZjY3NDIzYjI0MjQ2YzVlNDAyOWJhNDEyYjdhOTBiYjBlMDUxYzhkMTc4YjUxM2RjMzZiNjFkZjY1OGQ2MTMifQ"
+        },
+        {
+          "resource": "repo://modules/features/nix-crab/default.nix#L40-L42",
+          "version": "repo-lines-v1:sha256:183bb87251a9aa43aa3c0dd1558e4731ee83f253e4dba977fda41f2e28333152:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiN2NlZjMzMWM4YmFlZjY2MGE4NWRhZDBhOTA1YzNmYzdlODVjNDhmNDk0MTg1ODQ4NTM5NGZhNDlhNWFjYmFiYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDY4MjBhZjg0NjM0ZGE0MDQxMzQ0ZjU1MzU5ODg4MTJjMmYwM2UyMzUyNjFhMDdmNDA2MDVhNzgzOGI5OWIwMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzMzZDBjNDUwZDU4YjJhNGVkYmEyNDc3ZTJiNTQ5ZDliOGQxYjUyNDdlZDY0OTI5NjhhZjQ3ZDM1MWFkNDljYSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTAyZDhjMDI0ZDc4NTBhNzlmOTU3YjI3NTU3NDc0YjU5MjkxNTdlNTY2NjIyYmI3ZmY3MGUyYTg3NDNjODZiYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_cadaa6f7a463459994bcddf0186f9c54",
+      "statement": "nix-crab is the single owner of programs.steam: the gaming bundle carries the three extras the deleted features/steam used to set (proton-ge-bin in extraCompatPackages, protontricks, and protonup-qt on the system path) because a package option can only have one owner.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/AGENTS.md#L35-L35",
+          "version": "repo-lines-v1:sha256:01e5a254fb71027a26772f572e2602268fc03c265e97ce18d5c6a98e6c336148:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFlNWEyNTRmYjcxMDI3YTI2NzcyZjU3MmUyNjAyMjY4ZmMwM2MyNjVlOTdjZTE4ZDVjNmE5OGU2YzMzNjE0OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFlNWEyNTRmYjcxMDI3YTI2NzcyZjU3MmUyNjAyMjY4ZmMwM2MyNjVlOTdjZTE4ZDVjNmE5OGU2YzMzNjE0OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzg5ZTkxZmI2NzQ5OGQyZjZiZDdmMWI1ZWUwYTlhY2JhZjEzYmYyNGRmMmZjYjIxZTk1ZDQ3NjkxYzc0NTk3ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjMwZGU4NWQ2ZGVlNTdlYjY0ZmM2MTJlNmIzNGUxMWI3N2RkMmQ2NjdlZDFjYTZkNGIwZTY1YzljNzY3ZGJhMyJ9"
+        },
+        {
+          "resource": "repo://modules/features/nix-crab/default.nix#L51-L59",
+          "version": "repo-lines-v1:sha256:55d7a1d6237ff93eb35f6108b37080fee4bd93c704eb43c13e2b3dce78d8387c:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTAzN2I1ZTRiMTg2ZDQzY2EzMmVhNGQzMzMyNTI0ODE3NzY2ODI0MDI2YTA5MDM4OTZiZjczYmZmMTM1MGU1MyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjYyOWZhYjdmM2E4Yjc0NTA5ODAyMzFiZGVlNTNhNGNjNmJkMjc1MmE1NDE5MjBlMWRhMDI3Y2VhMWQzMzFkNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODcwZWYwYTdiZDc0Mjc1YzAwNzFmZDM5YjBiMWM5ZDlhZjg0ZTExNzNjZTVhMWU4YzRkZmJiZjNmOGU1YmZlNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMzI4ZjZkODY3ZGU2MzZlZjQzYjc4YTRlN2MwYzMzMzEyMTQwYWU5YjYxNTI2NTBhNzQwYzgxODliY2FjYWJiZCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_e9d7d253287241ceb17a0e6c62ea7cc1",
+      "statement": "Every option that would let Nix own a config file stays off deliberately: slssteam.manageConfig stays false and slssteam.settings unset so nothing rewrites ~/.config/SLSsteam/config.yaml, steam.config stays untouched because steam-config-nix rewrites Steam's per-game config, and netsock, accela, steamidra, millennium, luatools and downgrade are not enabled.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/nix-crab/default.nix#L14-L32",
+          "version": "repo-lines-v1:sha256:58aaef3d635c55d54c2ab6888dc9cd0aa9d14eb26b31c85b05d3016ac5f4b6b5:eyJzZWxlY3RlZExpbmVDb3VudCI6MTksImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkyOTJiODBiMmM5MGEzYzdmYTZkMmYyOTcwNGU4MTA3ZThlNGQ1NTc4ZjIzY2E3NTQ2ZTAyZDhjNDQwYzRlZjgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUxMDU3NmEzOTUyZmRmMzcxOGUxYzA5M2Y5N2EzNTZiOGE1NTc3ODk4MTk3ZWU5NmY2OGQ5ZjE4MmRlNzMwZjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJhNzA1ODcxYzMyZTQ0MWE4NjI1ZmVjYjIzOTI4N2I1ODJlMmUwMTgzNWRiZmRjZDViMjQ4Yjg1NjM4ZDczMjQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijc2MGFmMTY2ZTYxM2I3Yzg2NTBjYWFmNjYxMGJlYjNkNmVjZTRmYzM2YTU2NTljMjAyMjYyMTQ4ZGJjNTMwMTYifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_b44733b8e56e4eb7a88e8bdb7e34a9d6",
+      "statement": "The pinned SLSsteam rev ships library-inject.so as a 0-byte file and upstream's LD_AUDIT names it first; glibc ignores an unloadable audit entry and loads the next, so injection works and the stderr line is harmless, and overriding LD_AUDIT to SLSsteam.so alone would change what child processes inherit.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/AGENTS.md#L35-L35",
+          "version": "repo-lines-v1:sha256:01e5a254fb71027a26772f572e2602268fc03c265e97ce18d5c6a98e6c336148:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFlNWEyNTRmYjcxMDI3YTI2NzcyZjU3MmUyNjAyMjY4ZmMwM2MyNjVlOTdjZTE4ZDVjNmE5OGU2YzMzNjE0OCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFlNWEyNTRmYjcxMDI3YTI2NzcyZjU3MmUyNjAyMjY4ZmMwM2MyNjVlOTdjZTE4ZDVjNmE5OGU2YzMzNjE0OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMzg5ZTkxZmI2NzQ5OGQyZjZiZDdmMWI1ZWUwYTlhY2JhZjEzYmYyNGRmMmZjYjIxZTk1ZDQ3NjkxYzc0NTk3ZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjMwZGU4NWQ2ZGVlNTdlYjY0ZmM2MTJlNmIzNGUxMWI3N2RkMmQ2NjdlZDFjYTZkNGIwZTY1YzljNzY3ZGJhMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fdf3eec47dd546c99c7f024193283a75",
+      "statement": "hoard's unit is hoard.service, not upstream's hoard-sync.service, because upstream's hoard sync start writes a unit whose ExecStart bakes in a store path that stops existing after the next GC; a release-pin bump is the only supported update path, and hoard install and hoard upgrade must not be run.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/hoard/AGENTS.md#L16-L26",
+          "version": "repo-lines-v1:sha256:ceb367d51273b0cbf9fda3cd37609b385c38d47988d20fc6868a56a11e56dac8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIyMWZhYjUzNzNhMzgxOGEzN2JlYzhiNDdlYTRkY2Q0MDliYzFkYzM3MGRmZDQxZWNlOGFjMWFkMGM2MTE2ODYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA3NmJkYTM3YjEyMzkyZjdmZDUwM2Q4ZDU2MTE3N2FkOWE1ZGE3MjUyZmExZTY1ZmE1ZDc5NGMxNmQ3Y2Y1MGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjRjNGE4Mzg1NTBhYzg2ZDc1MGVlODVmZDU3M2NjNThiOWY0ZjhlYmVjYmE2ODQwMmFjNDkwYzBlNWE0NjZhOGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjIzODk5ODk4YWZmNTk5YTliMjYzN2E5ODFhZDZhZGEyMTgyMjliYjI4YjYxOWFiYjI4ZjE3ODQ2ODAxYWMyOWIifQ"
+        },
+        {
+          "resource": "repo://modules/features/hoard/default.nix#L14-L25",
+          "version": "repo-lines-v1:sha256:3c7e1d8cec299d44eb69b5520fd8e19312025572f5adfc37c24b469b09324f7f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQwYzk0NDQ5YmVlMTUzOWY5MDk2YWViZDdkODY1ZTIxOTJmNmMzZDMwZDdhOWE0MmQ5NzU1Y2IyMzNiYmRiOTYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjlhMzU4MWRmOWVlMGQ1N2U1NzZlMzM0ZmQ1ZTkzMjJmMWYzNTA3NDZiMGFhNTYwODM5ZDRkMmM1YWZjNWI1ODgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6Ijg1YTdhMWY2ZTA1NmRjODVkOTE3OGZjMWI4ZGE3YjNkZTAxYzJlZjFiNDE3NmU2YmRjZjRhYWYxMzQ0ODgzMWMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjU4YTIxMjU4OTk3Njk0M2NlMzM1M2Y1M2JiNTFmNDZiNjkwNjJlYTA2ZjAzNDc4ZWYxMjVmZTRhYmY0N2UwNDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_c330fa08864f4b75b160fa2995cf3878",
+      "statement": "The feature never publishes an overlay under the name hoard because pkgs.hoard in this flake's nixpkgs is an unrelated command organiser; it reads self.packages.<system>.hoard directly so a host cannot silently get the wrong program, and hoard-server and hoard-admin are deliberately not installed.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/hoard/AGENTS.md#L14-L16",
+          "version": "repo-lines-v1:sha256:d56057a001e559b31bbeaa6ef00afdd7725b48c718e07a3890b84d7551a5745b:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGFlYTBiNGRjY2FlNjZlYTQ5NTg4ODE0Zjg5NWY0MWY5NDY4ZTVkZDQ0YzU5OTE5NzEzYmI3MmFjZDc3NTI1OSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjIxZmFiNTM3M2EzODE4YTM3YmVjOGI0N2VhNGRjZDQwOWJjMWRjMzcwZGZkNDFlY2U4YWMxYWQwYzYxMTY4NiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNWVlOTQ5NjUzMGRiMjRiMzZiOGRiMzY0MTJjNjFiNTQyOTc2ZDUzMjM5OTZlNmZkMjliZjBlYmVlYzNhMTgwOSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2FhNDQ2YTJjY2M2MDI5YmY5OTAxZWIxY2UyMjRlMDJiNTJhMjNhMjU4OTExZTNmYmZiYzgwYjk5ZTNmNzU1YiJ9"
+        },
+        {
+          "resource": "repo://modules/features/hoard/default.nix#L90-L105",
+          "version": "repo-lines-v1:sha256:c311648ceab8b660beeb5e573bf4059a36f8314053a2a5f1fea92f43b641dfb6:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJmYWVjZDc2MDQ4YjhmNDU4MjlhMDVlZDcxYTA0ZTAwMDRiZjQyNjY5YmZhNWZmYzZhYjdjY2Y5MjU0OTBlNjIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImVlNjZkNjRiYmMwMTlmYjE0ODkyMjQyZjgwMDk1ODk4YjEzMzNkYWQ3YTU5ZGY0MDZhMjZhYTRmNjY5NmI4YmMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjYyNGQ5YTZhYTEyYTY1NTdjYWU0ZTMyNWNiMzdjM2ZhMDBmODc4MGMyZTVhODAxMTJmMTU0MmYxMWRlOTZlZDAifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_05b7b1caa9e3434ba33a2495f5ae9c7f",
+      "statement": "hoard-desktop self-installs on its first GUI launch: it copies the release ELFs and the AppImage into ~/.local/bin, which shadows the Nix profile and fails with the NixOS stub-ld message, so three symlinks named hoard, hoardd and hoard-desktop pointing at the per-user profile binaries are the guard.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/hoard/AGENTS.md#L28-L40",
+          "version": "repo-lines-v1:sha256:77206257350c05ce85efaecebbf44f37c904ca62e3cf09d98a1b66b1ac9a792f:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjEyYWM4M2FlNDQ3Y2NlOTdiOGVjYTA5MzU1Yjg3NmY3NjdjYWJhZjI1OTUyZmMxMTQ3ODk3YzJmMWJhYjdhZjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjYwOThiODg1YTk0NGY3Y2ZlNmM2YmFmYWY5Nzg0ZDgxYWVmYjQ0MjMyNjEzNTAyNDBiM2VlYmEzM2Q2ODQxNTYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjIyZDhmOTg3NWUzNjZkYmVmMzk1OWI2NmQxYjFhZGZlMmEyNWRiMzg5YWNkZTRmY2Q1MzdmNjMzZDM2NzY5MjciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjA1NTYwYTk1MzIyMGRhMTdhMTc3NTA4YzQ2OWIyNTY2MDQwYWVkNDc4YmMwZGRhMzYzNmQ3MmJhOGMyYTkwZTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_36cc17054da44a2cad187cf2f577dce9",
+      "statement": "The hoard release binaries are generic Rust ELFs with libdbus-1.so.3 in NEEDED and a non-Nix PT_INTERP, so the derivation sets the Nix loader and an explicit rpath over glibc, gcc and dbus in preFixup and asserts both hoard --version and hoardd --version in installCheckPhase; the AppImage is installed unchanged and must not be patchelfed because its ELF header is only a runtime stub around an embedded squashfs.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/hoard/AGENTS.md#L50-L56",
+          "version": "repo-lines-v1:sha256:557eb6ac97c787e13815449c9367720ba9052d8dae0b762bf66127e6bfaada76:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNWMxZThmMTk1NjYwYTZlYWMzN2E2OWZjMjQ5NGI4NzAyNTNjZjhlNjg3YzVlOTRkYjRmNGFiOTM0ZjVjMmVhYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2UzNGM5ZTQ5Y2JkMWI0NWZiMGU1MGNjZGY5ZTQxNTk5YjkyNTNkOGI1YTNjOTZlYjQ3YWM1MmIwYTk2YTI4MCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjE5N2JhODVhODdjOWJmZTc5YWEwYWI5ZDE0Y2NiMjE5OTJmZGVkYzMxMzEyMzJjMmIwNGRkNjkxYzBkZTEzZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTY5YmFhNTM1MDk5ZGM0MmJiNzY2ZGZiN2QyNDk1YzhjZjJmNjQzOTcwNjBkZTQ2ZDUxMzYyNTQ4MDA3ODI4OCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4a740745cb5c432083b93c879147f66c",
+      "statement": "The flatpak feature splits into flatpakCommon with no application list, flatpakNixpc with the x86_64-only apps, and flatpakAsahi with Stremio alone, because a Flatpak the remote does not carry for the host arch makes flatpak-managed-install.service exit 1 and switch-to-configuration then abort with status 4.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/AGENTS.md#L41-L41",
+          "version": "repo-lines-v1:sha256:e14c22f1f00a9f8bfae3cc9e57a6fcb2b1190fcc45a78626fb37b91d4ada0d61:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTE0YzIyZjFmMDBhOWY4YmZhZTNjYzllNTdhNmZjYjJiMTE5MGZjYzQ1YTc4NjI2ZmIzN2I5MWQ0YWRhMGQ2MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTE0YzIyZjFmMDBhOWY4YmZhZTNjYzllNTdhNmZjYjJiMTE5MGZjYzQ1YTc4NjI2ZmIzN2I5MWQ0YWRhMGQ2MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGI4M2VmZDg2YWU1ZWE2NDhiYzZhN2EzZjkwMjlkNTEyMTQzNGY3YzM0YmJiYTU2OTk3ZWQ2NDJkMzRiNjhlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTJhZWI5ZTg3YzQ2OWQ3Y2FiODFjMDU3MGEwNmEyMzQyNGY0OGVjMDllMWViMWU2ZjBiNzBjZWUyNTJkNjFiMCJ9"
+        },
+        {
+          "resource": "repo://modules/features/flatpak/default.nix#L39-L99",
+          "version": "repo-lines-v1:sha256:0c3ad44c9da13a794ca5e2162ffa2ecc7ec463237c35abc23e82fb6d7939d8df:eyJzZWxlY3RlZExpbmVDb3VudCI6NjEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ0NmI4YzBkZWZmNWFmYWFiNzgwM2ZlNDBmNjk3ZmEyOTRmY2NjNGIwMDg0MmM1NjMzZDMyZTE4ZDQzMmM1YmUiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjMzY4NDFkNDVkYjkwZjE3MDY1Y2RmNGUyMDQ4ZmQxNDE1NTk4MmI0NDBhNWViNDA3ZDM2OTNkNWI3ZDg4OGMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImMzZjY4ZDUzNzZiZDQzNDkzMmNkNmIyNWJlMTNlMjliODRmODUyN2YwNDgwOTA5NGRkYjEyMWVhOTM5NTZkMmUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk1Yzk3NzBlMjQ3M2Y1ZDNmYjlhODlmYWNiM2NjMzllYWYwODYwYjI2NmM4MTg5ZjY1NTg4ZWQ1YjU0MmM0ZDcifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_f2d989deb78a46f29217288415632eb7",
+      "statement": "com.obsproject.Studio must never sit in a shared Flatpak list because Flathub publishes it x86_64-only, and org.vinegarhq.Sober cannot come to ASAHI at all because Flathub publishes it for x86_64 only and upstream has no ARM64 build, so an install there fails with Nothing matches in remote flathub.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/AGENTS.md#L41-L41",
+          "version": "repo-lines-v1:sha256:e14c22f1f00a9f8bfae3cc9e57a6fcb2b1190fcc45a78626fb37b91d4ada0d61:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTE0YzIyZjFmMDBhOWY4YmZhZTNjYzllNTdhNmZjYjJiMTE5MGZjYzQ1YTc4NjI2ZmIzN2I5MWQ0YWRhMGQ2MSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTE0YzIyZjFmMDBhOWY4YmZhZTNjYzllNTdhNmZjYjJiMTE5MGZjYzQ1YTc4NjI2ZmIzN2I5MWQ0YWRhMGQ2MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGI4M2VmZDg2YWU1ZWE2NDhiYzZhN2EzZjkwMjlkNTEyMTQzNGY3YzM0YmJiYTU2OTk3ZWQ2NDJkMzRiNjhlMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTJhZWI5ZTg3YzQ2OWQ3Y2FiODFjMDU3MGEwNmEyMzQyNGY0OGVjMDllMWViMWU2ZjBiNzBjZWUyNTJkNjFiMCJ9"
+        },
+        {
+          "resource": "repo://modules/features/flatpak/default.nix#L8-L30",
+          "version": "repo-lines-v1:sha256:2fa9fc300ab3e3c7642c10b9bb0047f8b93309cd4d7ea8eb107296a56c01813a:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY2N2Y2N2RmZjI4ZWRhMWNmMTc0ZWU1NTJiNzU4OTUwMjc5YWY2MjY5MGMyNzU3NzlhYjk1N2YzNmFmNmYwMjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA0MDE5MGEzMDU4ZDliMWU3NmIzYzU1MzdlNzI3YjViYzM2ZGIwNTU0Yjg3MWU1MGRiYjhkYzk1Yjg2OTgyNjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImFhNzU5ZWRlNDQ0MDUwOTczZDFhZmQwYzM0NTdhOWNiMjQ4ZGY2MGNlNmRiNTE1MGRkOTRiODY1YTEyNjU5MTIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBiM2E5OWU0MjU4ZjNiN2Y5ZmY0MTZmMzUxM2RiMjg5ZmEzNmU0YThlZmMyY2YxMjI2ODliNmE1Y2IwZmZhOTIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_3a51147509e64865b6c73167f81bbfa6",
+      "statement": "Apps with a release asset but no Flathub listing are held as bundle records carrying appId, sha256 and a fetched bundle, and a bundle record replaces its appId string in the install list so the same id must never also appear as a bare id; the published flake.flatpakPackages lists stay bare ids because their declared option type is listOf str.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/flatpak/default.nix#L54-L90",
+          "version": "repo-lines-v1:sha256:521fcb958ed85a77d29c59c0e5d765b682cc2cecc5b04f123c588b7cf7eb5898:eyJzZWxlY3RlZExpbmVDb3VudCI6MzcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImIzZGQwOTBiMTMzODdmNjZkMDUwMmM2MmMzNTEwYTgzNmIwZWU1YTA0MzkyNjAzYzEzN2FkNjgwM2JjNDMxYzciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjVkY2E0NDA1MWU2NTRmOTUyOGViMThkYjViNDcyNDBhM2QwMDQ5NmFkODcwYTVhNWUzOWU4YTIxZWM5NThjOWYiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMwZDE1ZGZlNDU3ZjE3NGU3MzhmMWY2ZDI3NDIxZmIxZGRlNzA5MDliY2IxODVjMjllY2I5MjgyYThmMjk1ZWEifQ"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-29T20:38:54.907Z"
+  }
+}

@@ -1,0 +1,136 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:4fa5b0d0e3385993ae5b00c84d4112fea43605e88f9f9117494bee57de010aca",
+  "claims": [
+    {
+      "id": "claim_c2e59a58f8a741e3b5db40e5c55d943a",
+      "statement": "The repository is a dendritic-pattern master flake whose outputs come from import-tree over ./modules and which produces nixosConfigurations.NIXPC on x86_64-linux and nixosConfigurations.ASAHI on aarch64-linux, with MangoWM and the Dux shell on both.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L1-L10",
+          "version": "repo-lines-v1:sha256:2cc85319791ad6557b1f79c5d8599a1163ec53129b587373041e58ec2ba5dfe3:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNjMjdhYTc5MDI4ZDdmYzQ4OTNlNDI4MTQ1NWUzZDYyNzllY2FjOTRkMGJkZDMyZDhkMWI3MDE1MGFlMTczNmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwNWU1NmY0MWJmODJiMGIyMWYwNGZkOTM3NWMyOTJjMGMwOGY4NjM2NTUyMjk3MTdhODkxODY1YzM3NWMxN2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjRkZGM5OGFiZTI4ZTEwMDk2NmY2MjFjNjU1ZTQ4MjQ3MjIxNTA2NzgyZGQ1YmZkZjU5ZmUwMTk2ZTJhZjdkYjAifQ"
+        },
+        {
+          "resource": "repo://flake.nix#L158-L159",
+          "version": "repo-lines-v1:sha256:b56cf15a2dafef5c049a8f0b66a2f494458cfd3d46702b6a6fae4c83bc49efd4:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZGEzODA4YWVkNWQ0ZDExYmExMDdmNjkxM2YwMGViOTc4N2JkNDc4OWZiYjg0YjNjYjdiODQ2YjRmOWMwNDgxMiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNDEyY2EzNDVjY2Y3NWJmOWMwODA2YmNlNjk1YmU4ZGU4MDhiNzk5ODQyNTFhN2E1NGQyMDJjZjYxMDFkZDQ1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjY3Yzk5MzEwZmFmMTc3YTI0MzAyYWI2ZjRmOTdiZDRjM2U3NzNiNDA1OGY4OGIzYmQ5MDRmZDEyNjhhNjI0NCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_c823b866ec574ccb917f2c219dd81b3a",
+      "statement": "Two contracts govern every edit: there is no manifest because every *.nix under modules/ is auto-registered as a module (so one parse error breaks the flake and one untracked file is invisible), and import is enable because a feature is active only while its exported module is in an imports list.",
+      "evidence": [
+        {
+          "resource": "repo://modules/AGENTS.md#L16-L20",
+          "version": "repo-lines-v1:sha256:9b29ed13ac35df80c13af8cd05e1cf0232627ce8e42b9efa0401c40b47cabfe9:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNDc1NWQ5ODgwYWNlM2Q2NjEyZWE4ZDYyYWI1ZjNlMDRiODU2YTdlMDU4ZTkwOGIwZmI5MGU2NGE2ODA0MTM1ZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjdlMTc4OGZkNGU3OWRjZmMzY2Q1OTgzY2ZjMGYyMzFlNzY2YTQyY2VlMGVhNjU5Y2MwODFiMjM5ZjE5NmQ0YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTRlNjczNzg4MGZiODJiMTY1MWViMjRmMmU4ZTRhYzdkNjcyOWI4YjdlZjZkNTUwZWY0YTMzMWI0YzcyMzAzZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTdiOTNhZjA1NzViNzljODA5ZjM5MDE4MTdjZTM4ODg3NDYwOTJmYTZmNzI3NjlhNjNlMWQwM2MxYmMxNmQ3MSJ9"
+        },
+        {
+          "resource": "repo://modules/features/AGENTS.md#L10-L10",
+          "version": "repo-lines-v1:sha256:1f3c728f525ff065065537538c464f51062906ab81efa203010911c1b0775472:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYzYzcyOGY1MjVmZjA2NTA2NTUzNzUzOGM0NjRmNTEwNjI5MDZhYjgxZWZhMjAzMDEwOTExYzFiMDc3NTQ3MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYzYzcyOGY1MjVmZjA2NTA2NTUzNzUzOGM0NjRmNTEwNjI5MDZhYjgxZWZhMjAzMDEwOTExYzFiMDc3NTQ3MiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTVkMDVkOGNiOWYyOTUxZDQyNjVhNTBlNzBkODIxYzFkMjRiYjkzY2Y2MWVjNTEwN2QyMTBiOGIzNDg0OTYzZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzFhZWE4Yzg2YmFlNjdhYmZlMzRlYTVlMWQ2ZjNlZTE1ZDQ0ZmU5MmU1NDgxMzNiYzlhZWZmYTZmODFhMzI3MCJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_fc6d6d318b3645aca3a7f4e1f009bccc",
+      "statement": "There is one colour source: flake.scheme from modules/features/scheme for everything nix renders and never a hardcoded hex, with GTK, Qt, MangoWM, the terminal and the Pi TUI the documented exception that follows the Dux shell's wallpaper-derived palette at runtime.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L14-L18",
+          "version": "repo-lines-v1:sha256:551fd06544ee35e372d4f4d9ece0163a500f9a173327deb58a8b21bd62d9a407:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZmQzNTBhN2ViYzQxMjE2MzQ5YWIxOWRjY2U0ZTBmZWE3YTg4MTEzYzhhZmY0NTczMDVhOTgzMDdhNzE1NTJhZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjVhNWU4ODIzMDJjOWQwYzRjMGIzZDFmMjA5MWVhMGVlMmVjYzIyOTdmMWU1NWI3N2ZhOWEwOWFlNTYzZGY1MSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmEwMzUwZWNlOGUxMTM4ODJiMjliYjZjZDFhNGIyNzNhODBjZTA0NTVlZWVlYmQ3N2M0ZGVjN2U4ODY5MGQ4OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDI5MWRlYWQ1ZmY5NzU4OTliNmFhMzZjNjI3OTVjZjBmNTIwMzc2MmRiNDY3YmE4MDU0YzM2NjI1ZjNiMGRkZCJ9"
+        },
+        {
+          "resource": "repo://modules/features/scheme/default.nix#L1-L20",
+          "version": "repo-lines-v1:sha256:6a13d6fde1f10224a690c5ece700d6069a17237a6342747f119197e295a6f43c:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImFiODc1ZTVmNmYyMjcxNTAwZjdhNjU5ZmU2ZTc0YTg0OWE2YmQ1MjIwZWFhZmNiNWM0ZTZjYmU3NWRjNjIwYjIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIwMzM3MTU1ZTc4NDA4OTU4ODJiMmE2M2FhZTQ0NTAzZjkzODRlMWI0NDZjM2Q3YjYzZWMxZTQwZWE0MDFjNDIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjMmJiOGQxNWQxOWVmMWNkZjBlOWEwYWMzM2FjN2QwOTliMWQyYmNkOGFhYWZiMWY4M2RjZmQ4OTU3ODRkNjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_0b7bd4884b974ea09fb55d4d97b0eea5",
+      "statement": "Several config trees are live out-of-store symlinks into this checkout, so runtime state is written into a git-owned directory and a live pi-sessions/messaging/broker.sock makes a flake source copy fail with has an unsupported type.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-coding-agent/default.nix#L43-L44",
+          "version": "repo-lines-v1:sha256:b21d769e34e3c6c62718df1b1749163395ce79aaa59bd40612edc3acafc9f078:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQ3M2RlZjVkYWUxZDNhNjE0ZmNhMTMwMTY1NzkyMTY2M2I2YWU5MTc2ZTA1YjZmMmU4N2IyMDU0OWM5OGIzOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjNmMjcxZDRhOWQxNmIwMWI5ODVlY2VjMTAwNmY5NTA5ZDljNzA2MzI2MTlkNDU2MTY1NjNhYWQwOWFhNjI4NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDZiMTZiMzJkOTRjNzBiMzBlZTc2YWE3N2ZhMGYzMjhkNmE5MjA0YWY5NjdkYWFiZGRkM2Q2M2E1N2I2NWUxMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjZlYzhhZjFjMDI0OTdhYWU1ZTEwZTg0NDg0MWY4OGIzNDQyYzZhNGM4NTc4ODY2YTYwN2FhM2Q5NmFjM2YwMyJ9"
+        },
+        {
+          "resource": "repo://modules/features/pi-coding-agent/home/agent/.gitignore#L38-L42",
+          "version": "repo-lines-v1:sha256:c06aec3512062197f7895744f6aa9cfd53e7826385b4adc475f86c639cbcc9fc:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMTdiOGJkMTRhNTg5ZjgyMTJmMjk4ZDY4NjhmNjViZDQyODI0OGYzNmI4NjFjMjIzNTgzNWYxOWY1YzRmZDQwNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGNkZjRmYWI4ZWI4YzJmYTZlNDM1ZTdkZTNmZTI3ZDQ3ZWNkYWZiYjBmOGNkNDRlNGYwNzk3ZTI0ZWY5NjJkZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiOGZkM2Q3NGE2ODJiNmNjZDU0OTRmYWM4NmE0ZTJjMDIwOGE4ZjE0Y2M2YzQ2ZTQ4NjVlYjkxM2I1MDE3NzY4MiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYzMyMDE0YWQ1YTUyZTk3Nzk3YjkxNmRiMGI3NTNkNGRjMTZhZmIyMjg4MmM5M2U4NDk4M2QzNWYyN2YwOWEzNiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9f90ba86264149a690c7c62cf02edbbb",
+      "statement": "--impure is mandated by the root contract because hardwareFromMachine reads /etc/nixos/hardware-configuration.nix, so a pure evaluation of a host takes the placeholder root-filesystem branch and is not deployable.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L9-L13",
+          "version": "repo-lines-v1:sha256:78f6ddc9cb5e0c5f7a4a4ce2f850676c3765e9fcf5aaa62e8fc42c538a4c073e:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTAzNDA5NGMyY2U0NmRjNzJkMTg4N2MwNDllZWRiM2ZhODY4MDYzMWQ5NWQ1NTQ1ZTEyY2NlOTRlOGMzMTc0ZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjkwYWVkMmI1Yzk2ZTIwNjkxMzBlNWYwNzgwYmFlZmJiNDY0ZDgyZDY4NjAzYzM3Y2QxMWYxNDUyN2U2NDEyOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWE1YmYwNzQwYjViODk1YjY0ZTQ2NzM4NTA0ODg3MThjYzExNTRkZGUzY2JlOThjNGIzOWYzMWNjZGFhNzQ1MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTc5ZmMxMTNlZjM4YmQ1ZjNjOWUzOWUyNzdmYzlmM2M3MDZiNGViZjc2Y2UzMTAxN2NhYmQ1ZmNiYTEwMTIzZSJ9"
+        },
+        {
+          "resource": "repo://modules/hosts/AGENTS.md#L18-L18",
+          "version": "repo-lines-v1:sha256:edd832dd2ff5a5c878a00b3f36e6d27a6aaf41269ee6a14b279d278cd7a0c06a:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRkODMyZGQyZmY1YTVjODc4YTAwYjNmMzZlNmQyN2E2YWFmNDEyNjllZTZhMTRiMjc5ZDI3OGNkN2EwYzA2YSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZWRkODMyZGQyZmY1YTVjODc4YTAwYjNmMzZlNmQyN2E2YWFmNDEyNjllZTZhMTRiMjc5ZDI3OGNkN2EwYzA2YSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMWM0NDEyNWRiMmMwNTJhMDQwMGFlNWUyYTY2MzJiYmM1NTcwNjUyMTdmNTY1NGNmMDQ0OWFlOTg0MThmMWExNSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjdlODMzNzZmMDlmOWQ2NzYzMDQwNjEyNjZjYTI1MTk3ODhiZWM2ODkxMmU0ZDFkNGFjYjg0ZjdhZjk1ODZiMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_4f2c48a8524646c0bb8c9c6a694a3d87",
+      "statement": "The verification ladder is parse, a targeted eval, a rendered-artifact read, then nix flake check --impure or nix run .#verify, and only the impure app run detects real hardware because the sandboxed eval-pure and hardware checks are deliberately stubs.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L130-L155",
+          "version": "repo-lines-v1:sha256:aba05d595e0e38981801e4fba00fde89ada9a167ff805af0d839f4966fc6ce0f:eyJzZWxlY3RlZExpbmVDb3VudCI6MjYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhODY5ZDE4ZTk4NDI0MGViZTEwNjRkZDU5MTJjNTZmYTJlZDg2NjhmN2IyYTAyZDBmMjAwOWYwNDg1OGI3YzMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZjZWJlNzhkNTliNzU0MzZiOGYwZjlkM2I3MzZmYjRlMzE2NjZmM2JiNTdjMWU1ZjI1OTcyMTMxMmM5MGUwYTAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdmYWMyMGIyYzU4MDg1ZWY3OTRiYzkyYWUxZGI2ZWYzMDUyYjM0YTkzZjMzYzZmYmQ1ZjZmMTM2NWVhOGM3YzQiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjM0ZjJkNzc5ZTQ2YTU5ZTdmNzIxMmM3ZmY2YzMwZGI1NTNlNDBhMjkzNGEzYWRjOTNlZTY4NTgyYjA3NmUwMzQifQ"
+        },
+        {
+          "resource": "repo://modules/verify.nix#L53-L66",
+          "version": "repo-lines-v1:sha256:0fe67514cf47bf00b682673f51bb65898045997d2c4d9d086fb77f4c5be31eda:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNhOTIxOGZlYWQ1NjRlOGFiMWU5MTU4NzY3MjEyY2E3NGVmNTE2MmM0OGUyN2M5ODc5NmI4NjliMjliOTNjNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImQ0OTM4N2RlMmRjMjlhZjgxNTc4MjNmN2VhMmViYzE3ZGM0YjBlMDMzMGUzYTRjMDg3NGYxMDQ0MzYyN2NjMDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjU3NWViNzI3Mzk4N2U5ZjkyZTk0NGM4OTMwYTBiYThlMTRkYmNiZTg1NzM0Y2RiMjIxY2UwNTU2NTQ3Njg3NjMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImEyODFjNTlkNzExZTYzZjcxNWI4Y2U1MGZiN2Q2MTc3MDEzYTU3MThjMTQ2Mzg0MTYxMTg4YTYwMWYwZDMwMjMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_98f778218db644dcbb732926f70a66c9",
+      "statement": "The deploy command is sudo nixos-rebuild switch --impure --flake ~/.config/dendritic#<HOST>, and nom-switch or nh-switch from the fish feature render the same switch through nix-output-monitor.",
+      "evidence": [
+        {
+          "resource": "repo://README.md#L13-L28",
+          "version": "repo-lines-v1:sha256:6631dab14f0b0daf919108a1af2d0b278aaac8251acf782a2fdeaf7a8df1fb59:eyJzZWxlY3RlZExpbmVDb3VudCI6MTYsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImZiMDk5ZTE2NDY3N2FkYjIyZTQzMTcyYmJjNmFhZTExNGQ4ZWJhMTFkNzUwZmYyNWRkNjhjMjNhMGM2Njg0ZDMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjE2MjlkY2I1NzM1NzNiZmU5NWNjZTA3ZTk4ZGVjMWY5ODliNTI4NzVhYTM1NjcwZDc3YzVkZGYwYWYyYzJhOGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBhNWMwM2FiODljMzZkY2M0NjUzYjc3ZDY5YjcwMDQxYzE5YzYwZDQyNzRlODlhY2VkNDNhYTgzZjQ2NDY0MzIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6Ijk0ZjIxYmJkOGY3NjgzM2U0YzI0NjNjYzNmZmU0ZTM4MjJmZmU3ZWRlOGVhNzllZTQyYmU2ZGQ4MWEzNjEzMTIifQ"
+        },
+        {
+          "resource": "repo://modules/features/fish/home/.config/fish/functions/nom-switch.fish#L15-L22",
+          "version": "repo-lines-v1:sha256:602d27a4f825a9ad3d2bf659ed108dfc8ed83ffcee2d984568a3830855efbdad:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZDFkOWRmMGFhMWZiODNjNDQ0OGRlZjBkOTQyNDdkYTQxNzdhMTYwMmNkYzUxYTlhZTczZTk1ODU3MDVlYTlhZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNmNiOTc0ZjVkYWJhMmQ1YTQ3MTYwZDQ4N2IyYjg4MGE3MzZkNDhjMWUzMDhkY2NiZjNlN2I2M2FmY2IwNWU5ZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMGZiYjZkM2IwMzI2YjI5YzQ5YTg3YzczMTZmOTAxYThlMmE5NGYxOGU4YjhhY2RiNDZhYWI2MjRjODkzNGExNyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmQwNjgxNzFmODU5ODRiM2ViYjY2NDUzOTVjNGQ1NjA4ZTdlZDU0ZGY4ZTUzZDhhOTE2MDMzODNhZjk5MWRhYyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_09299196e098443697ecf56aac3aa18a",
+      "statement": "Home-manager paths in any eval are keyed by config.dendritic.userName, which defaults to davr and is overridden to da on ASAHI.",
+      "evidence": [
+        {
+          "resource": "repo://modules/hosts/ASAHI/asahiConfiguration.nix#L125-L125",
+          "version": "repo-lines-v1:sha256:a7dd52aa31bf6a1f98760c6e36f9538fcb2ebfb34ce8d322de30ba15e6c005b4:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTdkZDUyYWEzMWJmNmExZjk4NzYwYzZlMzZmOTUzOGZjYjJlYmZiMzRjZThkMzIyZGUzMGJhMTVlNmMwMDViNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTdkZDUyYWEzMWJmNmExZjk4NzYwYzZlMzZmOTUzOGZjYjJlYmZiMzRjZThkMzIyZGUzMGJhMTVlNmMwMDViNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTkxNmU0ZjEyNGY3ZWFkNDQyNDdmNDIxNjlmZmE2NTMxOWNmYjJjZWUzNDE5MDk3MzhlNDljNDA5NjQ0YmE0ZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOGU0MTkxMDcxODM2NDAzZDIxYmQ2MjQ0MmY3OTA0NGVjZmRiNGVhZDJjNDc0YzUzMjU0YmI2ODc2MGNlNGNiNSJ9"
+        },
+        {
+          "resource": "repo://modules/system/core/user.nix#L13-L23",
+          "version": "repo-lines-v1:sha256:f8116e0a56f2397ac83cc270e8d2d48cb6df45830aa740b15bba30a77b124a00:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1OTE5NzcwYmRiM2RiMTZmOWIyNzVmODYyYzEwYjY0MTk1MWNkNjYyZWE0NzZiZTc5ZGZmZmQ3OWZmZDBlMjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5NDQ2NWU4YmI0ZjY1NDc4ZDIwMzUzZjhlNjVkNGFiODYzNmIxMjJmZjE3MWU2MmZkZjBmOGYwZmUxNTQ0YjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3NDY1YTc5MWRiYzU5YTIwYTQ1M2E1YjRjYWJhNjA3ODY5MjI4MjQ3OWMyOWVhNjQ3MjA0MTVkODYwMDljM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmZGUxMmJmYzRlMDFlMzNjYTE1ZWIxMDU5ZjJhYWI1ZTVlODA5NzczOTFlOTQxMTI1NDM4NjUzM2M2MDc3M2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_6efed8c55fa24835bbc644fb12b8bb9a",
+      "statement": "The wiki describes mechanics while the binding contracts are the DOX documents — the root AGENTS.md plus the per-subtree AGENTS.md files — and the nearest document owns local detail while no child may weaken the parent rules.",
+      "evidence": [
+        {
+          "resource": "repo://AGENTS.md#L47-L100",
+          "version": "repo-lines-v1:sha256:da11a2124854eff7ac8bda33b246e059931c39c92c4d0fa212fe4eebb633e8e4:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU4Y2QzY2QzZDMyNDk0ODEwZDY4ZDlhMTk1N2Q0NzlhNGZjMDQzMTc3NTU2ZTc1YzhhNjQ5YjU3YjM2NmE5YTEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImNmMGVlYTA0ZjI5Y2RhZDc2ZWFhMjJkMGU0NzhmMjhhODhlNDkxNDhkYzE1YjUyOGZmN2UwNTg3MDFiZTBlNTQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjA4YmFiMjBmZWFjNmM5NDhkZDkxNTk5ZmUwMmIzZDY4YThhNDFjYjc4MjQ3NGU2NzNhY2RmYzFiMTFhMjBmOWUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZjYjdlNWM2MWMzMmE3ZDM5ZDM3ZDcyMDhlZDA5MzljYjk3YzQ5NTY1Mzg3YTdmYTc1NGZlZjkwM2UzOWUyMWUifQ"
+        },
+        {
+          "resource": "repo://modules/AGENTS.md#L38-L44",
+          "version": "repo-lines-v1:sha256:9636e934b49273962e12d57e4fcc10bb7ffca9d5da9c76bea0d52231e4e73e5b:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmRjMzFhNjFkZGQwNGQ2NmUyMTNhZmUyNjQxMDFjMGE3NTVjNjMyY2Q2NWFhMDQ4MjE5MDQ4YjZjNTU3YzEzYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjAzZWNkNmVlMmQxMDJkZGY5MjdjZTA0MTJiZDg0Y2EyY2RhYjRkY2M2MjQ0MWUzY2IyYWEyZjhiYTFlMGMwOSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNGZiZTQ1YWQ3MjkwYTcyODNhZDMxNGRjODRmZjI3YzhmMDZmZjUwODI2NGU4ZGM4ZTYxZTJmNTc5MDQxY2RhZiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjAsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-29T20:38:54.907Z"
+  }
+}

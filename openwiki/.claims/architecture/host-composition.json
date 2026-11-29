@@ -1,0 +1,174 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:858147362b89b1904c9cfa9a12504b226d5267abf97e8c38ae6dafcedcaaf241",
+  "claims": [
+    {
+      "id": "claim_4425f011402a4b34bb43d06065d30eea",
+      "statement": "Each host produces exactly one flake.nixosConfigurations entry by calling nixosSystem with the hardwareFromMachine call as the first module, the desktop bundle second, then its own configuration module and per-host features, so the shared base and the machine gate are in the same order in both files.",
+      "evidence": [
+        {
+          "resource": "repo://modules/hosts/ASAHI/default.nix#L16-L25",
+          "version": "repo-lines-v1:sha256:9984f2ceb07545d72c10c0399dcede4ba7c46431e25f3832ba1eb910c155e06a:eyJzZWxlY3RlZExpbmVDb3VudCI6MTAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzNjY3ZjNjNzIyMDI4YTYxMzllNGZmNTQ2ZmI3NWVlOWU2NWZhZGMxODJjZGVlYThmZmMwNWY0MmE3ZWUwMjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ4NDVlYmI1NjE5NDA2MGE1NGMwNGNlZDJkYjNhZDI0M2RlNzczZTViNWQyMTA3OWFmNDAxYjYyMzI0M2NmMTIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3NzFiMjFlZTZmYzhhMjA3NDNmYzU3YjQzNTkwNGYwNDg1ZTUzYWUyMjE1ODhlZmIwZDY2NTZkYjNlODUyM2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBhNTBjNDJhNGZkYWFmZDM0M2Y4MzM1NGIzYmJjYzAzY2E3MTFlZmQwMDE5YzYwZTRhZjA3M2I2YzZkZDVlNDUifQ"
+        },
+        {
+          "resource": "repo://modules/hosts/NIXPC/default.nix#L14-L24",
+          "version": "repo-lines-v1:sha256:187453464235c6631a0952daefd398742b60000ec64c4a89a583802b7aacb331:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ5ZDZhNThkMGRiMTNiYzQ2OGM2MzRhZmUxNzQxOGYxNTRlYTUyOTQ3OWMyOWExNTJkNjg3NDIyMzA5ODc3ZGYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI0MGI2NmNhNGE1MGE2Mjk5YzNmN2JmNzQ0NTQxNjQ1MWZjYTM3ZjNjYzQwNzYxYWVhZjJmMTViZTM2Nzk2OWYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjAwZmU5YjhiNmFjMDM1YmFmZjRiZjg3MjA4ZTJhZTMxNGFhYjk5ZDQ5ODQzYjQzODU1YTFkYTkyZGY4NTM3NzkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZhMmMwMWNjYjI5MTBkZjk1OTJiNTQ2M2M5ZTM3NDUwNzk2N2ViYzVhOWQyODBjY2E5MTIzOTEyNGMyN2FkMDIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_593b01c66b8e497d95f0cf991434802b",
+      "statement": "hardwareFromMachine imports /etc/nixos/hardware-configuration.nix only when the evaluating system equals the host system and the file exists, otherwise substituting a placeholder ext4 root filesystem plus a warning, which is what keeps a host evaluable from another machine without importing that machine's hostPlatform.",
+      "evidence": [
+        {
+          "resource": "repo://modules/system/core/default.nix#L39-L92",
+          "version": "repo-lines-v1:sha256:292249cfe991cdee1173d7f6af2bff70c9bcee7c29d12492f8fa7e758e767638:eyJzZWxlY3RlZExpbmVDb3VudCI6NTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQ2Y2JkNGEzZDgxM2Y1ZDdmYTMzNmFkM2QyMjA0YWVjOTg3ZjQyNTY4Zjk1MmRhZDFmMDVjMzI2YTY1ODkzOWEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjUyMjU1NDliZGY4ZjNiYTVjZDg1M2VmNWFiZjgxODk0MWQ5MDA1NDVkZWZmOWE0MTk5YzZkODk0ZDJhMTQ0NDQiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImRmMWExOWY5YzE4OWEwNTUyYTM2MmRhOTI5MDA4ZDMxZWMzZDkwMDlhNmNjMmUyYWRlYmJjZGUwNjg5ZjU4OGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjMzZWJiNTJjODViMjdhZjQ0MDA5NTRjNjhkMTBkMGY1YzM3MTYwN2Q4N2IxYTczZGM0OTI3NTlmOWE4YzY5N2YifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_4621ad2dc4834c1eb454beacae34c771",
+      "statement": "The nixos-hardware selection is a function returning a module list that the host let-binds from _hardware-profiles-settings.nix and appends with ++ hardwareProfiles, because a NixOS module cannot import conditionally on its own config; NIXPC selects common-gpu-nvidia-nonprime, common-cpu-amd and common-pc-ssd while ASAHI's list is empty because nixos-hardware has no Apple Silicon profile.",
+      "evidence": [
+        {
+          "resource": "repo://modules/hosts/ASAHI/_hardware-profiles-settings.nix",
+          "version": "repo-file-v1:sha256:a6556390e3435e9800ea267581d87f8a81068a38707276ed074a9c6d7c2acd30"
+        },
+        {
+          "resource": "repo://modules/hosts/NIXPC/default.nix#L104-L104",
+          "version": "repo-lines-v1:sha256:e6a993bdcd1a8766d1d7aa6af8549b4f7ef3a9b7268bfd0e746e8f1cbbb609ab:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZhOTkzYmRjZDFhODc2NmQxZDdhYTZhZjg1NDliNGY3ZWYzYTliNzI2OGJmZDBlNzQ2ZThmMWNiYmI2MDlhYiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZTZhOTkzYmRjZDFhODc2NmQxZDdhYTZhZjg1NDliNGY3ZWYzYTliNzI2OGJmZDBlNzQ2ZThmMWNiYmI2MDlhYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTYzNDQ1ODZhNzA1ZWZlNzE3ZTBkMmU4MTUxZmFjN2JmNDI3MmFlZjI3MTU5MTcwNGY3N2VmN2NiNTMyNDQyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjIsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZmU3MGQxYjM0MTBhZGVlYzhmOTgwMzU4ZTUzYzllZTM5YzU1NDVjZjQ5Y2Y3ZTIyZTU5NmQ4Zjc5NzgwZThjNCJ9"
+        },
+        {
+          "resource": "repo://modules/hosts/NIXPC/default.nix#L9-L11",
+          "version": "repo-lines-v1:sha256:88e2ce1a4ab13f71a5502e8328684f46f55b0e278a877dc1cda8edf797c8f15a:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMzliNWYxYzNlYmY2YTNkYmE5ZDQxZjc0NjJjMTZmMzEwMWI4ZTA5OGY4NTQ1YmE1MDgzMWI1NzkzYzI0NjMyYyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMjBjNjExYTJlZGIwYmE1ZGYyODAzMWYwNmExN2JkYmM2MDRhNWRjODdjZDY0NzNjZGM2MjkxZDMzZDk5NmY5OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNTg1ODEwZDQ5OWNkYWU2YzcxZjFiYTQ5YzkwYzExMGEyNTk0MjcxMzNjNjA1NDQ5NjA0MTczNzg5OWNmNTZkOCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYTZhZWI4MzJmNTNmZTYwZTBkZTE0NWVjNjgxZWZiOWNkMTJkMmRhMzk1YTQzODg0MjFkZTVhZTQ2MTQ5ZmQ5YyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_5562cac5435b43a6828d941239bf9739",
+      "statement": "ASAHI forces both nix.buildMachines and nix.settings.builders to empty, because an empty buildMachines list means write no /etc/nix/machines rather than write an empty one and builders defaults to @/etc/nix/machines, so a machines file left by an older generation would still route work off-box.",
+      "evidence": [
+        {
+          "resource": "repo://modules/hosts/ASAHI/asahiConfiguration.nix#L83-L94",
+          "version": "repo-lines-v1:sha256:6b99c257aa9d9fb6d7fc0dfe8d245afc896f578979dd13de64fd8253109903f0:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjFhMTRmM2I1ZTE2MTQxOTdiYWYyNDUwOTFiZGM4ZjY2OGRmMzYyMmFkODE2ODI0YmJiNGVmZDA0OTIxZjk3OTIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiOThkODM0NDk2MjQ1OWI2ZDY4MjIwNDNmYmM3YjVlMmIzMDEwMDNhOTYzOTE2ZWExMjZjODY4MDUyNWNjNWEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjYzNmUxMTMwZWU0ZTllMjQzOTBkYWZkY2E4NDk2MDI1MDJmYmY1MTVkY2RjNzZlNzVjNWEzZWFiMjVmYmNkZGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNlNjI5NDY0MzgzODhlYTg2MGNjMDBhYzljY2U3ZjhkOGYzZGVkZmFmNzAzZTcxNzIzNzE1ZTYxODNhN2Y2ZGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_34d7a00a0faf46e18c74e21957a07450",
+      "statement": "ASAHI forces max-jobs = 4 and cores = 0, retires earlyoom and disables zramSwap, all with mkForce so an input bump cannot quietly reverse them, because its memory policy is zswap in front of a 12 GiB swapfile rather than a compressed-swap layer plus an OOM killer.",
+      "evidence": [
+        {
+          "resource": "repo://modules/hosts/ASAHI/asahiConfiguration.nix#L101-L120",
+          "version": "repo-lines-v1:sha256:59c866f822f694377c76c2cf90db7ffd3236cef42ebfbb4dcb2939746c40f661:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiODcxNmM2MDI0YzA1MWVhZDdmMzQzNGE0ZTkwZTUwZWNjNWYxMzRmOGRhNDY5NjkzYTkyMzg4MWQ3NmJiNWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImE3ODE4YWIxZjFjYzEyMzAwMmYzZmRmMGFlODc1YzE5OTIyZGM5NTBmZmMyMjA2ODUzYjBjNzk2ZmQ1N2M5M2MiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjdkNjlmYTdkYzBiMTJmMWMwNDg2ZTJmMzVjMGNiYTRhYzVmMjI0MTA2ZDlmNjc1YmZhYTJmOTAxNzIyNjQ5YTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjdjYWNlOGI0ZjYyOTNmYTJlMGQ1Mzk0MTMxMGJjYTMwYzkyNzk5YzdkYzM3MWFmYzI1ZDMxYmZmNDVmY2ZjYzUifQ"
+        },
+        {
+          "resource": "repo://modules/hosts/ASAHI/asahiConfiguration.nix#L67-L68",
+          "version": "repo-lines-v1:sha256:2a37d7d7410f5ac99e8c9995867cfefd8da382ee1dc94ea6e9496dffa9a65793:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNTlhZmRlOTA1NWM2N2NkZmIzYjUxNDk5OWM4NzJkZDc0NGVlN2Q1YmVjMWE1Mjg2YTU1N2U2MDdiNWY2Yzc2MiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGFkZmZlNmI0ZTk5MmI2NTkyNjYyOTkyNGNiNDJjNTdkMGJlNDQ4MzVhZTFhMmMwYmU2ZjdmMmYzMTM0M2IzOCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYTY5OTA2ZWY3Nzg0YmJkZjA3ZjUwMTY2OWJiMDYzYjIzNzE5YmViMjRkOTdiZDIzMTZkN2U3ZjA5NzdkMTI3YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmZkNGUxZTU5NTVlZDczZjM1MTgyOGU1MTEwMjFkOGQ3ZGFkY2NlZjcyOThhZDVmZDRlMzliOTQ5YWU4YTE5MyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_76d0427e12554869bc4fac1bab5ded40",
+      "statement": "The Asahi peripheral firmware directory is passed only when builtins.currentSystem is aarch64-linux and builtins.getEnv USER is root, because builtins.pathExists on the root-only /boot/vendorfw path throws for any other user and would break every cross evaluation.",
+      "evidence": [
+        {
+          "resource": "repo://modules/hosts/ASAHI/asahiConfiguration.nix#L150-L151",
+          "version": "repo-lines-v1:sha256:0ec9c62d4bd18b0a9d7ea4a85414f02891b7c86ee1d538ffc92490b147d2d444:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiNGNkYWFmYmI1OTYxMzE4MWUxYWRkZjMxMWQ0YjQ0ODQwNzI5YmFkNjI2OTNiODE1MWE2YzM5Y2RmOGViYzcxMCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNTI3Nzg2ODIxOTAyOWViNzhmZTU0N2RkMWUxYzk5OGZjNWE4ZTk3NDViNTJjZDc2Yzg0ZjU0MzFlOWIyNmI5OCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODlmYWU3OWUyMGJjNjc2MGY5NTg1NzVhMWE2Njc3YmM2ZWQ0MTc0ZDI1YjAxYmIyOTU4MGM0MDhlZDJhNjc2YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNzI3MjhiOTY0Nzk1ZGM4NGMzY2FkY2UxNTNjZDBiZWU5NjQ4NDI2ZmFjMDc4OWMwMDI0ZTAwMDZlMzYxMTE5MSJ9"
+        },
+        {
+          "resource": "repo://modules/hosts/ASAHI/asahiConfiguration.nix#L24-L31",
+          "version": "repo-lines-v1:sha256:9022d33c450b895a7c3fd20a468aada2067a594bd00a2ff374127b4357d54d5b:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTdmNDM4MWJlN2RkMmJkMzNhMzAxNDk3OWRmNWZkYzQ3NGUzYTU5NmI3NTkxZTM5YTFiMmY5YjRlZWUwOTRhZiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNGM3ZTg2MGE5NWI0NDFjYzU3YzI2NzdhYjIxNjk0MWIzMTkwMDFjOWVlYjdmOGViMTJkNTZkYjQ3YzA3OGZmMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2RjOWJiZDYwNGM5YmNjYWJjNDYzYzIyMzQzYTc4YTNiOWVkNGM4ZTI5YzA0YjJiNWEzNGQ5OWJkOTM4YWY0YiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMDcxNTMxYTlmY2JhNGViZjE2MWExNTBhYzBiMWRlZjdkMTMzZTFjMmRiYmRjMTk4YjBlZmM5MTZiY2E3Nzg5NSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_3742aec674c44890b03f0f1654620290",
+      "statement": "NIXPC's machine facts live in nixpcConfiguration.nix rather than in a cross-host aspect: linuxPackages_latest for the kernel, nvidiaPackages.latest for the driver, aarch64-linux registered through boot.binfmt.emulatedSystems so it can build ASAHI derivations locally, and its own dendritic.mango assignment from _mango-settings.nix.",
+      "evidence": [
+        {
+          "resource": "repo://modules/hosts/NIXPC/nixpcConfiguration.nix#L26-L56",
+          "version": "repo-lines-v1:sha256:3782d45ba3cf8fed403181e11401ef8996d46b51cf909b8b665a080ccd34c3f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MzEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiMzVjMTQwNWE0NjkzZWFlMzQ2YmY4OGMzZThlZjFhNmRmZTI2ZWFhOWM1MWFlYjE5OWJkNDFjZGIwZmY2ZWIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImJiNjIwMTA0NTIyZGNiZDAwYWIzYWVmNjhhNDY3MDEzOTBlNTMwMzdiZDAxMTM0YzM1NjMzMWI0MDdhNTJmOGEiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjlhMzQ4ZDMwOTM2YWY2OWE1MzBmNmNmNWQzMGZmOGI3OGNkNzhjMzBmMDViYTliODk3ZDFlOGFkNmQzMGQzZDciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjI4YmE3YmY4MWQwYzczZjFjNjM2ODEyZDQyMTUxOTVkMGZkY2RjYmEwNTFkOTcwMGEwMzdhZDdjMDM0ZjkyOWQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e3a2a5a21c2f44ee9190c1aa4910e41a",
+      "statement": "The NVIDIA package choice is deliberately absent from system/drivers/nvidia.nix so the cross-host aspect stays host-agnostic: a host without a line of its own still gets whatever nixpkgs calls production, and NIXPC names nvidiaPackages.latest where its other machine facts are visible.",
+      "evidence": [
+        {
+          "resource": "repo://modules/hosts/AGENTS.md#L29-L29",
+          "version": "repo-lines-v1:sha256:b45b59abdf414a9dc3ee4fee6abb25b10b9f054503492fd7f3417b80c969b1f6:eyJzZWxlY3RlZExpbmVDb3VudCI6MSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ1YjU5YWJkZjQxNGE5ZGMzZWU0ZmVlNmFiYjI1YjEwYjlmMDU0NTAzNDkyZmQ3ZjM0MTdiODBjOTY5YjFmNiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYjQ1YjU5YWJkZjQxNGE5ZGMzZWU0ZmVlNmFiYjI1YjEwYjlmMDU0NTAzNDkyZmQ3ZjM0MTdiODBjOTY5YjFmNiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTZiZjU1NjBhZWZiNDJhZmQ4NWQ0NDFjYjk5NTg5YWYyY2FhYjJhMWM4NjEzZGNhZWZiYTE4YTMxYjQxMDAyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTFkZDQ0NmQ1YjUxMzk1NDliNzI2ZWQ1YmZlYTBhMjk5YzU4MmJiYTIyOTU3NzljOWMwZTIzZTRmNmNmOWJhZCJ9"
+        },
+        {
+          "resource": "repo://modules/system/drivers/nvidia.nix#L1-L20",
+          "version": "repo-lines-v1:sha256:18ff811eeac2cc41eb5ae2c613a92d68d3f875aa5ef8a1d97ccbc897b51140d4:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY0MTdhZTE0ZjFkZjI2MDUxNDZkNTAxYmRmNTFkYjNlNDc1YjQwMjY0OTU3NTJlYWExYjA5NjJjMDZiNjgyN2MiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiOTcyZjkyOTFjY2VlNjc2ZmVmNGEwNGUzMjE5ZmU2Y2I3NjE0YTEzZWY3NDhiYjc4ZTc1NTkzNDNmNTIwYjMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImYwZmZhMmJjYTkyZDQ4MWVmY2RmNmE4ZTc2YWM4ZjIwMTQzNmZlZWNhNjkyM2U3MThhZDRkNWMxMWIwN2RmZmEifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_afc0659460484094b6d9709094e361db",
+      "statement": "herdr-web, herdr-web-ui and wayfinder-dashboard must never be imported by ASAHI: each ships its home-manager module from its own NixOS module, the herdr bridges grant terminal control of every pane, and herdr-web-ui's node_modules fixed-output hash describes the x86_64 dependency tree; the herdr binary itself stays in the shared desktop bundle because it is a multiplexer client as well as a server.",
+      "evidence": [
+        {
+          "resource": "repo://modules/hosts/AGENTS.md#L24-L30",
+          "version": "repo-lines-v1:sha256:a4ba5de806b93ecf58f67621e0e0dcb5f979003231e0ca06f00124e2154b2e53:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiY2QyNDJiZjNlNWE5M2NlMmVlOTU3NTkxNzMxNmEzM2ViN2Y1NzkxNzE0ZjQzZTcxZTI5Y2IwMWE5NzNlYWVkZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNzIzYzA4N2VkZjFhNjhmZjQwZDJiM2EwNjE4Nzk5ZjFlMDU2NzZhN2NkM2U1Mjk5ZDg5NzAxNGQwMmQ3ZWQyYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTc4ZjU1Yzc3ZWE2YzY4OTc4NzNjNjNkODRmNzkxNWEwYmJhMTkwYmYzOWEwNTIxYzRmMTRhNTJkZWQ2NTg5MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMTA1M2Q1OGMzMzNiMTJlZGUxMDAyNmMwYjdiOTA2NmU5Y2RjMmY1ZDM2MDQzNzE3MTc1ZTE0ODY2MDM1MjczNCJ9"
+        },
+        {
+          "resource": "repo://modules/hosts/ASAHI/default.nix#L45-L50",
+          "version": "repo-lines-v1:sha256:876302af5678f48247a9eff780e18f24910d2ee26d42a0ada3e52aae31367e0a:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjE0MzI2MmY4ZWRmYjhjZGEwM2FjYTcxMGIwY2I1MTk3NzljOTI1MWNjZDgxZTExNWEyZjVmMDMwNmU1YTBkNCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDNkMGI5NzBlYjUxNGQwMGY2MjczMjVjNmE3YjBjMjI5NzU0ZGIwNTZiMGQ4ZmNhYzExYjgzZDk5YjE4YzA1NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDZmYjk5YzliNjEzYzdkMjQ3MDkzMDcwY2Q1NjU2ZmVjYmQ3N2FhZTFkNzRkNTJhZGEwOWIxOTQ0YjA2ODc5OSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTYzYTU2YTU3NDdmYjFkY2ZlMDEzMzQxNDE3ZjFmMDVmYWZmNDNhNmY3YzEyYjUxNTkzMjg0MmJjMTMwNzk4MSJ9"
+        },
+        {
+          "resource": "repo://modules/hosts/NIXPC/default.nix#L52-L86",
+          "version": "repo-lines-v1:sha256:f7dd5487ad0a8cfc3fd711eaa24b38dfa887ef601bbb4f28a47a070a7427b99f:eyJzZWxlY3RlZExpbmVDb3VudCI6MzUsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjRiMTcxNmNiMzVjMzRkYzM5MTIzODY2ZWM0NDlmZDI4Y2Q5MDhlZWQxY2JlMDA2MzBhNDI1NWU1Yzc3YjY2ZGEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkxNmIxYTVmMWNiNWVhMDY1ZTM5YzExNTE3OWNlMjE0ZjRhNjVkOGYyNzYxZjYzNDliMDRmODMzMjQ0NDUxYzUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjMzYjU1MGU1MDRkZTgxZjdlOGY4ZTI3ODRjMjdiZDhjMmI4Y2MwNzAwZWNhNzEwNDM1MGE0MGJkZDZlMDlmYTEiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjE1Y2Y3NTlkMTY3NmFmNjUyNTRmMTg4YTdiNWJjZDY1NjkyNzY1MzU2YmZiOGNhOTZkNjRjNzAzZWFhOWU4MzgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_a3b7bb017a48425c89f0520da56868e0",
+      "statement": "The two hosts diverge through home-manager imports as well as system modules: NIXPC adds dux, ghostty, nixpcDesktop, brave, prismlauncher, easyeffects and vesktop while ASAHI adds niri, dux, ghostty, posyCursors, clipboard, widevine, brave and vesktop, and ASAHI overrides dendritic.userName to da because its existing login is not the davr default.",
+      "evidence": [
+        {
+          "resource": "repo://modules/hosts/ASAHI/default.nix#L16-L72",
+          "version": "repo-lines-v1:sha256:1f12c962295036b87d9ee8a3df697356ad9ab33a7609b9405b11d182c405b634:eyJzZWxlY3RlZExpbmVDb3VudCI6NTcsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjQzNjY3ZjNjNzIyMDI4YTYxMzllNGZmNTQ2ZmI3NWVlOWU2NWZhZGMxODJjZGVlYThmZmMwNWY0MmE3ZWUwMjkiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImI1YzUzZWVmYjNiZGNlNGNjZjY4M2Y0MzIwNGI2MGIzYzFiYzY3MTdiZmNhNzdjY2M2MGMyN2ZmZWUwYzlkZjAiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjI3NzFiMjFlZTZmYzhhMjA3NDNmYzU3YjQzNTkwNGYwNDg1ZTUzYWUyMjE1ODhlZmIwZDY2NTZkYjNlODUyM2IiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjoyLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImRiNDQ2MmQwNzIyZmRmYzA2YmE3YmZlNWMyMTA5ZThhM2RlZDY0N2U3MGNjYTY4MTU1NzBhOWU4MzE1ZDBkM2IifQ"
+        },
+        {
+          "resource": "repo://modules/hosts/NIXPC/nixpcConfiguration.nix#L12-L19",
+          "version": "repo-lines-v1:sha256:6ba6c52c8d88b0573173fb2abf5f435335c738dd28b6a557113aeb0b9e3fc026:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjNiMDM0OWVmMzViYmNkY2E4MDJhODk0NDI5YmU1YmFjMjViMjUyZjlkZTlhZTNjMmM3OTJkMGU2MTdhZGJmMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGZmOTE0ZTcwZDJjYzc3Yjg4YmI2YTk4ODcwOWRkODNkZjM4NGU1MjRmM2FhMThiMWM5MDBmZmU1NTI0ZGIzZCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZGNmZTZlYmUxNDhlOTJiNmU0MDA3ODYwMDdhMzAwYWI5YTk0YzRjY2I4MWYzNzEzZjgxYmM2MGY1YTJjZDAwMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZjIwZjM2MzQxOWU2YTg0YjJiOTVkMjM1Y2EwNTJhYzk2YzhmMTNkOWNkOGMwYWI3ZGFkMjkxZWU1NzM5NDNlOSJ9"
+        },
+        {
+          "resource": "repo://modules/system/core/user.nix#L13-L23",
+          "version": "repo-lines-v1:sha256:f8116e0a56f2397ac83cc270e8d2d48cb6df45830aa740b15bba30a77b124a00:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6Ijc1OTE5NzcwYmRiM2RiMTZmOWIyNzVmODYyYzEwYjY0MTk1MWNkNjYyZWE0NzZiZTc5ZGZmZmQ3OWZmZDBlMjEiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImM5NDQ2NWU4YmI0ZjY1NDc4ZDIwMzUzZjhlNjVkNGFiODYzNmIxMjJmZjE3MWU2MmZkZjBmOGYwZmUxNTQ0YjkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjY3NDY1YTc5MWRiYzU5YTIwYTQ1M2E1YjRjYWJhNjA3ODY5MjI4MjQ3OWMyOWVhNjQ3MjA0MTVkODYwMDljM2YiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImZmZGUxMmJmYzRlMDFlMzNjYTE1ZWIxMDU5ZjJhYWI1ZTVlODA5NzczOTFlOTQxMTI1NDM4NjUzM2M2MDc3M2MifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_e8803496a54549b98cd5ed02b8746948",
+      "statement": "ASAHI overrides all three keyboard channels to gb with variant mac plus console.keyMap gb, while system/core/locale.nix holds the mkDefault gb/uk pair for NIXPC, because the compositor's own xkb_rules_layout is the channel that actually types.",
+      "evidence": [
+        {
+          "resource": "repo://modules/hosts/AGENTS.md#L33-L35",
+          "version": "repo-lines-v1:sha256:6966adfd1aa488c811640dec34fe0c00ff28c3f595571d800a14eed7bf091afc:eyJzZWxlY3RlZExpbmVDb3VudCI6MywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYjEyMTIzMzM0ZjBlMjdmYTllN2U5ODAwMzEzODRkMDlmNDZlYWM0NzE2ZTNiY2I2NGI2NzI4ZDE4MDMzNDc2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGI0MzY5NTJkYWZhMDM5OWM2NTVlMmI2MzYyYTk2ZTM1NjZmYTkxNGVjMzAzNGYyZmYwNGRmYmVmODFlODc1NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTFkZDQ0NmQ1YjUxMzk1NDliNzI2ZWQ1YmZlYTBhMjk5YzU4MmJiYTIyOTU3NzljOWMwZTIzZTRmNmNmOWJhZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNWE5NzhiYmE4YmNkM2U3MzNkODgwNjM4NTQ3NTQ5YTAxYzBjODk5NTQ3YmY1ODY3MTU4MTZlNjMwOTNmODZlZiJ9"
+        },
+        {
+          "resource": "repo://modules/hosts/ASAHI/default.nix#L52-L62",
+          "version": "repo-lines-v1:sha256:fe4f96e9d0cbfc162de7b98347c63d851e0199bcfe6e29dbf604302de94dfb70:eyJzZWxlY3RlZExpbmVDb3VudCI6MTEsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgzOGY5MWNmNzBhMDgzZDI0Yjk1YzBjZTc2OTUyMjNlNzYxNjlmMDVhNjU4NmVhYWMzY2EzODU2ZGI5NDYzNjciLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImZmN2VjZjFlZWE1Y2FmZGJiOWIxOWE2YzBjZDcyMWY4ZWY3MmEzMGJhZmUwYmFkM2MzYWY2MjU5NzQ3ZWNjNDkiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImI3YjMwNzM0NTk3N2ZiMDMxMWY0NTI5MjZkMTg1NTRkMTk2MDMwMDdmZjA2ZjU5YzJlZTcxMjlmYmQwYjQ5YjgifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_03f1ba89a77e4afca940ca004d60e738",
+      "statement": "Neither host imports portals directly: both import wayland, which imports portals, so the portal stack reaches each host through one entry point and the direct import would be redundant but idempotent.",
+      "evidence": [
+        {
+          "resource": "repo://modules/hosts/AGENTS.md#L22-L23",
+          "version": "repo-lines-v1:sha256:beec25b5caa68dc15f4c643ab2deca5ebbdb26a7c927fa30143659a6371f64f8:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYmUwNTFmODVhNjBlNGRlMzIzYTczMDAxMDdiZTcyMjg3Y2FjYTVjOTg1OTkzNGNkODMzZTQyM2MwMDE2YjU1NSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmJkYmM5OWE1MjhhYTQ5NDJhOGVkMGQ5ODRlMDc2NmI4NWQwYjBjMmUzMmMyZGNmOWViMDM4MjVlZTA1ODFhNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMjdlODMzNzZmMDlmOWQ2NzYzMDQwNjEyNjZjYTI1MTk3ODhiZWM2ODkxMmU0ZDFkNGFjYjg0ZjdhZjk1ODZiMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDRmMWM3N2VhNTA0ZWQwZDNiZGE3YzcyN2M0NTY5ZjNhMTcxM2E0NDhmYTg0MmM3ZDU3OTQ4NjU1MzA5OTc2OCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-29T20:38:54.907Z"
+  }
+}

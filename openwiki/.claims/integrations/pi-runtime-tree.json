@@ -1,0 +1,166 @@
+{
+  "schemaVersion": 1,
+  "pageVersion": "sha256:cc326759a1230a5be477d18b96b0beefd31ddb5d4f221a43543769010671ff13",
+  "claims": [
+    {
+      "id": "claim_2abd975650ac428b85f8011a81aa49b7",
+      "statement": "~/.pi is declared as an mkOutOfStoreSymlink to modules/features/pi-coding-agent/home, so this checkout is pi's live configuration tree and an edit there needs no rebuild, at the cost of every runtime file an extension writes landing in a git-owned directory.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-coding-agent/AGENTS.md#L5-L8",
+          "version": "repo-lines-v1:sha256:bc8730291c50dba76dbfc8d693a7a763895ac20be543325bff6508eb67198b01:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMmE3MWNiMmMxN2RhNTA3ODEyNTc3MGVjNjdhYjdjMzc4OGZhM2VjN2YzYjE0YWIyYTNjYzUxYzg1MGQxNmJlNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYjFiYTM2NjNmMjg2M2I3ZGU1NjY0ODg2NTM0ZDFmNjUxNTk0ODA1NzkwYTA5ZmNjZmQ1NmJjZDhiM2Y3Y2FhZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTU5ZWNkYjQ5MTQ0ZDg0Y2NlNjc1M2M4NjEzMTBkZmYxZmNmOGVhZTEzYTExZTRlZmY0ZTIyNGY4OWQ3OWVlNCJ9"
+        },
+        {
+          "resource": "repo://modules/features/pi-coding-agent/default.nix#L43-L44",
+          "version": "repo-lines-v1:sha256:b21d769e34e3c6c62718df1b1749163395ce79aaa59bd40612edc3acafc9f078:eyJzZWxlY3RlZExpbmVDb3VudCI6MiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjQ3M2RlZjVkYWUxZDNhNjE0ZmNhMTMwMTY1NzkyMTY2M2I2YWU5MTc2ZTA1YjZmMmU4N2IyMDU0OWM5OGIzOSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiNjNmMjcxZDRhOWQxNmIwMWI5ODVlY2VjMTAwNmY5NTA5ZDljNzA2MzI2MTlkNDU2MTY1NjNhYWQwOWFhNjI4NCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZDZiMTZiMzJkOTRjNzBiMzBlZTc2YWE3N2ZhMGYzMjhkNmE5MjA0YWY5NjdkYWFiZGRkM2Q2M2E1N2I2NWUxMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMjZlYzhhZjFjMDI0OTdhYWU1ZTEwZTg0NDg0MWY4OGIzNDQyYzZhNGM4NTc4ODY2YTYwN2FhM2Q5NmFjM2YwMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_41b534bf651447ca8ef961f78107c8a4",
+      "statement": "The module is a NixOS module that injects its home-manager half through home-manager.users.<name>, while flake.homeManagerModules.pi-coding-agent is exported and imported nowhere, and the activation dag comes from inputs.home-manager.lib.hm.dag because a NixOS module's lib has no hm.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-coding-agent/AGENTS.md#L10-L15",
+          "version": "repo-lines-v1:sha256:404039382d566abe06d793b0d76835bf1045ef8c8b2964a92cf4e4c2f85ee02f:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTBkNWFjNjI2NTJmM2NlODU1MmJmNmM5MmFhZWRhM2M2MmZiZGY3ZDkxNTM0YzQwZjhjNGNhMjY3NjFiZTkzZCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOWZiMGEzNWMzNjUzNTEwYjZkM2RkNTUwYTdjNDcyZWU2NmUyYWIwMzRkMjFiYmNiYjc4YzQ4MGUyNTI1NmJiMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiODNiMmEyZWMwZTRiZTFmYWRiMzZmYmY5NzY0MzFhODY0MTU2MTliNzk2ZTUzNDQxMDIxNDBmMzIyYWFjNWQ5YSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiMThhOWFkNzFjNmU0Yzc0MTMwYzhkYmE5YzFiYjRhY2E0NDYyNTViNzBhM2RlMmJjZmY1M2VmNWY0NjI1M2M2ZSJ9"
+        },
+        {
+          "resource": "repo://modules/features/pi-coding-agent/default.nix#L14-L46",
+          "version": "repo-lines-v1:sha256:68459914877fc37b60abbf8050ff7c0e50698188e3e27af72adfc423da6f30d5:eyJzZWxlY3RlZExpbmVDb3VudCI6MzMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImY5Y2E4OTFiZmY3YWMxZjdjZWFhZTQwZWYwNTEwNjZiZTllZmU0N2I0ZTQyODFlODZjMzE5YmUyYzU1ZWJjZTQiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA5MzEyOTkyODIyYzk5YWY5OTU5Mzc0N2U2MWFmNDEwZmQwMjVkNzY0ZTM2Mjg1NGEzMTJhZmJjYzc3YjA2ZDMiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjNlYzNkNzUxZGY1OWQwZDE5MDFiNGU1NjA4ZDZlZjE2NmY2OWNlODVhNzQ2ODJmODI0ODYxNWM0OTgxMjhhYTciLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImQ0NTc3YjYxYjAzM2Y3ZTYzYTBjMTcxYzZkZWJjMmY0NzY2NmRlNjIzY2UwZGU3ZjRmZDUzZTRhNDlmOGRhMGMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dcfeb3273758478aac4dad9c98c2a449",
+      "statement": "Extension compatibility is bounded by the runtime version rather than by the packages' declared peer ranges, and because pi-bolt bundles an older pi over the same tree that older version is the floor for anything that must work in both runtimes.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-coding-agent/home/agent/AGENTS.md#L168-L173",
+          "version": "repo-lines-v1:sha256:831d49de2f938be38991ac784fe1aeaecf6ba8244498f433447c3dbdbfbec6c1:eyJzZWxlY3RlZExpbmVDb3VudCI6NiwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTA4MzE4ZmRiZTJiNTk0MjhhYmMxZTdmMzEzZjVjYTc4ZDE3MTU3YzZjZjA5MmQzMTZiYWQzNDliNjEzNjZmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiM2YwZWM4NmQ3NDZhOWQ0OWQ5OWZiOTJhMDYxYWM1NDIyYzJiNDkwYzIxYTA4ODM3MjdjMmM5OWY3YzgwMTRkNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2VlMmI2MzE4MTc3YjViMDlmOGExNDM0OTU4MDU0OWRiOTg5OTgwOTA1OTZmMzU2N2MxOTEzYTk5NzZjMDdjMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTc3MWIwZWNjNDQ5ZGY3YTYzYjNhYzlhOThjYjc2YTYxMTM1ZGMzZjM5OGM5MmI1YTYzMzVkMGNlZDk5OTdiYSJ9"
+        },
+        {
+          "resource": "repo://modules/features/pi-coding-agent/home/agent/npm/package.json#L1-L8",
+          "version": "repo-lines-v1:sha256:d4156c1c87a23636ca8981bdbc1cbaa83c0c3b4e49a2ec85de738159bfbc5987:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYTZmYjA4ZmRhMWFjYjk1N2I2MTE2YmQzNzgxMWExZmU0MWEwMTYxMWMwNjMxZWRiZjc4NmQ2ODg5YTI3YTU1YyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYmEzYjQ2OWQ5ZTA5NzU3MjI0NjY2NzM0YzllZjdiMjU0ZDg4NTM0ZjVkNWJiNzA5ODk2MDgwNWM1NTNkYzMwNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjAsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTNiMGM0NDI5OGZjMWMxNDlhZmJmNGM4OTk2ZmI5MjQyN2FlNDFlNDY0OWI5MzRjYTQ5NTk5MWI3ODUyYjg1NSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNTBjNjU0ZWE5ZTA0YmRiMTczMzA3NzM2NGNiOTU1ZTkyZGQzN2ExZjg4NDcwYTgxMjFiYzU4Njg0YjIyN2IzYSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_a2859aa905844ecb9da20ccda29afe81",
+      "statement": "@krtclcdy/tersio ships an OpenCode plugin at extensions/server.ts and pi's conventional discovery loads every top-level extensions/*.ts, so settings.json uses the object form with extensions: [\"!extensions/server.ts\"] to avoid startup aborting with Extension does not export a valid factory function.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-coding-agent/home/agent/AGENTS.md#L260-L266",
+          "version": "repo-lines-v1:sha256:0f3962898f44c72ad276abbffcd5ddc8167a735e55ce76db4c414b96c7cba50c:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiOTBiOTQzOGFjYjllNTE1NzdmOGQ4NDVlYjI5ZTI0NTE5Yjc0MWNmOWNlYThmMTYwYTIyZjA4ZjQyM2JhYjNkMyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZjk1ZGE4OGIxNjJlMDllYjBkODdiOWE2ZjQyODJlNDc0YmQwM2I1ZDZiMGVkNDA5ZjZlZTY4ZDkwYmFmOTQwNSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWJlMDcyZWE3ZDY2NjZjNzhlNzYyYzQ1YmYxNTI5YjNiMWYwYmY3Y2M0MDkxZjFiNGFlNDNiZjU5MWM1Y2UyMiIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNjgwZGU0N2YxZjVhZDU5ZDRiNzgxYWFhMDU1N2VlYjZkMzViYWIxMzU0OGRlMWQ2MTQ1Mzg3OWIzNGY1MWQ4ZCJ9"
+        },
+        {
+          "resource": "repo://modules/features/pi-coding-agent/home/agent/settings.json#L20-L24",
+          "version": "repo-lines-v1:sha256:d28c834c4a71b494971c80251565bf89d752fdc09c6ff846e1a9e032eb9b4b2b:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMWQ4YjBlOTVjMTYwNjEzZWQ5NDRjNDczYzg1ZmMwOTNmNzJkZGI3MThhMTE2NDFkMTJhYTEyZDYxNDE5ZWRiNyIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWYwY2RiOTcyYTdiZmI3ZWQyNDZmOWZmNjcyMzg1ZTU1ZjQ5NjhmYzExMDQzZGM1YjY4NGQ1MWRmYTMxZGJjYiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiMTgxYmMxNTIwMzQ3YWNiYjQ2MDIyOTRlMTEyYzgxOWY2NWYyZGZmMGY2MTdiZmFmNWUxNGFmY2Y2MjI2NmU2NyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiYjg0YTRlZjJlNDFhN2UwNGU2MTA2ZWQzNzc0NzFlNzNlMmEwN2ViZWI3NDhiYWQ4YWViYmIyZWMwZTFlZGM3NyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_49c2f2b2b3c54511a2d327ec52931d7c",
+      "statement": "Because node_modules is untracked and every npm install restores pristine packages, four local patch scripts are wired as postinstall and mirrored as patch:check, which exits nonzero when a patch is missing.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-coding-agent/home/agent/npm/package.json#L3-L6",
+          "version": "repo-lines-v1:sha256:9ed71b058f12a222ce16550acaa07022f43ad70edd67c9cbcc9975683516875e:eyJzZWxlY3RlZExpbmVDb3VudCI6NCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDBmYTZiN2M3YWRjMTFjZTA5OGE0YTljZjc1MmViZDg1ZGQzZTU4YWMwZjhlODA0ZDkzMjljYWY5YjRhYmZlNSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMWY4ZTk2ZTFkNzhlZDU4YmJmMGQ4MzliODEzNTE4YzAxYzA3NTVjNzU0NWU0YzQyMWFiY2NhM2UwMGVmYTkyMCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjIsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZmZmNjdmNGU2Zjg1MTZjMTBhMWUzOGVkZGEzOTdiZTVlZjkzZjFkZDJjZmM3MWQzNjY2NTI1YTEwNTIxODUyZSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiOTYwMzM1MTkwYzVjZGI5NGFiNDA0MDQwYzExOGQwNzQ0NDVhYmEyOTI4YzRjZGJlZDcyMjEwMmNmNjJiNmNiMyJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_9113027e3cea4dbfa957fa7eb333a40e",
+      "statement": "Tersio's own CodeGraph install cannot succeed on NixOS because the package ships a generic-glibc node whose interpreter is stub-ld and whose libstdc++ is absent, and npm install, smoke check and rename happen in one call with no hook between them, so the bundle is provisioned and patchelfed at build time instead.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-coding-agent/_codegraph-bundle.pkg.nix#L1-L40",
+          "version": "repo-lines-v1:sha256:07929bf093cc85b5e42e101e5326f7148d22715d725ddb7ebc179aee141e086d:eyJzZWxlY3RlZExpbmVDb3VudCI6NDAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImU5ZGQ3YjQxMzE4MmY1NjMzMDk0NGJiMGQ2YTUwNzMxZTc2NWQ5YTEyZGFjODkzN2VjNjViMzU3NGY0Y2Y0ZjciLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjIyYTBiY2NlZTc3NTJlY2RjMjEwNWZjNWMzNTZiYWFmMWI0MjliODZiMTAyYWI2MmVjN2Q4MWE2YjU5ZThlZmUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjowLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjNmY2ExNTAwOTJlOGI5N2JmMzU2OTQ4MzFiOTIxMGU2NzQ3MzE4ZmY0Mzc1NjhkMWIxZWNjYmFhNTA0ZTA4NmMifQ"
+        },
+        {
+          "resource": "repo://modules/features/pi-coding-agent/default.nix#L27-L33",
+          "version": "repo-lines-v1:sha256:f0d7548fbe5534ddecfecb006d964cf26b855b0ce86d8e76a5162b4dc1911355:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiYWVkMmVmNTFiZTE2Y2FjNzM1NmQ2MmMxMTZjOTg3ZWFiZmI4NTU0MjUyNGM3ZmViMTViZWU2MTY5YjZjMjMwYSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMTM1MTgwNzA3YTMwNzY1ZWJjNGU3YThiOGEyNzc4YTkwMmQ3ODliOTQxNDZlMzc0NjI1NDYxMWFkOGFlOWVjNCIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZTJkZTdlYzdmY2M0NjY2OWQ5OTJhMTgzZmFmOGYxYmE3YmEwNGUzZWFmYWIzZWMxODZjMTNjOTcyZGU1OGM3MyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZTM4NDZjNjg1NGYyODJiMzhlMWRlYTc4ZTVlZTBlNTQ0ZDUxM2MxMjgwODMwMjljODgzYWM2MjExODAzY2JhNSJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_97c1e233a1ee4fc4b83502a54be79c46",
+      "statement": "The bundle is linked into ~/.tersio/codegraph/bundles/<target>-<version> as a store path rather than an out-of-store link, because the patchelf rewrite only holds while the bundle is immutable and the <target>-<version> directory name is what Tersio's newestBundledLibrary scan reads.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-coding-agent/_codegraph-bundle.pkg.nix#L40-L48",
+          "version": "repo-lines-v1:sha256:c02f906301d9cf00f75f62297fd7cb1d5483fb5e30dffe738c589c4e9a0ba77b:eyJzZWxlY3RlZExpbmVDb3VudCI6OSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjJhMGJjY2VlNzc1MmVjZGMyMTA1ZmM1YzM1NmJhYWYxYjQyOWI4NmIxMDJhYjYyZWM3ZDgxYTZiNTllOGVmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiYTkxNzk0ZTgxZDI2NWFiOTI5MjA4ZGZmZjBlODkxMDc1ZjExMTVlYmQwYzRlNWY4ZTQ3MGE2ZThjY2RjYjlmNyIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiN2FjOWY3YzYwNTc4Y2M2NmZiOTdmMmNmN2RiNWIzNzk2ZDFjYTI5N2U2MmUyODFiNWNjYjcxMTdiODgyNjdlZCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZDE5MTczY2NhM2JlMzBmZTg0NWFhMGE1OGYzZmY3YzcxOWU3MDIxNmE0YzBmMTdlZWI1ZTg3NmNlYjAwNDFjYiJ9"
+        },
+        {
+          "resource": "repo://modules/features/pi-coding-agent/default.nix#L45-L52",
+          "version": "repo-lines-v1:sha256:0406d7f06c92ebeed60d48792c4dabb51a60bb04baf9af90a20fccdd97a0d70e:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiN2JmYjVhN2MwOTIwMmJhNjYwMjk3MDlkMTY3NjQ0MjI4ZDI1ODc2M2M5MjViZjhjNjE2NjU0OGY5NDFlMGUwMSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiYWY0M2VhYzRlMjQwZjgxZDY0ZjZjMDgyODQzNDg2ZWViYzNiNjczNmFkNDZjMjFhNjYxZDA4YzE0ZTkzODI2MSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiZWI2ZWRhZjVmNGE2YTlhNjg4YWUxNmMxOGUyZjU5Y2JkZTFlZGZjOGVhOTc5MWY3NmE2YzYxNTQ4ZTg0ZWNmMiJ9"
+        }
+      ]
+    },
+    {
+      "id": "claim_07454bd5e8194a24ac6fd7eeb6bceb28",
+      "statement": "The pi PATH shim is installed as a store copy from home/agent/bin/pi rather than an out-of-store link, so a forgotten git add fails the build instead of leaving ~/.local/bin/pi dangling, and changing the shim needs a switch.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-coding-agent/default.nix#L56-L69",
+          "version": "repo-lines-v1:sha256:ac83c9b886a701ea01a71b20b766c3887a2f51f8e22ac43beae77957d66c8a6e:eyJzZWxlY3RlZExpbmVDb3VudCI6MTQsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjExNGJiYTI2OGI3NWNjYzg4ZmNhY2Y0ZmNiNzMzY2VjN2ZkYmFhYjgyOTBjODM2ZTgwNmMzM2E1ZjEwZGQ0N2UiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjAxYmE0NzE5YzgwYjZmZTkxMWIwOTFhN2MwNTEyNGI2NGVlZWNlOTY0ZTA5YzA1OGVmOGY5ODA1ZGFjYTU0NmIiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImViNmVkYWY1ZjRhNmE5YTY4OGFlMTZjMThlMmY1OWNiZGUxZWRmYzhlYTk3OTFmNzZhNmM2MTU0OGU4NGVjZjIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjZkYWY5NTliNDFhZjQxZDBkNDAwMzNhMDVhNTA0ZDVhZmViZjBmZjliNmMzZDAzOTY5OTgwZDVkMmZiMzAxNmUifQ"
+        },
+        {
+          "resource": "repo://modules/features/pi-coding-agent/home/agent/bin/pi#L60-L71",
+          "version": "repo-lines-v1:sha256:ddaca597906a1d64408984526afaca6686c4b21ae4bb3d81e90c9cde2ccd1792:eyJzZWxlY3RlZExpbmVDb3VudCI6MTIsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjA4NWQ4YzAyOGY3NzY3OTVhN2U1MWY3YzUyZjAyNWExY2NhNzFhM2Q0NDkxY2FiODRmMGYzODEzNjk5ZTc4ZTgiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjNiNTNmMTMzZTM3YTRmZmRjYjhjMzc3NDgyMzIzNDllZGZiZjYyY2E5YTg0ODRiMGZkZTk0NzIzYTgyNTAwZGUiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjBlNzU2ODkxNzM5NTlkM2E2NjhmZGZlNjQ1MDM4YTQyMTMxN2UwZjI4NDE2NDZjZjFkYzgzMTg5NWQ5ZGRmODIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjY5M2FmOTg3ZGIxMzIwMzEzOWZiYWFiNTZlNWE5OWMzOGJjYzlmMWVmNDZjNGUxNTUxYzRlZGE5MzFjNGY3NmQifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_d055a453bd0d4bf697218e48ec9381be",
+      "statement": "The shim's gate is four-way: PI_HERDR_PLAIN_PI forces the real pi, PI_HERDR_SESSION or PI_HERDR_PI_BOLT=1 selects Pi-Bolt, a HERDR_PANE_ID pane whose cwd is a cow-* worktree selects Pi-Bolt, and anything else execs the real /run/current-system/sw/bin/pi unchanged.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-coding-agent/home/agent/bin/pi#L109-L131",
+          "version": "repo-lines-v1:sha256:ad728ad0271dc73d53ba79da1ad63d889213ea7aaa10755a12b465d7dd4540b8:eyJzZWxlY3RlZExpbmVDb3VudCI6MjMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6IjM3NjlkMjM3Y2Q0MjBiOWQzOGI5ODFhMGE0ZjY3NzAxOTBhNGE4M2RjYTFmZTU2YzRmNWJhMWUyY2JjMGVmNzYiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjkzNmEzMmRiNzJjYTEyODYyYTBlNWYxMjk2YTdiOGQzYzY4MzIwZDNiNTMxZGM3OGI2YWEzY2ZhNzgxNjUxMDgiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjJiZDY4MjVhNDBmMmI4ODQ3Yzc3MGUyMmZhNzFmMDA2Zjk3ZGE5YWViY2Q1YWFhYmE0M2JlY2M4OWE0YzdiOWIiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjowLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6ImUzYjBjNDQyOThmYzFjMTQ5YWZiZjRjODk5NmZiOTI0MjdhZTQxZTQ2NDliOTM0Y2E0OTU5OTFiNzg1MmI4NTUifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_ef6e56fbcc9f4fd28cfc39d41d63b185",
+      "statement": "The cowboy branch exists because pi-cowboy's own harness_type pi-bolt prepares a pane with a bash shell function and herdr panes run $SHELL, which on this host is fish and rejects it, so the spawn dies with the pi launcher never landed and routing has to happen in PATH instead.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-coding-agent/home/agent/bin/pi#L119-L126",
+          "version": "repo-lines-v1:sha256:0b450cc08646b97ad63abb25a336b1811a445364b4c5a3552b8a6999ebe5c354:eyJzZWxlY3RlZExpbmVDb3VudCI6OCwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiMjgwMjZjMTkxYzlhMTg5MTI2NjZkZmU0MjZkZDU3YTczOGU0ZWEyMzQ5YjcxMDFiNzBiODEyMDI0MTNiMjU3MCIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiOGFhMjkyNjU3NGM3Zjg2YzQ0NDBhMjM5M2ZkNDIwYjAwYWY0OWEwZTlhNWEyNjljMjZjZmViNzYxZjcxYzA0NSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiZWIxOGQ0NzIyZTRlOWE3MjVhMTNlMDM1MzAxZWY3NTVlNjQzY2FjM2E3YTdhMDgyNGRjMDYxZjVkMWFkMWZmMCIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNDg3ZGI0NjUyZDMzZjAxZjc5OWJmNzZlYTM2MGNiMzEyYmYxOGE0OGVlZGNlMGViYWNlNTIyOGM2MTMwYjM1MCJ9"
+        },
+        {
+          "resource": "repo://modules/features/pi-coding-agent/home/agent/bin/pi#L44-L56",
+          "version": "repo-lines-v1:sha256:ba16945346145f31a685e379a759373b53e3ea4f4dd98cd58a50248f87d9c9a8:eyJzZWxlY3RlZExpbmVDb3VudCI6MTMsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYzYjVhMDUzY2U5YWY3NmEzZmFmZDAyZDVlMDYzMjU1YzgyZjNkNGQ3YmU3NTM2N2U3ZjQwNDAyNDIyZTZiNTMiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6IjgwNzNiZTBjZWQzNTE4ZmNlNzA0ZTBlOTI0Yjc1OTQ1ZjhmMTkxNDk2Yzg3ZjY1MDZmNzA0MTVmMDg3Mjc2MzkiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6IjZhNDFhZmQxOTI2MDMzZDQ5YjQ4OTZjYTY1NWJhOTM2ZmQxODUyNDVlNTUxNjY3YjQ1ZTQ1ZjFiMWEwMmRlMGMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjBlNzU2ODkxNzM5NTlkM2E2NjhmZGZlNjQ1MDM4YTQyMTMxN2UwZjI4NDE2NDZjZjFkYzgzMTg5NWQ5ZGRmODIifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_7f938c8128314eb3bb2da2ba60868e5b",
+      "statement": "home.activation.piTheme regenerates ~/.pi/agent/themes/sepia.json from self.scheme.pi through inputs.home-manager.lib.hm.dag and chmods it 600, and it is now an override rather than the live theme because settings.json sets theme to system.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-coding-agent/default.nix#L70-L89",
+          "version": "repo-lines-v1:sha256:214979dc4f351b083e818539328e3a3bdc06ed6b87d1d7cd0cf62feb5dc69974:eyJzZWxlY3RlZExpbmVDb3VudCI6MjAsImZpcnN0U2VsZWN0ZWRMaW5lSGFzaCI6ImYxN2I2OTQyZGRlMTgyNTRjMjQ5MWZmNTY0MDg5MmVhMjhkZWVlY2NiZWFhYTJmNzY2MmUyMDg3YmMwYmI3MjAiLCJsYXN0U2VsZWN0ZWRMaW5lSGFzaCI6ImRiODdmYTk1ZmI0NDMyMzM1MjY5ZmY3YTI3ODQwZTliN2EzOWYyY2E4NzhhZDUzOTc5NjJmMTgwZWIzOTkxMmYiLCJwcmVjZWRpbmdDb250ZXh0TGluZUNvdW50IjozLCJwcmVjZWRpbmdDb250ZXh0SGFzaCI6ImU5M2M2NWM1MjYwNDhlODAxM2NlNmVmMDQ0N2EzMmQ1MzJkZWZhMjRiNmFlNjQzZmYyNzBhMjE2NjI0NGU4YTMiLCJmb2xsb3dpbmdDb250ZXh0TGluZUNvdW50IjozLCJmb2xsb3dpbmdDb250ZXh0SGFzaCI6IjcxYjYwZTJhNmQyYzllYzRlODhkODBkMmQxZDIyYzE2ZmY5NDY3OTY5YmFhMWU1ZDM1NDU2MGRlYmYyYzJkOTMifQ"
+        }
+      ]
+    },
+    {
+      "id": "claim_dc83265738ff42dbae3a19e74c8a7e7f",
+      "statement": "A bare pi install npm:<pkg> writes an unversioned settings.json entry and silently un-pins the package, and pi update --extensions must not be run because npm resolves the --prefix symlinked path one level deeper every time and appends duplicate package-lock keys.",
+      "evidence": [
+        {
+          "resource": "repo://modules/features/pi-coding-agent/home/agent/AGENTS.md#L168-L174",
+          "version": "repo-lines-v1:sha256:cd44c6a0b398973877691842653d9dd661dbab1f95bad950a08e83df2cdf1aa6:eyJzZWxlY3RlZExpbmVDb3VudCI6NywiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZTA4MzE4ZmRiZTJiNTk0MjhhYmMxZTdmMzEzZjVjYTc4ZDE3MTU3YzZjZjA5MmQzMTZiYWQzNDliNjEzNjZmZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiMDFiYTQ3MTljODBiNmZlOTExYjA5MWE3YzA1MTI0YjY0ZWVlY2U5NjRlMDljMDU4ZWY4Zjk4MDVkYWNhNTQ2YiIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiM2VlMmI2MzE4MTc3YjViMDlmOGExNDM0OTU4MDU0OWRiOTg5OTgwOTA1OTZmMzU2N2MxOTEzYTk5NzZjMDdjMSIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiN2UzNWUyODc2NWJlOTYzYTcwNGMzMWMxOWU1YzVhMDYwODg0ZTU5ZDY4NmRlMmVkMTgyOTdkOTRhOTVmNjcyNiJ9"
+        },
+        {
+          "resource": "repo://modules/features/pi-coding-agent/home/agent/AGENTS.md#L208-L212",
+          "version": "repo-lines-v1:sha256:103160ecfd0ee65c327e536fa360dda5a11b2395d5a94c57108a16515f16fe0c:eyJzZWxlY3RlZExpbmVDb3VudCI6NSwiZmlyc3RTZWxlY3RlZExpbmVIYXNoIjoiZjU4MzM3NTcxY2Y1YWMxYzg0MjY5OWE5OTkzMDFkN2U3MzE0YzQ3OThmYzExOWE5ZjIzZDU1NmM4ZmQ5MDRjZSIsImxhc3RTZWxlY3RlZExpbmVIYXNoIjoiZGRlM2ViZDg5ZWRkMmQzNTI4MDFiOTE2NmZhM2Y5YjhlZTBiMzZiZmJjYWI1Mzg1NjlhMjMzMDVjN2NmNmE4ZSIsInByZWNlZGluZ0NvbnRleHRMaW5lQ291bnQiOjMsInByZWNlZGluZ0NvbnRleHRIYXNoIjoiNzJiODY4MmZkZTM5NjhjZDkyNTJmMzkyMmRkNDZiNzliY2FkY2NiMTZjYmZjNGRhOGIwYWFjZjhmMzgwYjFkMyIsImZvbGxvd2luZ0NvbnRleHRMaW5lQ291bnQiOjMsImZvbGxvd2luZ0NvbnRleHRIYXNoIjoiNmQzYjdiNjFlYzk1ZTIxOTBlYmNmNmNkZWUwMzE1M2MyMDdhYzBiMzhhMTUzOWE0N2U0YmJjNTFjMzM3MDFiOCJ9"
+        }
+      ]
+    }
+  ],
+  "verification": {
+    "by": "openwiki/0.9.0",
+    "at": "2026-11-29T20:38:54.907Z"
+  }
+}
