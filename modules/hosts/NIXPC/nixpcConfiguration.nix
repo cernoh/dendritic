@@ -73,6 +73,36 @@
                         # mkfs.btrfs block-group-tree default, which util-linux 2.42.3 blkid
                         # cannot probe (no TYPE, no by-uuid/by-partuuid symlinks), so both
                         # entries pin /dev/disk/by-id WWN paths (udev-built, blkid-independent).
+                        #
+                        # STORAGE CONTRACT — the data disk is SMR, so it holds disposable data only.
+                        # The 2 TB volume (wwn-0x5000c500dcd3ea90) is a Seagate BarraCuda
+                        # ST2000DM008, which smartd itself classifies as "Seagate BarraCuda 3.5
+                        # (SMR)". When the drive rewrites a shingled band it can ack a write it
+                        # never persists. Under btrfs that destroyed the filesystem: on 2026-12-02
+                        # 22:11 the kernel aborted a transaction ("parent transid verify failed ...
+                        # wanted 24099 found 23745" on mirror 1 and mirror 2, superblock generation
+                        # 24099) and forced the mount read-only, while `btrfs device stats` showed 0
+                        # io/corruption errors, `smartctl` reported PASSED with 0 reallocated, 0
+                        # pending and 0 uncorrectable sectors, and no ATA error was ever logged.
+                        # Every Steam title installed there died with it (ETS2, Deadlock, Dead by
+                        # Daylight, CS2) — which is what a game crash on this host usually is.
+                        #
+                        # The volume was therefore re-created as ext4 on 2026-12-02 and carries only
+                        # re-obtainable data: the Steam library, game archives and the ~/Downloads
+                        # landing zone. ext4 survives this drive because its metadata lives in fixed
+                        # tables and a ring journal instead of a written-in-place CoW tree; it is
+                        # still not a guarantee, so nothing irreplaceable belongs here. Personal
+                        # work (repos, unpushed commits) was rescued to the NVMe during the repair and
+                        # is back here now: the 2026-12-03 parity check reported nothing missing, and the
+                        # rescue directory was deleted afterwards. Do not re-create this volume as
+                        # btrfs, and do not read SMART PASSED as evidence that it is intact.
+                        #
+                        # The CMR 1 TB disk (wwn-0x5000c500c53d51b7, ST1000DM010) is deliberately NOT
+                        # mounted: it is reserved for a future Windows installation, which wants the
+                        # bare disk. Its old EndeavourOS btrfs volume (fsid c6c7f349-…) is still on
+                        # sda2 and reads a clean superblock — the 2026-11-13 note that called it
+                        # "unreadable" was the sdX letter swap, not a dead disk. Windows will
+                        # overwrite it.
                         fileSystems = {
                                 # DISABLED 2026-11-13: device WWN wwn-0x5000c500e5f021d1 is not
                                 # present in /dev/disk/by-id — the disk is gone/dead. Mount would fail.
@@ -82,37 +112,48 @@
                                 #   options = [ "compress=zstd" "noatime" "nofail" ];
                                 # };
                                 # data1 is pinned by WWN rather than by-uuid, unlike every other entry
-                                # here. Reason (2026-10-13, issue #274): after the ext4 -> btrfs mkfs,
-                                # util-linux 2.42.3 blkid cannot probe this partition at all -- it
-                                # returns no TYPE and no PARTUUID, so udev publishes no ID_FS_* and no
-                                # /dev/disk/by-uuid or by-partuuid symlink is ever created. The
-                                # filesystem itself is healthy: `btrfs inspect-internal dump-super
-                                # -f /dev/sdb1` reports the primary superblock at bytenr=65536 with
-                                # magic _BHRfS_M [match] and flags (WRITTEN). Only blkid is blind to it.
-                                # by-id is built by udev's own builtin from the drive's burned-in WWN,
-                                # never from blkid, so it survives every boot -- and unlike /dev/sdb1
-                                # it is immune to the sdX letter reordering this host actually does
-                                # (the disks swapped sda<->sdb between the live ISO and first boot).
-                                # by-uuid can be restored here if a future util-linux starts probing
-                                # this partition again.
+                                # here. Reason (2026-10-13, issue #274): btrfs' block-group-tree default
+                                # left util-linux 2.42.3 blkid unable to probe the partition (no TYPE, no
+                                # by-uuid/by-partuuid symlinks). The volume is ext4 since 2026-12-02, so
+                                # blkid can read it again, but the WWN path stays: it is built by udev
+                                # from the drive's burned-in ID, immune to the sdX letter reordering
+                                # this host actually does (the disks swapped sda<->sdb between the live
+                                # ISO and first boot).
                                 "/mnt/2tb-ext4" = {
                                         device = "/dev/disk/by-id/wwn-0x5000c500dcd3ea90-part1";
-                                        fsType = "btrfs";
+                                        fsType = "ext4";
+                                        # No compress= (ext4 has none) and no discard: TRIM on shingled
+                                        # media buys nothing and costs band rewrites.
                                         options = [
-                                                "compress=zstd"
                                                 "noatime"
                                                 "nofail"
                                         ];
                                 };
-                                # DISABLED 2026-11-13: /dev/sdb2 (UUID c6c7f349-...) is unreadable
-                                # ("can't read superblock"). The disk is dead/corrupt; entry removed so
-                                # nixos-rebuild switch can succeed. Re-add once the disk is repaired or
-                                # replaced.
-                                # "/mnt/endeavouros" = {
-                                #   device = "/dev/disk/by-uuid/c6c7f349-20be-44aa-93da-0b358cb61b7b";
-                                #   fsType = "btrfs";
-                                #   options = [ "nofail" ];
-                                # };
+                        };
+                        # The data disk is re-creatable — its top level is not tracked anywhere,
+                        # so declare the two directories the home symlink and Steam expect.
+                        # systemd-tmpfiles-setup runs after local-fs.target, i.e. after the
+                        # mount above; without them `~/Downloads` dangles after a re-format
+                        # and Steam has no path to re-add as a library.
+                        systemd.tmpfiles.rules = [
+                                # mke2fs leaves the filesystem root root-owned, so without this
+                                # the volume is un-writable for the user home symlink and Steam
+                                # after any re-format (hit on 2026-12-03: `mv` -> Permission
+                                # denied creating /mnt/2tb-ext4/accel).
+                                "d /mnt/2tb-ext4 0755 ${config.dendritic.userName} users -"
+                                "d /mnt/2tb-ext4/Downloads 0755 ${config.dendritic.userName} users -"
+                                "d /mnt/2tb-ext4/SteamLibrary 0755 ${config.dendritic.userName} users -"
+                        ];
+                        # Those rules only reach the data disk if the mount exists first. On the
+                        # 2026-12-03 08:43 boot systemd-tmpfiles-setup ran before
+                        # mnt-2tb\x2dext4.mount, so both directories were created on the root
+                        # filesystem under the empty mount point and the mount then hid them.
+                        # Wants+After rather than RequiresMountsFor keeps nofail semantics: an
+                        # absent disk must not fail systemd-tmpfiles-setup, it just writes them
+                        # to / again.
+                        systemd.services.systemd-tmpfiles-setup = {
+                                wants = [ "mnt-2tb\\x2dext4.mount" ];
+                                after = [ "mnt-2tb\\x2dext4.mount" ];
                         };
                         # Host-specific HM features; the shared homeManager module contributes
                         # nvf + omp, and `imports` concatenates across modules.
@@ -130,12 +171,11 @@
                                         ];
                                         # Easy access to the SATA data disks mounted above: home-dir
                                         # symlinks for shell/yazi, plus GTK bookmarks so Thunar and GTK
-                                        # file pickers list both mounts at top level. mkOutOfStoreSymlink
+                                        # file pickers list the mounts at top level. mkOutOfStoreSymlink
                                         # keeps them plain symlinks (no store copy of the disk contents).
                                         home.file = {
                                                 # "2tb-storage".source = config.lib.file.mkOutOfStoreSymlink "/mnt/2tb-storage";  # disabled: disk gone
                                                 "2tb-ext4".source = config.lib.file.mkOutOfStoreSymlink "/mnt/2tb-ext4";
-                                                # "endeavouros".source = config.lib.file.mkOutOfStoreSymlink "/mnt/endeavouros";  # disabled: disk dead
                                                 # Downloads is the landing zone for multi-GB archives (transmission,
                                                 # persepolis, browser: the 2026-09 Trash held a 49 GiB .7z). Keep it
                                                 # off the NVMe so one download cannot fill /. An absent data disk
@@ -147,7 +187,6 @@
                                         xdg.configFile."gtk-3.0/bookmarks".text = ''
                                                 # file:///mnt/2tb-storage 2tb-storage
                                                 file:///mnt/2tb-ext4 2tb-ext4
-                                                # file:///mnt/endeavouros endeavouros
                                         '';
                                 };
                 };
