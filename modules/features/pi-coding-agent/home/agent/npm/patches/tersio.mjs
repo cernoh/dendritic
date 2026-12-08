@@ -8,6 +8,10 @@
 //   node patches/tersio.mjs           apply (idempotent)
 //   node patches/tersio.mjs --check   verify only; exit 1 if missing
 //
+// One file per package, two concerns. This header covers the diagnose-shape
+// fault; the CodeGraph worker-entry patch at the bottom of the file has its own
+// block.
+//
 // The fault: `tersio doctor` and the dashboard compare every host that reads as
 // installed against a *copied* add-on tree, but pi can be installed in two
 // mutually exclusive shapes and only one of them has a tree:
@@ -42,7 +46,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const TERSIO = join(root, "node_modules", "@krtclcdy", "tersio", "dist", "cli");
+const PACKAGE = join(root, "node_modules", "@krtclcdy", "tersio");
+const TERSIO = join(PACKAGE, "dist", "cli");
 const checkOnly = process.argv.includes("--check");
 
 const GUARD = `        // [local patch] Package-installed host, no tree file on disk: the
@@ -98,9 +103,69 @@ ${GUARD}
 	verify: (text) => text.includes("[local patch] Package-installed host"),
 };
 
+// Coding-agent worker entry — the CodeGraph session worker.
+//
+// Upstream forks `worker.ts` and, because that file is a *package* install (so
+// it sits under node_modules, where Node refuses to strip types), runs it with
+// `bun` from PATH:
+//
+//   // Node refuses to strip types under node_modules, so an installed .ts worker needs bun instead.
+//
+// There is no bun in this flake, so every CodeGraph call dies instantly with
+// `CodeGraph worker exited (1)` (the fork's stdio is `ignore`, so the
+// ERR_UNSUPPORTED_NODE_MODULES_TYPE_STRIPPING that caused it is invisible).
+// The same package ships the compiled worker in `dist/extensions/codegraph/`,
+// which the host node runs happily — so a package install prefers it. Both
+// copies of `client` are patched: pi loads `extensions/codegraph/client.ts`
+// (its manifest names the .ts entry), the other hosts load the dist build.
+//
+// The candidate list covers both locations in one expression: a dist client
+// finds its compiled sibling, a source client finds the twin two levels up.
+// Upstream ships extensions/ and dist/ from the same build, so the worker's
+// request ops match; if that ever skews, the symptom is a worker that starts
+// and rejects an op — not this patch's silent exit.
+const CODEGRAPH_WORKER_ENTRY = {
+	anchor:
+		"existsSync(sourceEntry) ? sourceEntry : fileURLToPath(new URL('./worker.js', import.meta.url))",
+	replacement: `/* [local patch] CodeGraph worker: a package install ships only the .ts worker, and Node cannot
+   strip types under node_modules (upstream expects bun there); use the compiled twin instead. */
+(() => {
+    const here = path.dirname(fileURLToPath(import.meta.url));
+    const candidates = [
+        fileURLToPath(new URL('./worker.js', import.meta.url)),
+        path.join(here, '..', '..', 'dist', 'extensions', 'codegraph', 'worker.js'),
+    ];
+    if (sourceEntry.includes(\`\${path.sep}node_modules\${path.sep}\`)) {
+        const compiledWorker = candidates.find((candidate) => existsSync(candidate));
+        if (compiledWorker) return compiledWorker;
+    }
+    return existsSync(sourceEntry) ? sourceEntry : candidates[0];
+})()`,
+	verify: (text) => text.includes("[local patch] CodeGraph worker"),
+};
+
+const CODEGRAPH_WORKER_FILES = [
+	{
+		file: join(PACKAGE, "extensions", "codegraph", "client.ts"),
+		label: "extensions/codegraph/client.ts: compiled worker entry (pi loads the .ts)",
+	},
+	{
+		file: join(PACKAGE, "dist", "extensions", "codegraph", "client.js"),
+		label: "dist/extensions/codegraph/client.js: compiled worker entry (other hosts)",
+	},
+];
+
 let failed = false;
 
-for (const patch of [DOCTOR_COMPARE, DOCTOR_UNWRITTEN, HOST_TREE]) {
+const PATCHES = [
+	DOCTOR_COMPARE,
+	DOCTOR_UNWRITTEN,
+	HOST_TREE,
+	// One entry per copy of `client`: the same anchor, different file.
+	...CODEGRAPH_WORKER_FILES.map((file) => ({ ...CODEGRAPH_WORKER_ENTRY, ...file })),
+];
+
+for (const patch of PATCHES) {
 	let text;
 	try {
 		text = readFileSync(patch.file, "utf8");

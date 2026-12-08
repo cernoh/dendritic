@@ -1,8 +1,0 @@
-{
-  "version": 1,
-  "enabled": true,
-  "light": "opencode-go/beam-free",
-  "heavy": "opencode-go/deepseek-v4.1-flash",
-  "lightThinking": "low",
-  "heavyThinking": "high"
-}
