@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "id": "1813ac3a-e759-49ed-adac-b749f0f10dd5",
+  "title": "[prompt redacted]",
+  "objective": "[prompt redacted]",
+  "status": "failed",
+  "createdAt": "2026-11-21T21:29:58.946Z",
+  "updatedAt": "2026-11-21T21:29:59.367Z",
+  "runs": [
+    {
+      "runId": "6f2ed6ef-2889-4ea2-8743-1b257fe3ef34",
+      "mode": "workflow",
+      "asyncDir": "/tmp/pi-subagents-uid-1000/async-subagent-runs/6f2ed6ef-2889-4ea2-8743-1b257fe3ef34",
+      "status": "failed",
+      "startedAt": "2026-11-21T21:29:58.960Z",
+      "completedAt": "2026-11-21T21:29:59.367Z"
+    }
+  ],
+  "workflowChildren": [
+    {
+      "workflowRunId": "6f2ed6ef-2889-4ea2-8743-1b257fe3ef34",
+      "key": "task-1",
+      "status": "failed",
+      "startedAt": "2026-11-21T21:29:59.121Z",
+      "updatedAt": "2026-11-21T21:29:59.202Z",
+      "artifactPaths": [],
+      "agent": "general-purpose",
+      "completedAt": "2026-11-21T21:29:59.202Z",
+      "heartbeat": {
+        "updatedAt": "2026-11-21T21:29:59.202Z",
+        "status": "failed"
+      }
+    },
+    {
+      "workflowRunId": "6f2ed6ef-2889-4ea2-8743-1b257fe3ef34",
+      "key": "task-2",
+      "status": "failed",
+      "startedAt": "2026-11-21T21:29:59.208Z",
+      "updatedAt": "2026-11-21T21:29:59.248Z",
+      "artifactPaths": [],
+      "agent": "general-purpose",
+      "completedAt": "2026-11-21T21:29:59.248Z",
+      "heartbeat": {
+        "updatedAt": "2026-11-21T21:29:59.248Z",
+        "status": "failed"
+      }
+    }
+  ],
+  "decisions": [],
+  "artifacts": [
+    {
+      "kind": "status",
+      "path": "/tmp/pi-subagents-uid-1000/async-subagent-runs/6f2ed6ef-2889-4ea2-8743-1b257fe3ef34/status.json"
+    },
+    {
+      "kind": "other",
+      "path": "/tmp/pi-subagents-uid-1000/async-subagent-runs/6f2ed6ef-2889-4ea2-8743-1b257fe3ef34/events.jsonl",
+      "description": "Lifecycle events"
+    }
+  ],
+  "receipts": [],
+  "cwd": "/mnt/2tb-ext4/warframe-arbitrage/.wt/cow-db-repositories-ea5z8n0p",
+  "ownerSessionId": "/home/davr/.pi/agent/sessions/--mnt-2tb-ext4-warframe-arbitrage-.wt-cow-db-repositories-ea5z8n0p--/2026-11-21T21-23-05-882Z_01a1fffd-ce1a-727d-a842-8b9641ed8eb1.jsonl",
+  "summary": "Error: tasks failed: task-1 (general-purpose) failed: Unknown agent: general-purpose\nEffective cwd: /mnt/2tb-ext4/warframe-arbitrage/.wt/cow-db-repositories-ea5z8n0p\nConsulted agent-definition directories:\n- builtin: /home/davr/.config/dendritic/modules/features/pi-coding-agent/home/agent/npm/node_modules/pi-subagents/agents (13 candidates)\n- user: /home/davr/.pi/agent/agents (1 candidate)\n- user: /home/davr/.agents (present but empty)\n- project: /mnt/2tb-ext4/warframe-arbitrage/.wt/cow-db-repositories-ea5z8n0p/.agents (absent)\n- project: /mnt/2tb-ext4/warframe-arbitrage/.wt/cow-db-repositories-ea5z8n0p/.pi/agents (absent)\nAvailable agents:\n- claude-code (builtin) — Read-only Claude Code CLI analysis; requires local authentication and trusted u…\n- claude-code-writer (builtin) — Explicit file-writing Claude Code CLI mode; requires local authentication and t…\n- codex-exec (builtin) — Read-only one-shot analysis through the installed Codex CLI\n- codex-exec-writer (builtin) — Explicit work… (truncated; full error: /tmp/pi-subagents-uid-1000/async-subagent-runs/6f2ed6ef-2889-4ea2-8743-1b257fe3ef34/status.json (error))"
+}

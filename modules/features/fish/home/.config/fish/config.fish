@@ -121,4 +121,28 @@ status is-interactive; and begin
     if type -q direnv; and not functions -q __direnv_export_eval
         direnv hook fish | source
     end
+
+    # opencode-clef-guard credentials (Cloudflare Workers AI). The values
+    # live ONLY in ~/.config/environment.d/opencode-clef-guard.conf — outside
+    # this checkout, so git can never see or commit them (0600). Source
+    # silently when present; export to this shell and mirror into the systemd
+    # user manager so the OpenCode background service inherits them however
+    # it is (re)started. Never print values.
+    set -l clef_env_file $HOME/.config/environment.d/opencode-clef-guard.conf
+    if test -f $clef_env_file
+        set -l clef_vars
+        while read -l line
+            string match -qr '^\s*(#|$)' $line; and continue
+            set -l kv (string split -m 1 = $line)
+            if test (count $kv) -eq 2; and test -n "$kv[2]"
+                set -gx $kv[1] $kv[2]
+                set -a clef_vars $kv[1]
+            end
+        end < $clef_env_file
+        if test (count $clef_vars) -gt 0; and type -q systemctl
+            systemctl --user import-environment $clef_vars 2>/dev/null
+        end
+        set -e clef_vars
+    end
+    set -e clef_env_file
 end

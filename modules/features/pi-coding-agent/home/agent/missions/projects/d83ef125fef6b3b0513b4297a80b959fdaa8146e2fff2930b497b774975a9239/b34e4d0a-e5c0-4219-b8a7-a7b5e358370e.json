@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "id": "b34e4d0a-e5c0-4219-b8a7-a7b5e358370e",
+  "title": "[prompt redacted]",
+  "objective": "[prompt redacted]",
+  "status": "failed",
+  "createdAt": "2026-11-21T21:38:39.995Z",
+  "updatedAt": "2026-11-21T21:38:40.376Z",
+  "runs": [
+    {
+      "runId": "chatcmpl-tool-beb429257a2284af",
+      "mode": "workflow",
+      "status": "failed",
+      "startedAt": "2026-11-21T21:38:40.376Z",
+      "completedAt": "2026-11-21T21:38:40.376Z"
+    }
+  ],
+  "workflowChildren": [
+    {
+      "workflowRunId": "chatcmpl-tool-beb429257a2284af",
+      "key": "task-1",
+      "status": "failed",
+      "startedAt": "2026-11-21T21:38:40.154Z",
+      "updatedAt": "2026-11-21T21:38:40.212Z",
+      "artifactPaths": [],
+      "agent": "general-purpose",
+      "completedAt": "2026-11-21T21:38:40.212Z",
+      "heartbeat": {
+        "updatedAt": "2026-11-21T21:38:40.212Z",
+        "status": "failed"
+      }
+    },
+    {
+      "workflowRunId": "chatcmpl-tool-beb429257a2284af",
+      "key": "task-2",
+      "status": "failed",
+      "startedAt": "2026-11-21T21:38:40.214Z",
+      "updatedAt": "2026-11-21T21:38:40.250Z",
+      "artifactPaths": [],
+      "agent": "general-purpose",
+      "completedAt": "2026-11-21T21:38:40.250Z",
+      "heartbeat": {
+        "updatedAt": "2026-11-21T21:38:40.250Z",
+        "status": "failed"
+      }
+    },
+    {
+      "workflowRunId": "chatcmpl-tool-beb429257a2284af",
+      "key": "task-3",
+      "status": "failed",
+      "startedAt": "2026-11-21T21:38:40.251Z",
+      "updatedAt": "2026-11-21T21:38:40.284Z",
+      "artifactPaths": [],
+      "agent": "general-purpose",
+      "completedAt": "2026-11-21T21:38:40.284Z",
+      "heartbeat": {
+        "updatedAt": "2026-11-21T21:38:40.284Z",
+        "status": "failed"
+      }
+    },
+    {
+      "workflowRunId": "chatcmpl-tool-beb429257a2284af",
+      "key": "task-4",
+      "status": "failed",
+      "startedAt": "2026-11-21T21:38:40.286Z",
+      "updatedAt": "2026-11-21T21:38:40.318Z",
+      "artifactPaths": [],
+      "agent": "general-purpose",
+      "completedAt": "2026-11-21T21:38:40.318Z",
+      "heartbeat": {
+        "updatedAt": "2026-11-21T21:38:40.318Z",
+        "status": "failed"
+      }
+    }
+  ],
+  "decisions": [],
+  "artifacts": [],
+  "receipts": [],
+  "cwd": "/mnt/2tb-ext4/warframe-arbitrage]",
+  "ownerSessionId": "/home/davr/.pi/agent/sessions/--mnt-2tb-ext4-warframe-arbitrage]--/2026-11-21T21-17-38-903Z_01a1fff8-d0d7-72ae-8a96-54dcb2e6d4d7.jsonl",
+  "summary": "Run fan-out: 4/64 used, 60 remaining\nWorkflow failed: Error: tasks failed: task-1 (general-purpose) failed: Unknown agent: general-purpose\nEffective cwd: /mnt/2tb-ext4/warframe-arbitrage\nConsulted agent-definition directories:\n- builtin: /home/davr/.config/dendritic/modules/features/pi-coding-agent/home/agent/npm/node_modules/pi-subagents/agents (13 candidates)\n- user: /home/davr/.pi/agent/agents (1 candidate)\n- user: /home/davr/.agents (present but empty)\n- project: /mnt/2tb-ext4/warframe-arbitrage/.agents (absent)\n- project: /mnt/2tb-ext4/warframe-arbitrage/.pi/agents (absent)\nAvailable agents:\n- claude-code (builtin) — Read-only Claude Code CLI analysis; requires local authentication and trusted u…\n- claude-code-writer (builtin) — Explicit file-writing Claude Code CLI mode; requires local authentication and t…\n- codex-exec (builtin) — Read-only one-shot analysis through the installed Codex CLI\n- codex-exec-writer (builtin) — Explicit workspace-writing one-shot execution through the installed Codex CLI\n- cursor-agent (builtin) — Read-only one-shot analysis through the installed Cursor CLI\n- cursor-agent-writer (builtin) — Explicit workspace-writing one-shot execution through the installed Cursor CLI\n- delegate (builtin) — Lightweight subagent that inherits the parent model with no default reads\n- evidence-auditor (builtin) — Independent evidence reviewer for checking whether important research claims ar…\n- oracle (builtin) — High-context decision-consistency oracle that protects inherited state and prev…\n- researcher (builtin) — Autonomous web researcher — searches, evaluates, and synthesizes a focused rese…\n- reviewer (builtin) — Versatile review specialist for code diffs, plans, proposed solutions, codebase…\n- scout (builtin) — Fast codebase recon that returns compressed context for handoff\n- title-generator (user) — Session title agent — names the current pi session for the herdr pane title\n- worker (builtin) — Implementation agent for normal tasks and appro..."
+}

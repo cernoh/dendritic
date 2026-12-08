@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "missionId": "0f53e4b1-ba9b-46b1-a6ff-5b1bf242dfc7",
+  "projectRoot": "/mnt/2tb-ext4/warframe-arbitrage]",
+  "recordPath": "/home/davr/.pi/agent/missions/projects/d83ef125fef6b3b0513b4297a80b959fdaa8146e2fff2930b497b774975a9239/0f53e4b1-ba9b-46b1-a6ff-5b1bf242dfc7.json",
+  "title": "[prompt redacted]",
+  "status": "completed",
+  "updatedAt": "2026-11-21T21:41:57.176Z",
+  "lastRunId": "chatcmpl-tool-a6d03eb46a617a3a"
+}

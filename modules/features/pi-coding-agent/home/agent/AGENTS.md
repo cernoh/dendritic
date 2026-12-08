@@ -167,10 +167,10 @@ The only interception point is PATH resolution inside that pane, so:
 
 ## Extension version pins
 
-`pkgs.pi-coding-agent` is the runtime (`pi` 1.5.2; `pi-bolt` 1.0.3 bundles pi
-1.4.0 over the same config tree, so 1.4.0 is the floor for anything that must
-work in both). Extensions may only use pi APIs that exist in it, so
-`npm/package.json` holds the install set and its ranges:
+`pkgs.pi-coding-agent` is the runtime (`pi` 1.6.1) and `pi-bolt` 1.4.0 embeds
+its own `pi` 1.7.0 over the same config tree, so **1.6.1 is the floor** for
+anything that must work in both. Extensions may only use pi APIs that exist in
+it, so `npm/package.json` holds the install set and its ranges:
 
 - `pi-slate` — the terminal UI: composer, session sidebar, and
   syntax-highlighted `edit`/`write` cards. It replaced `@bismawy/pi-arnative` on
@@ -184,8 +184,7 @@ work in both). Extensions may only use pi APIs that exist in it, so
   carries no palette of its own, so it renders whatever pi's theme says —
   `"theme": "system"` themes Slate and pi identically. `/slate diagnostics`
   names a surface it could not take, and `/slate surfaces` changes the set
-  (needs `/reload`). GitHub callouts need pi 1.5, so they are inert under
-  pi-bolt.
+  (needs `/reload`).
 - `@bismawy/pi-decision-eye` — the maintained successor of
   `@bismawy/pi-jev-eye`, which was **unpublished from npm** (the registry answers
   404, so nothing can resolve the old `^0.5.1`; only the surviving
@@ -256,7 +255,21 @@ there, then add `"npm:openwiki"` to `settings.json` packages.
   `pi-bolt --mode json --no-session -p 'reply with exactly: OK' | grep -o
   '"openwiki_[a-z_]*"' | sort -u` — ten names.
 - `pi-agent-browser-native` — unpin OK since 0.87.0 provides
-  `ctx.sessionManager.buildSessionProjection()`; currently resolves to 0.9.16.
+  `ctx.sessionManager.buildSessionProjection()`; currently resolves to 0.9.60.
+- `pi-sessions` stays at 0.24.x. 0.25.0 declares **Pi 1.8.0 or later** and its
+  changelog says "Update Pi before updating pi-sessions"; the runtime above is
+  pi 1.6.1 / pi-bolt's embedded 1.7.0, so the range is `^0.24.0` until
+  `pkgs.pi-coding-agent` (or the pi-bolt pin) reaches 1.8. Do not read
+  `npm outdated` as a task list: this one row is expected to stay red.
+- **The unlock path is the Pi-Bolt release, not a bare `pkgs.pi-coding-agent`
+  bump** (operator decision, 2026-12-03). When a Pi-Bolt pin arrives that
+  embeds pi 1.8+, move `pi-sessions` to `^0.25.0` in the same commit as that
+  pin. Do not raise `pkgs.pi-coding-agent` alone to reach 1.8.0 first: that
+  widens the skew against pi-bolt's embedded build, which is the version the
+  fleet children actually run.
+- `pi-cowboy` may cross minors (0.43 → 0.49 verified 2026-12-03): no pi-version
+  gate, its requirements are herdr 0.8+, and its `worktree` field became
+  available outside dev mode rather than changing shape.
 - `@krtclcdy/tersio` — the package ships its OpenCode plugin entry at
   `extensions/server.ts` (default export is a Plugin object, not a pi factory),
   and pi's conventional discovery loads every top-level `extensions/*.ts`, so
@@ -346,21 +359,29 @@ there, then add `"npm:openwiki"` to `settings.json` packages.
   with no `skillPath` of its own. The writer is purpose-built for pi
   (`format: "pi"`, upstream ships a `verify:pi-client` test), and after it runs
   `pi mcp list` must still show the other servers and
-  `rea: connected, 263 tools`. `--dry-run` prints the resolved plan and applies
+  `rea: connected, 274 tools`. `--dry-run` prints the resolved plan and applies
   nothing; `--client <name>` scopes it; `--yes` is the only approval it needs.
-  Three consequences worth keeping straight: the registration pins an npx cache
+  Four consequences worth keeping straight: the registration pins an npx cache
   path (`~/.npm/_npx/<hash>/node_modules/.bin/rea`), so pruning that cache breaks
   the server and the fix is re-running `setup` — a stable `npm i -g rea-agents`
-  would need `~/.npm-global/bin` on PATH, which it is not; `agent/mcp.json` is
-  tracked, so the registration arrives as a reviewable diff, and since the
-  pre-REA content is committed, `mcp.json.rea.backup` is redundant once
-  verified; and `rea doctor` still ends `healthy: false` for reasons that do not
+  would need `~/.npm-global/bin` on PATH, which it is not; that cache key is
+  shared across `@latest` calls, so an `npx` run **rewrites the registered
+  launcher in place** on a release bump and leaves the installed skill one
+  version behind (`doctor --skill` reports `state: stale`, `installed_tool_count`
+  short of the server's), repaired with
+  `rea setup --skill-client shared --skill --yes` and nothing else touched;
+  `agent/mcp.json` is tracked, so the registration arrives as a reviewable diff,
+  and since the pre-REA content is committed, `mcp.json.rea.backup` is redundant
+  once verified; and `rea doctor` still ends `healthy: false` for reasons that do not
   stop Ghidra — the host is classified `unsupported_host` (nixos) and
   Hopper/IDA/Kuna are absent by design — so a red doctor is not a broken
   install. Read the individual checks instead: `ghidra` and `ghidra-java` are
   what gate native work, and the `ghidra` bullet in `modules/features/AGENTS.md`
-  owns what they need. Narrow the catalog with
-  `--tool-families` or `--tool-catalog-profile hot-cold` only if 263 tools ever
+  owns what they need; a scoped `rea doctor --client pi --skill` is the green
+  check (`healthy: true`, with `registration_environment:pi` left `unknown` while
+  `GHIDRA_INSTALL_DIR`/`JAVA_HOME` are unrecorded in the entry). Narrow the
+  catalog with
+  `--tool-families` or `--tool-catalog-profile hot-cold` only if 274 tools ever
   cost too much; pi already lists them as `codemode, global` (through tool
   search), not eagerly in the prompt.
 
@@ -444,6 +465,7 @@ Wayfinder Relay owns loopback 8787 (`modules/features/wayfinder-dashboard`), so 
 - Headroom is an uv tool, not a nix package. Its venv's `bin/python{,3,3.13}` are symlinks into `/nix/store`, so a GC used to kill `headroom` with `bad interpreter`; `../_headroom-proxy.nix` relinks them to the flake's `python313` (and refreshes `pyvenv.cfg` / `uv-receipt.toml`) on every activation and again in the unit's `ExecStartPre`. Only a host without that module needs the manual fix: relink to `$(nix build nixpkgs#python313 --print-out-paths)/bin/python3.13`. Resolve the interpreter by name, never bake a store path into a tracked config.
 - **A dead proxy looks like a dead agent.** `models.json` still routes `opencode-go` at 8788, so when nothing listens there every `pi` and `pi-bolt` request fails with `Connection error.` / "connection refused" — not with a Headroom error. Check `/readyz` (then `systemctl --user status headroom-proxy`) before touching the provider config; the unit should already be repairing and restarting it. Start it by hand only where the unit is absent, from the manifest and with no `HEADROOM_BACKEND` in the environment (`openai` there selects Headroom's LiteLLM path and the upstream leaves for `api.openai.com`, surfacing as a bogus `Incorrect API key`): `env HEADROOM_PORT=8788 headroom proxy --disable-kompress --openai-api-url https://opencode.ai/inference/go/openai/v1`. The gateway also needs `x-opencode-session` on every request; Headroom forwards it from the client, so a `400 MissingSessionID` is the client dropping it, not the proxy.
 - Verify: `curl -fsS http://127.0.0.1:8788/readyz`; `curl -fsS http://127.0.0.1:8788/stats` must show `api_requests` climbing; a fresh `pi-bolt -p …` transcript must contain `HEADROOM MODE ACTIVE` and no `does not route through it` warning.
+- **Refreshing the `opencode-go` model catalog is a manual reconciliation, not `pi-bolt update --models`.** That command prints `Model catalogs refreshed` and leaves `models-store.json` untouched (`models-store.json` is `{models,lastModified,etag,checkedAt}` for `opencode-go` only; after the 2026-12-03 run its `checkedAt` was still 8 days old and the file's md5 did not change). Read the live catalog through the proxy instead — `curl -fsS -H "x-opencode-session: catalog-refresh" http://127.0.0.1:8788/v1/models` — then reconcile `providers["opencode-go"]` in `models.json`: keep existing entries verbatim (they carry hand-tuned `thinkingLevelMap`/`compat`/`inputLimits`), build new ones from the payload (`limit.context` → `contextWindow`, `limit.output` → `maxTokens`, `cost.text.*.price` → `cost`, `modalities.input` → `input`, `capabilities.reasoning.effort` → `thinkingLevelMap`, `api: "openai-completions"`), and add the standard `modelOverrides` entry (`compat.supportsLongCacheRetention:false`, `sendSessionAffinityHeaders:true`). Skip `recommended_api` `embeddings` and `systemone` models: pi's registry is for chat completions. 2026-12-03: 37 models, `+longcat-2.5 step-5 hy4-flash beam-contributor glm-5.4 minimax-m4`, `−hy4-flash-free kimi-k2.7-code`.
 
 ## pi-lazy-loader and pi-lazy-skill-tool
 
@@ -570,6 +592,13 @@ though npm's allowScripts policy blocks sharp's own install script; pass
 `compress: false` when a pixel-level read matters, `reasoning: "medium"` for UI
 layout questions.
 
+`npm audit` reports two high advisories on `sharp` (libvips, libheif, librsvg
+CVEs) and answers **"No fix available"**: pi-vision-tool pins `sharp` 0.33.x and
+the patched range starts above 0.35.5-rc.1. That is expected, not a broken
+install — do not add an `overrides` entry to chase it, because the pin is what
+pi-vision-tool was written against and a major sharp bump would break the tool
+silently. Re-check only when `pi-vision-tool` itself ships a newer range.
+
 ## pi-auto-router — two extensions share the name
 
 `pi-auto-router` resolves to different code depending on the source, and both
@@ -601,12 +630,23 @@ flavor's config file and only becomes live if the source is switched back to
 kind — including `debugging` — has an explicit `tier`, `prefer`, `model` and
 `hardModel`. No model outside `pool` may be referenced by `models`, `kinds`,
 `fallback` or `direct`. The pool is cheap/free opencode-go first:
-`hy4-flash-free` (free) serves `question`, `small_change`, ordinary
-`large_context`, `fallback` and `direct`; `beam-free` and `longcat-2.5-free` are
-free light alternatives. `deepseek-v4.1-flash` serves `feature`, `frontend`,
+`hy4-flash` (the listed successor of the retired `hy4-flash-free`, $0.07/$0.28)
+serves `question`, `small_change`, ordinary `large_context`, `fallback` and
+`direct`; `beam-contributor`, `beam-free` and `longcat-2.5-free` are the free
+light alternatives. `deepseek-v4.1-flash` serves `feature`, `frontend`,
 `debugging` and `architecture`, with `mimo-v2.6-pro` as their hardModel;
 `muse-spark-1.3-contributor` serves ordinary `writing`, with
 `deepseek-v4.1-flash` as its hardModel.
+
+**A model can leave the plan without leaving `--list-models`.** OpenCode Go
+retired `hy4-flash-free` and `kimi-k2.7-code`; both still appear in
+`pi-bolt --list-models opencode-go` because pi's own built-in `opencode-go`
+catalog keeps them, while calling one fails with `400 … isn't included in
+OpenCode Go`. So `--list-models` is not evidence of inclusion and no
+`models.json` edit removes them — probe with
+`pi-bolt --mode json --no-session --model opencode-go/<id> -p 'say OK'` and grep
+for `isn't included`. Do that probe whenever a routed model starts failing, and
+before trusting the pool after a gateway catalog change.
 
 `pi-auto-router` policy times use the Pi process's local clock. The earlier
 `extensions/auto-router-utc.ts` package entry sets `TZ=UTC` before the router

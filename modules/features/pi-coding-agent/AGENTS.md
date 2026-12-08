@@ -47,6 +47,15 @@ second runtime over the same tree; nothing Pi-specific is duplicated there.
   LiteLLM path, which leaves for `api.openai.com` and reports a misleading
   `Incorrect API key`; without it the manifest's `--openai-api-url` forwards to
   `https://opencode.ai/inference/go/openai/v1`.
+- **`repair`'s shell tools belong in the unit `PATH`.** It greps and seds
+  `pyvenv.cfg` / `uv-receipt.toml`, and `grep`/`sed` are separate nixpkgs from
+  coreutils; systemd's compiled-in PATH has neither. A missing one makes
+  `ExecStartPre` exit 127, the unit flaps (`Restart=always`), and the port goes
+  to Tersio's on-demand proxy — which exports the manifest's
+  `base_env.HEADROOM_BACKEND=openai` and reproduces the bogus
+  `Incorrect API key` above. So the unit's `PATH` names `gnugrep` and `gnused`
+  deliberately, and a flapping unit is diagnosed by reading
+  `journalctl --user -u headroom-proxy` before touching the manifest.
 - **The manifest stays the source of truth for proxy flags.**
   `~/.headroom/deploy/pi-8788/manifest.json` supplies `proxy_args` (and
   `base_env.OPENAI_TARGET_API_URL` as a fallback); the unit strips `--host` /

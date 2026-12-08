@@ -23,6 +23,14 @@
       "args": [
         "mcp"
       ]
+    },
+    "rea": {
+      "type": "stdio",
+      "command": "/run/current-system/sw/bin/node",
+      "args": [
+        "/home/davr/.npm/_npx/af752b90495482d7/node_modules/.bin/rea",
+        "mcp"
+      ]
     }
   }
 }

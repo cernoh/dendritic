@@ -55,6 +55,14 @@ The login shell itself is not this feature's: it is set in
   `config.fish` are a local copy of `modules/features/scheme`, because the
   terminal follows the Dux shell's wallpaper-derived palette at runtime. A
   scheme edit means editing `config.fish` too.
+- **Outside-repo credentials are sourced, never stored.** `config.fish` loads
+  `~/.config/environment.d/opencode-clef-guard.conf` when present and mirrors
+  the variable names into the systemd user manager (`systemctl --user
+  import-environment`), so shells and the OpenCode background service inherit
+  the Cloudflare credentials automatically. The values live only in that
+  0600 file outside this checkout; this tree carries only the sourcing logic
+  and must never gain a secret value — the git/jj root is this repo, so
+  anything written here can be committed and pushed.
 
 ## Work Guidance
 

@@ -179,6 +179,8 @@ relevant child AGENTS.md
       `modules/features/AGENTS.md`)
     - `modules/features/omp/` — Oh My Pi overlay, HM wrapping, managed-skills,
       agent definitions, plugins, `~/.omp` → `modules/features/omp/AGENTS.md`
+    - `modules/features/opencode/` — OpenCode config tree, Clef Guard on
+      `clef-flash` over all destructive actions → `modules/features/opencode/AGENTS.md`
     - `modules/features/pi-coding-agent/` — the `headroom-proxy` user unit on
       loopback 8788 (uv-tool interpreter repair), Pi extension set pins, the
       PATH `pi` shim, the pre-installed CodeGraph runtime Tersio would
@@ -195,6 +197,10 @@ relevant child AGENTS.md
     - `modules/features/wayfinder-dashboard/` — mobile Wayfinder queue, project
       spaces, Herdr/Pi launches, per-ticket terminal →
       `modules/features/wayfinder-dashboard/AGENTS.md`
+    - `modules/features/wfhelper/` — pinned Warframe companion AppImage,
+      `appimageTools.extract` + `wrapAppImage` packaging, and the host-wide
+      ptrace sysctl its in-game features need →
+      `modules/features/wfhelper/AGENTS.md`
   - `modules/hosts/` — host presets (`NIXPC` x86_64, `ASAHI` aarch64,
     `hardwareFromMachine` gate) → `modules/hosts/AGENTS.md`
   - `modules/system/` — cross-host system modules (core, home-manager, network,

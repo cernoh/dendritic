@@ -4,5 +4,7 @@
     "editor",
     "sidebar",
     "tool-cards"
-  ]
+  ],
+  "density": "comfortable",
+  "progress": "dna-helix"
 }

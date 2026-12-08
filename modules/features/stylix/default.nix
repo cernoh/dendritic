@@ -44,6 +44,17 @@ let
 
     # Takes the base16 attrset directly. stylix strips the leading '#'.
     base16Scheme = self.scheme.base16;
+
+    # The pinned stylix (rev 3482216) hard-codes `release = "26.11"` in its
+    # release.nix, while this flake tracks nixos-unstable (currently 27.05) and
+    # home-manager main. Stylix warns from both its NixOS half (release !=
+    # config.system.nixos.release) and its HM half (release !=
+    # config.home.version.release). Since stylix follows our nixpkgs, every
+    # package it touches is from the same eval as the rest of the system, so the
+    # release-number lag is benign — not the mixed-package-set case the check
+    # is warning about. This is the "accept the risk" switch the warning itself
+    # recommends; set it in `base` so it lands on both halves.
+    enableReleaseChecks = false;
   };
 in
 {

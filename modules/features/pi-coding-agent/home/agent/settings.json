@@ -35,7 +35,7 @@
     "npm:openwiki",
     "git:github.com/lucasamonrc/pi-auto-router"
   ],
-  "lastChangelogVersion": "1.5.2",
+  "lastChangelogVersion": "1.7.0",
   "pi-computer-use": {
     "mode": "path",
     "binaryPath": "${HOME}/.local/share/cua-driver/cua-driver"
@@ -64,15 +64,15 @@
     "{\"source\":\"npm:pi-freeflow\",\"scope\":\"user\"}": "1.45.0",
     "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
     "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
-    "{\"source\":\"npm:pi-agent-browser-native\",\"scope\":\"user\"}": "0.9.47",
+    "{\"source\":\"npm:pi-agent-browser-native\",\"scope\":\"user\"}": "0.9.60",
     "{\"source\":\"npm:@andrewjacop/pi-herdr\",\"scope\":\"user\"}": "0.6.0",
     "{\"source\":\"npm:pi-sessions\",\"scope\":\"user\"}": "0.24.0",
-    "{\"source\":\"npm:pi-commandcode-provider\",\"scope\":\"user\"}": "0.8.8",
+    "{\"source\":\"npm:pi-commandcode-provider\",\"scope\":\"user\"}": "0.8.9",
     "{\"source\":\"npm:pi-lazy-loader\",\"scope\":\"user\"}": "0.1.0",
     "{\"source\":\"npm:@valdo766hi/pi-lazy-skill-tool\",\"scope\":\"user\"}": "0.3.1",
     "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.9.0",
     "{\"source\":\"npm:pi-auto-router\",\"scope\":\"user\"}": "0.3.1",
-    "{\"source\":\"npm:pi-slate\",\"scope\":\"user\"}": "0.4.2",
+    "{\"source\":\"npm:pi-slate\",\"scope\":\"user\"}": "0.4.3",
     "{\"source\":\"npm:@bismawy/pi-decision-eye\",\"scope\":\"user\"}": "0.1.1"
   },
   "extensions": [

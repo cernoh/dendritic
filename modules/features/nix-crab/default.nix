@@ -15,6 +15,10 @@
 #   steam.protontricks         `features/steam`: nix-crab owns Steam now (a
 #   + protonup-qt              package option can only have ONE owner, and the
 #                              injection override is nix-crab's).
+#   steam.gamescopeSession     a `steam` wayland session from the display
+#                              manager: gamescope launches Steam in tenfoot
+#                              mode; upstream forwards this knob verbatim to
+#                              `programs.steam.gamescopeSession`.
 #   tools.enable               nix-crab-update on PATH. `nix-crab-status` needs
 #                              no switch of its own — it installs with the
 #                              first enabled feature.
@@ -53,6 +57,10 @@
             steam = {
               extraCompatPackages = [ pkgs.proton-ge-bin ];
               protontricks.enable = true;
+              # Forwarded verbatim to programs.steam.gamescopeSession by
+              # upstream's freeform passthrough: adds the `steam` wayland
+              # session and enables gamescope (mkDefault) on NIXPC.
+              gamescopeSession.enable = true;
             };
           };
 
