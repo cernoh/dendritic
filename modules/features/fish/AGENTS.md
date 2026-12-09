@@ -63,6 +63,7 @@ The login shell itself is not this feature's: it is set in
   0600 file outside this checkout; this tree carries only the sourcing logic
   and must never gain a secret value — the git/jj root is this repo, so
   anything written here can be committed and pushed.
+- **Pane shells backfill the display variables.** A herdr pane inherits the daemon's environment, snapshotted at login before the compositor imported `DISPLAY`/`WAYLAND_DISPLAY` into the user manager (the daemon is deliberately `default.target` so SSH-only sessions keep it — see the header of `features/herdr/default.nix`), so pane shells have neither and GUI apps launched there fail (steam: "check your DISPLAY environment variable"). `config.fish` therefore imports both from `systemctl --user show-environment` when unset or empty; compositor- and shell-spawned terminals already carry them and skip the call. Giving the daemon the vars instead would mean restarting it after login — killing every live pane to cure shells that have not opened yet.
 
 ## Work Guidance
 

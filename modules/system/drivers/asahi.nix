@@ -1,4 +1,4 @@
-# Apple Silicon platform support via tpwrules/nixos-apple-silicon:
+# Apple Silicon platform support via nix-community/nixos-apple-silicon:
 # Asahi kernel + m1n1/U-Boot boot chain, SMC/NVMe initrd modules, schedutil,
 # peripheral firmware extraction from the ESP.
 #

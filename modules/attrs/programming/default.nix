@@ -21,6 +21,9 @@
         # this host share. Ships the binary only — `funes add pi` is a
         # one-time interactive step, see features/funes/AGENTS.md.
         funes
+        # rom is the output monitor for Nix builds, from the tagged
+        # nixpkgs release plus upstream's shell-completion install.
+        rom
       ];
     in
     {

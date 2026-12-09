@@ -1,0 +1,97 @@
+{
+  "$schema": "https://unpkg.com/oh-my-opencode-slim@3.0.9/oh-my-opencode-slim.schema.json",
+  "preset": "free",
+  "disabled_agents": [],
+  "autoUpdate": false,
+  "multiplexer": {
+    "type": "herdr",
+    "layout": "main-vertical",
+    "main_pane_size": 60,
+    "equalize_panes": true
+  },
+  "presets": {
+    "gateway": {
+      "orchestrator": {
+        "model": "cloudflare-ai-gateway/openai/gpt-6.1-sol",
+        "variant": "medium",
+        "skills": ["*"]
+      },
+      "oracle": {
+        "model": "cloudflare-ai-gateway/openai/gpt-6.1-sol",
+        "variant": "high",
+        "skills": ["simplify"]
+      },
+      "explorer": {
+        "model": "cloudflare-ai-gateway/openai/gpt-6-luna",
+        "variant": "low",
+        "skills": []
+      },
+      "designer": {
+        "model": "cloudflare-ai-gateway/openai/gpt-6-luna",
+        "variant": "medium",
+        "skills": []
+      },
+      "fixer": {
+        "model": "cloudflare-ai-gateway/openai/gpt-6.1-sol",
+        "variant": "low",
+        "skills": []
+      },
+      "observer": {
+        "model": "cloudflare-ai-gateway/google/gemini-2.5-flash",
+        "skills": []
+      }
+    },
+    "opencode-go": {
+      "orchestrator": {
+        "model": "opencode-go/minimax-m3",
+        "variant": "thinking",
+        "skills": ["*"]
+      },
+      "oracle": {
+        "model": "opencode-go/qwen3.8-max",
+        "variant": "xhigh",
+        "skills": ["simplify"]
+      },
+      "explorer": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "variant": "high",
+        "skills": []
+      },
+      "designer": {
+        "model": "opencode-go/kimi-k3",
+        "skills": []
+      },
+      "fixer": {
+        "model": "opencode-go/deepseek-v4.1-flash",
+        "variant": "high",
+        "skills": []
+      },
+      "observer": {
+        "model": "opencode-go/mimo-v2.6-pro",
+        "skills": []
+      }
+    },
+    "free": {
+      "orchestrator": {
+        "model": "opencode-go/muse-ember-1.1-free",
+        "variant": "max"
+      },
+      "explorer": {
+        "model": "opencode-go/muse-ember-1.1-free",
+        "variant": "max"
+      },
+      "fixer": {
+        "model": "opencode-go/muse-ember-1.1-free",
+        "variant": "max"
+      },
+      "council": {
+        "model": "opencode-go/muse-ember-1.1-free",
+        "variant": "max"
+      },
+      "oracle": {
+        "model": "opencode-go/muse-ember-1.1-free",
+        "variant": "max"
+      }
+    }
+  }
+}

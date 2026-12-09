@@ -43,7 +43,10 @@
                 # come from the input's own eval-system nixpkgs and break aarch64 hosts
                 # evaluated from any other machine (issue #16).
                 asahi = {
-                        url = "github:tpwrules/nixos-apple-silicon";
+                        # Canonical home is nix-community/nixos-apple-silicon (the
+                        # guide's repo); tpwrules/… is its pre-transfer name and
+                        # only resolves via GitHub's 301 redirect to the same rev.
+                        url = "github:nix-community/nixos-apple-silicon";
                         inputs.nixpkgs.follows = "nixpkgs";
                 };
                 # Must NOT follow nixpkgs (issue #179): upstream builds the shell and the

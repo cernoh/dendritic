@@ -31,12 +31,18 @@
 # PATH, so an agent binary (`pi`, `claude`, …) that should report a version
 # has to be listed here — add one only when that is actually wanted.
 #
-# Why `default.target` and not `graphical-session.target`: this user manager
-# already has the session imported (`systemctl --user show-environment` shows
-# WAYLAND_DISPLAY, DBUS_SESSION_BUS_ADDRESS, XDG_CURRENT_DESKTOP), so panes get
-# a working Wayland and D-Bus environment without binding the daemon to the
-# desktop session — which keeps it reachable from an SSH-only session too.
-# The session env reaches panes through here either way.
+# Why `default.target` and not `graphical-session.target`: it keeps the daemon
+# reachable from an SSH-only session, where no graphical target ever starts.
+# The cost is env timing, and it is real: systemd snapshots this daemon's
+# environment when it starts — at login, before the compositor exists — so
+# DISPLAY/WAYLAND_DISPLAY, which mango's autostart imports into the user
+# manager only once the greeter session is up, are NOT in it, however right
+# `systemctl --user show-environment` looks afterwards. Panes inherit D-Bus
+# but no display, and GUI apps launched from a pane fail ("check your DISPLAY
+# environment variable" from steam.sh). The repair lives at the pane shell,
+# not here: fish backfills DISPLAY/WAYLAND_DISPLAY from the manager env when
+# unset (features/fish config.fish), covering every pane shell without
+# restarting a daemon that owns live panes.
 #
 # Two facts about the daemon's lifecycle shape this unit:
 #   - A second `herdr server` exits 1 with "herdr server is already running"

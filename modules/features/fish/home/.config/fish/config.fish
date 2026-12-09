@@ -64,6 +64,27 @@ status is-interactive; and begin
     set -gx MANPAGER "nvim +Man!"
     set -gx PATH $HOME/.local/bin $PATH
 
+    # Backfill DISPLAY / WAYLAND_DISPLAY from the systemd user manager when
+    # unset or empty. Herdr panes inherit the daemon's environment, which
+    # systemd snapshots when the daemon starts at login (default.target) —
+    # before the compositor exists and mango's autostart imports the display
+    # vars into the manager — so pane shells have neither and GUI apps
+    # launched there cannot open (steam.sh: "check your DISPLAY environment
+    # variable"). Compositor- and shell-spawned terminals already carry both
+    # vars and skip the call. See features/herdr/default.nix.
+    if test -z "$DISPLAY"; or test -z "$WAYLAND_DISPLAY"
+        if type -q systemctl
+            for line in (systemctl --user show-environment 2>/dev/null)
+                switch $line
+                    case 'DISPLAY=*'
+                        test -z "$DISPLAY"; and set -gx DISPLAY (string replace 'DISPLAY=' '' $line)
+                    case 'WAYLAND_DISPLAY=*'
+                        test -z "$WAYLAND_DISPLAY"; and set -gx WAYLAND_DISPLAY (string replace 'WAYLAND_DISPLAY=' '' $line)
+                end
+            end
+        end
+    end
+
     # Better history configuration
     set -gx HISTSIZE 10000
     set -gx HISTFILESIZE 10000

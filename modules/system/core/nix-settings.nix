@@ -15,7 +15,7 @@ let
     "https://nix-community.cachix.org"
     "https://noctalia.cachix.org"
     # ASAHI: nixos-apple-silicon.cachix.org covers most of the flake's
-    # packages, but NOT the bootchain — upstream tpwrules/nixos-apple-silicon
+    # packages, but NOT the bootchain — upstream nix-community/nixos-apple-silicon
     # publishes no cache for linux-asahi/uboot-asahi/m1n1 (per their
     # docs/binary-cache.md the runners can't build the kernel; a
     # nixos-hardware Hydra migration is pending). A dry-run of
@@ -116,6 +116,10 @@ in
       programs.nh = {
         enable = true;
         clean.enable = true;
+        # Weekly `nh clean all` (Monday 00:00). This is nixpkgs' default,
+        # named explicitly so an upstream default change cannot silently
+        # unschedule this host's only GC (nix.gc.automatic stays off).
+        clean.dates = "weekly";
         # Retention, not speed, but it buys speed: a nixpkgs bump that goes
         # bad can only be rolled back to a path still in the store, and
         # anything collected here is recompiled from source on the way back.

@@ -29,5 +29,6 @@
   },
   "scroll": {
     "acceleration": true
-  }
+  },
+  "plugins": ["./herdr-opencode"]
 }

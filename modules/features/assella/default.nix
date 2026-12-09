@@ -1,32 +1,40 @@
-{ self, inputs, moduleWithSystem, ... }:
+# assella feature — ASSella (niwia) via ASSella-nix, bumped by overlay.
+#
+# ASSella-nix pins niwia v3.1.1; `_assella.overlay.nix` overrides its source
+# to the current niwia tag (v3.3.0beta2) and adds the runtime deps upstream's
+# propagatedBuildInputs omits. Its header carries the target rationale, the
+# dep derivation, and the bump recipe — read it before touching either file.
+# Delete the overlay and resolve `inputs.assella` directly once ASSella-nix
+# pins a release at or past the target.
+{ inputs, moduleWithSystem, ... }:
+let
+  assellaOverlay = import ./_assella.overlay.nix { inherit inputs; };
+in
 {
+  # Overlay: expose the bumped package as `pkgs.assella` for anyone who wants
+  # the overlay rather than the module. The NixOS module below resolves the
+  # same overlay against its own pkgs instead of requiring hosts to list it
+  # in `nixpkgs.overlays` — the funes/pi-bolt pattern.
+  flake.overlays.assella = assellaOverlay;
+
   flake.nixosModules.assella = moduleWithSystem (
     { pkgs, ... }:
-    let
-      # ASSella-nix's `propagatedBuildInputs` is not ASSella's dependency set:
-      # the app's own `requirements.txt` names more, and every gap only shows up
-      # at runtime as `ModuleNotFoundError` (pyyaml first, `rich` next — the
-      # latter is imported at module level by `managers/cli_manager.py`, so the
-      # app died on startup, not on the CLI path). This is the rest of that lock
-      # file; `steam-py` already propagates cachetools, protobuf, requests,
-      # urllib3, vdf and pycryptodomex, and PIL/numpy/urwid/just-playback are
-      # upstream's dropped extras, so none of those belong here.
-      runtimeDeps = with pkgs.python3Packages; [
-        capstone # deps/steamless.py
-        curl-cffi # core/at0m.py, utils/plugin_manager.py (import-guarded)
-        pycryptodome # deps/steamless.py imports `Crypto`
-        pysocks # `socks5h://` proxies in utils/isp_bypass.py need it
-        pyyaml # utils/yaml/*
-        rich # ui/text_menus.py, imported at module level
-        wsproto # steam.client websocket support
-      ];
-    in
     {
-      environment.systemPackages = [
-        (inputs.assella.packages.${pkgs.system}.assella.overrideAttrs (old: {
-          propagatedBuildInputs = (old.propagatedBuildInputs or [ ]) ++ runtimeDeps;
-        }))
-      ];
+      environment.systemPackages = [ (pkgs.extend assellaOverlay).assella ];
     }
   );
+
+  perSystem =
+    { pkgs, ... }:
+    let
+      assellaPkg = (pkgs.extend assellaOverlay).assella;
+    in
+    {
+      packages.assella = assellaPkg;
+
+      apps.assella = {
+        type = "app";
+        program = "${assellaPkg}/bin/assella";
+      };
+    };
 }
