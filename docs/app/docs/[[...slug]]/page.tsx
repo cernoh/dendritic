@@ -1,5 +1,12 @@
 import { source } from '@/lib/source';
-import { DocsBody, DocsDescription, DocsPage, DocsTitle } from 'fumadocs-ui/layouts/docs/page';
+import {
+  DocsBody,
+  DocsDescription,
+  DocsPage,
+  DocsTitle,
+  MarkdownCopyButton,
+  ViewOptionsPopover,
+} from 'fumadocs-ui/layouts/docs/page';
 import { notFound } from 'next/navigation';
 import { getMDXComponents } from '@/components/mdx';
 import type { Metadata } from 'next';
@@ -12,10 +19,21 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
 
   const { body: MDX, toc } = await page.data.load();
 
+  // Per-page Markdown for agents (served under /llms.mdx/ in the static
+  // export); NEXT_BASE_PATH prefixes it on the GitHub Pages project site.
+  const markdownUrl = `${process.env.NEXT_BASE_PATH ?? ''}/llms.mdx${page.url.replace(/\/$/, '')}.md`;
+
   return (
     <DocsPage toc={toc} full={page.data.full}>
       <DocsTitle>{page.data.title}</DocsTitle>
       <DocsDescription>{page.data.description}</DocsDescription>
+      <div className="flex flex-row gap-2 items-center border-b pt-2 pb-6">
+        <MarkdownCopyButton markdownUrl={markdownUrl} />
+        <ViewOptionsPopover
+          markdownUrl={markdownUrl}
+          githubUrl={`https://github.com/cernoh/dendritic/blob/main/docs/content/docs/${encodeURI(page.path)}`}
+        />
+      </div>
       <DocsBody>
         <MDX
           components={getMDXComponents({

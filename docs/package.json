@@ -3,6 +3,8 @@
   "version": "0.0.1",
   "private": true,
   "scripts": {
+    "predev": "node scripts/generate-agents-pages.mjs",
+    "prebuild": "node scripts/generate-agents-pages.mjs",
     "build": "next build",
     "dev": "next dev",
     "start": "serve out",

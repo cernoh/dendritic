@@ -3,6 +3,9 @@
 
 # generated content
 .source
+# module pages generated from modules/**/AGENTS.md by
+# scripts/generate-agents-pages.mjs (runs on dev/build)
+/content/docs/modules/
 
 # test & build
 /coverage
