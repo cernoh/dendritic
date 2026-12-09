@@ -160,6 +160,10 @@ relevant child AGENTS.md
     - `modules/features/computer-use/` — wlroots capture/injection tools,
       patched `cua-driver`, AT-SPI2 a11y bus →
       `modules/features/computer-use/AGENTS.md`
+    - `modules/features/determinate/` — Determinate Nix as the system Nix on
+      both hosts (via `core`): `nix.package` owner, no-`nixpkgs`-follow
+      input, dual-homed install cache, nixd-managed `nix.conf` →
+      `modules/features/determinate/AGENTS.md`
     - `modules/features/fish/` — the interactive shell: plugins, the `mkForce`'d
       out-of-store `config.fish`, and the binaries it runs (its own `direnv`;
       startup hooks resolve by name, never by store path) →

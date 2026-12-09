@@ -8,6 +8,7 @@
         nixConfig = {
                 substituters = [
                         "https://cache.nixos.org"
+                        "https://install.determinate.systems"
                         "https://nix-community.cachix.org"
                         "https://noctalia.cachix.org"
                         "https://nixos-apple-silicon.cachix.org"
@@ -17,6 +18,7 @@
                 ];
                 trusted-public-keys = [
                         "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+                        "cache.flakehub.com-3:hJuILl5sVK4iKm86JzgdXW12Y2Hwd5G07qKtHTOcDCM="
                         "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
                         "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
                         "nixos-apple-silicon.cachix.org-1:8psDu5SA5dAD7qA0zMy5UT292TxeEPzIz8VVEr2Js20="
@@ -153,6 +155,16 @@
                 assella = {
                         url = "github:UltimatePlayer97/ASSella-nix";
                         inputs.nixpkgs.follows = "nixpkgs";
+                };
+                # Determinate Nix (modules/features/determinate): the system
+                # Nix implementation on both hosts. Must NOT follow nixpkgs —
+                # upstream builds Determinate Nix and determinate-nixd against
+                # its own locked nixpkgs-weekly and publishes them to
+                # install.determinate.systems (the cache in nixConfig above;
+                # upstream's README warns a follow causes cache misses). Only
+                # its nixosModules.default is consumed.
+                determinate = {
+                        url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
                 };
         };
         outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);

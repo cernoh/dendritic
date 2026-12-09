@@ -27,6 +27,19 @@ sudo nixos-rebuild switch --impure --flake ~/.config/dendritic#ASAHI
 Evaluated anywhere else, hosts fall back to a placeholder root filesystem —
 evaluation still succeeds, deploys only happen from the machine itself.
 
+First switch to Determinate Nix on a host still running upstream Nix (once
+per host): upstream's install flags add its cache explicitly — the cache is
+also persisted in this flake's substituter lists, but a root rebuild may not
+accept the flake's `nixConfig`, so pass them anyway. Later switches need no
+flags.
+
+```sh
+sudo nixos-rebuild switch --impure \
+  --option extra-substituters https://install.determinate.systems \
+  --option extra-trusted-public-keys cache.flakehub.com-3:hJuILl5sVK4iKm86JzgdXW12Y2Hwd5G07qKtHTOcDCM= \
+  --flake ~/.config/dendritic#<HOST>
+```
+
 The `fish` feature adds `nom-switch`, which runs the same command through
 [nix-output-monitor](https://github.com/maralorn/nix-output-monitor) so a long
 build renders as a tree of derivations:
@@ -48,6 +61,7 @@ export `flake.homeManagerModules.<name>`; host presets and the HM glue wire them
 | `assella` | **NIXPC only**, through the `gaming` bundle. [niwia/ASSella](https://github.com/niwia/ASSella) (an ACCELA fork) from the [ASSella-nix](https://github.com/UltimatePlayer97/ASSella-nix) flake input, with `propagatedBuildInputs` extended from the app's own `requirements.txt` — upstream's list lags it, and each missing module was a `ModuleNotFoundError` at launch (`rich` on the GUI startup path) |
 | `computer-use` | Wayland desktop-control toolchain: `grim`, `slurp`, `wtype`, `wlrctl`, `wlr-randr`, `wayland-utils`. Enabled by the `desktop` bundle |
 | `dcalendar` | Dux calendar ([dux-calendar](https://github.com/duxlabs-dev/dux-calendar)) as `programs.dank-calendar` on the home-manager half; upstream also has a NixOS half that defines the same `dcal.service`, so only one may be imported. Lives in `features/dux/` (`calendar.nix`) |
+| `determinate` | [Determinate Nix](https://determinate.systems/nix/) as the system Nix implementation on both hosts: upstream's one NixOS module imported whole through `core`, owning `nix.package` and the nix-daemon (`determinate-nixd`), with its install cache persisted in the dual-homed substituter lists. The input must not follow `nixpkgs` (upstream publishes its builds against its own locked nixpkgs-weekly), and the generated `nix.conf` lands at `nix/nix.custom.conf` under the nixd-managed main file |
 | `dms` | Dux Modular Shell ([dux-shell](https://github.com/duxlabs-dev/dux-shell)), the maintained DMS fork: bar, panels, launcher, lock screen, dynamic wallpaper theming via matugen, as `programs.dank-material-shell`. NixOS half wires the system services its widgets need (UPower, geoclue2, power-profiles-daemon, polkit); the home-manager half owns `dms.service` and the shell's feature flags. Lives in `features/dux/` (`shell.nix`) |
 | `dms-greeter` | greetd login UI matching the Dux shell ([dux-greeter](https://github.com/duxlabs-dev/dux-greeter)) as `programs.dms-greeter`, run on MangoWM; NixOS half only, since a greeter runs before any user session. Lives in `features/dux/` (`greeter.nix`) |
 | `dsearch` | Indexed filesystem search daemon behind the shell's search panel ([dux-search](https://github.com/duxlabs-dev/dux-search)) as `programs.dsearch`; home-manager only — upstream publishes no NixOS module. Lives in `features/dux/` (`search.nix`) |
@@ -176,6 +190,14 @@ hosts, and a weekly flake-lock bump.
   the shell runs against. Names matter too: upstream's options are
   `programs.dank-material-shell`, `programs.dms-greeter`, `programs.dsearch` and
   `programs.dank-calendar`, none of which match this repo's feature names.
+- **The `determinate` input must not follow nixpkgs**: upstream builds
+  Determinate Nix and `determinate-nixd` against its own locked
+  nixpkgs-weekly and publishes them to `install.determinate.systems` (in both
+  substituter lists, with the `cache.flakehub.com-3` key); a follow changes
+  the store paths and every build becomes a local Nix compile. Only its
+  `nixosModules.default` is consumed (by `features/determinate`, imported by
+  `core`), and the generated `nix.conf` is retargeted to `nix.custom.conf`
+  under the nixd-managed main file — see `modules/features/determinate/AGENTS.md`.
 - **Noctalia inputs must not follow nixpkgs** (#179): upstream builds the shell
   and the greeter against its own locked nixpkgs and publishes them to
   `noctalia.cachix.org`. A follow changes every store path, so Nix substitutes
