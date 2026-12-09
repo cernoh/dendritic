@@ -29,6 +29,19 @@ https://cernoh.github.io/dendritic/
   inside table code spans) — a build error like `x is not defined` on a
   module page means a new construct escaped that handling; fix the script,
   not the generated page.
+- **Feature `options` pages are generated from the feature's Nix files.**
+  `npm run generate` additionally runs `scripts/generate-options-pages.mjs`,
+  which statically parses every `*.nix` under `modules/features/<name>/`
+  (outside `home/`) for declarations under `options.<path>` — dotted or
+  nested attrsets, `lib.mkOption { type; default; description; }`,
+  `lib.mkEnableOption "..."` — and writes
+  `content/docs/modules/features/<name>/options.mdx` listing each option's
+  path, type, default (or `defaultText`), and description. Feature pages
+  link to it; features declaring no options get a page saying so. The
+  parser reads source text, not evaluation: dynamically generated
+  declarations are invisible to it. Authoring rules that keep declarations
+  parseable and the pages truthful are in `modules/features/AGENTS.md`
+  ("Declare tunable knobs as options").
 - **Every page is copyable as Markdown for agents.** `lib/source.ts` exports
   `docsLlms` (raw `.mdx` source, frontmatter stripped); static routes serve
   `/llms.txt` (index linking each page's `.md`), `/llms-full.txt` (every page
@@ -57,6 +70,7 @@ test -d out
 test -f out/llms.txt && test -f out/llms-full.txt
 test -f out/llms.mdx/docs/quickstart.md
 test -f out/docs/modules/features/fish/index.html
+test -f out/docs/modules/features/mango/options/index.html
 ```
 
 ## Child DOX Index
