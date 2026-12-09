@@ -5,8 +5,7 @@ Put pinned OpenWiki's standalone CLI (`openwiki`) on PATH on NIXPC, built from t
 tarball with a vendored production lockfile. Imported by `modules/hosts/NIXPC/default.nix` only —
 import IS enabling. This feature is the CLI surface only; the Pi extension that generates and reads
 this repo's `openwiki/` wiki inside pi sessions stays owned by
-`features/pi-coding-agent` (its `home/agent/AGENTS.md` openwiki bullets). OpenCode's MCP server
-consumes this CLI by name from the system PATH; `features/opencode` owns that wiring.
+`features/pi-coding-agent` (its `home/agent/AGENTS.md` openwiki bullets).
 
 ## Ownership
 - `default.nix` — overlay (`pkgs.openwiki`), NixOS module (`environment.systemPackages`), per-system
@@ -19,12 +18,9 @@ consumes this CLI by name from the system PATH; `features/opencode` owns that wi
 
 ## Local Contracts
 - **One upstream version, all pins bump together.** `_openwiki.pkg.nix`'s `pinnedVersion`
-  (0.9.0), the `^0.9.0` range in `pi-coding-agent/home/agent/npm/package.json`, the verbatim
-  skill copy in `features/opencode/home/skills/openwiki/SKILL.md`, and `openwiki@0.9.0` in
-  `.github/workflows/openwiki-pages.yml` + `.github/workflows/openwiki-update.yml` must bump
-  together — the CLI and the Pi extension generate/read the same wiki files, and OpenCode's
-  MCP/skill and CI consume the same version. The bump recipe (tarball hash, lockfile
-  regeneration, FOD hash) is in `_openwiki.pkg.nix`'s header.
+  (0.9.0) and the `^0.9.0` range in `pi-coding-agent/home/agent/npm/package.json` must bump
+  together — the CLI and the Pi extension are the same upstream version. The bump recipe
+  (tarball hash, lockfile regeneration, FOD hash) is in `_openwiki.pkg.nix`'s header.
 - **The tarball carries no lockfile, so the lock is vendored, not fetched.** Upstream develops
   against `pnpm-lock.yaml` and publishes a built `dist/`; `npm ci` runs against the vendored
   production lock (`--omit=dev`), never a resolve-at-build-time install. Do not "simplify" this
@@ -42,11 +38,10 @@ consumes this CLI by name from the system PATH; `features/opencode` owns that wi
 - **`openwiki --init` is never run by the flake.** The standalone provider wizard is interactive
   and writes `~/.openwiki`; activation must not run it (funes' no-auto-`add` rule, same reason).
   Pi host mode needs no provider config at all — see the pi-coding-agent bullets.
-- **Generated wiki output is not this feature's to manage.** `openwiki/` and `.openwikiignore`
-  at the repo root are described in the root `AGENTS.md` (OpenWiki section) and the pi tree;
-  this feature ships only the binary that can regenerate them. The Pages visualizer export is
-  generated output too, but it is NOT committed — `.github/workflows/openwiki-pages.yml`
-  regenerates it in CI from `openwiki/` and publishes it at `/openwiki-visualizer/`.
+- **Generated wiki output is not this feature's to manage.** `openwiki/` is no longer
+  committed; `docs/` (Fumadocs) is the published documentation. This feature ships only the
+  binary; `.openwikiignore` at the repo root stays as the Pi generation read boundary
+  (described in the root `AGENTS.md` Documentation section and the pi tree).
 
 ## Work Guidance
 - Bump: follow `_openwiki.pkg.nix`'s header — new tarball hash, regenerate the vendored pair

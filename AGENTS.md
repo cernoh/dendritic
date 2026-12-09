@@ -214,40 +214,19 @@ relevant child AGENTS.md
       per-host coverage matrix (why each upstream profile is applied or
       rejected) → `modules/system/hardware-profiles/AGENTS.md`
 - `.github/` — CI, STE prose lint, workflows, templates → `.github/AGENTS.md`
+- `docs/` — Fumadocs documentation site (`docs/content/docs`), Next.js static
+  export published to GitHub Pages by `.github/workflows/docs.yml` →
+  `docs/AGENTS.md`
 
 > Nearest AGENTS.md controls local detail; parent docs supply repo-wide rules.
 > Walk root → target, reading every AGENTS.md on the path.
 
-<!-- OPENWIKI:START -->
+## Documentation
 
-## OpenWiki
-
-This repository has a generated `openwiki/` evidence index. It is optional just-in-time context, not required startup reading.
-
-- Do not enumerate, preload, or search wikis at task start. Use retrieval when the user asks for it, when unfamiliar architecture or dependency behavior materially affects the task, or when source inspection leaves an important uncertainty. Stop once the question is grounded.
-- When those conditions apply and OpenWiki retrieval tools are available, use `openwiki_search` for just-in-time context and `openwiki_read` for the relevant complete sections. If search returns `workspace_required`, ask which listed workspace to use and retry with its ID.
-- Use `openwiki_list_workspaces` or `openwiki_list_wikis` when workspace membership itself needs to be discovered.
-- If the retrieval tools are unavailable, read `openwiki/quickstart.md` and follow its links to the relevant pages.
-- Treat source code and tests as authoritative. A brief's unknowns and review items are verification gaps, not automatic requirements.
-- Prefer the narrowest quiet validation that proves the changed behavior. Preserve complete failure output.
-
-Use the repository's documented maintenance process to refresh generated pages after source changes. Check its configuration and completed runs before relying on automatic updates. Do not hand-edit generated OpenWiki pages unless explicitly asked; prefer updating source code/docs and letting OpenWiki regenerate.
-
-<!-- OPENWIKI:END -->
-
-The block above is OpenWiki-managed. OpenWiki rewrites only the text inside its
-own `OPENWIKI:START` / `OPENWIKI:END` marker comments, so every DOX edit stays
-outside that region and the two systems never fight over the same lines.
-`openwiki/` is generated output — pages, `.claims/` sidecars, `.run.json`,
-`.last-update.json` — and is never hand-edited. `.openwikiignore` at the repo
-root is the generation read boundary: this checkout doubles as `~/.pi/agent`, so
-it excludes provider credentials, session transcripts, caches and the vendored
-`node_modules` tree. Regeneration runs in Pi host mode through the `openwiki`
-package's lifecycle tools; retrieval is available in pi or OpenCode sessions
-(OpenCode via the MCP server + skill in `features/opencode`, consuming the CLI
-by name); the pin, the native-dependency gotcha and the ignore matcher's
-anchoring rule are in
-`modules/features/pi-coding-agent/home/agent/AGENTS.md`. The GitHub Pages
-workflow (`.github/workflows/openwiki-pages.yml`) regenerates the visualizer
-from `openwiki/` in CI and publishes it at `/openwiki-visualizer/`, so no
-export is committed.
+- The published documentation source of truth is `docs/` — Fumadocs on
+  Next.js, static export, deployed to GitHub Pages by
+  `.github/workflows/docs.yml` at https://cernoh.github.io/dendritic/
+- The generated `openwiki/` tree is no longer committed.
+- Pi sessions retain the `openwiki_*` tools (`features/pi-coding-agent`) and
+  the standalone CLI stays (`features/openwiki`); `.openwikiignore` remains
+  the read boundary for any Pi generation run.

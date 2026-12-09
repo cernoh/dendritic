@@ -6,10 +6,8 @@ Owns the OpenCode CLI config tree (`home/`), exposed out-of-store at
 `~/.config/opencode` so edits are live without a rebuild, plus the
 `@mattietk/opencode-clef-guard` permission policy, the
 `oh-my-opencode-slim` multi-agent plugin (with its Herdr multiplexer
-adapter), the `opencode-tps-meter` throughput meter, and the `funes` and
-`openwiki` MCP servers (OpenWiki also ships its skill at
-`home/skills/openwiki/`) in `home/opencode.json` /
-`home/oh-my-opencode-slim.json`.
+adapter), the `opencode-tps-meter` throughput meter, and the `funes`
+MCP server in `home/opencode.json` / `home/oh-my-opencode-slim.json`.
 
 ## Ownership
 
@@ -24,10 +22,7 @@ adapter), the `opencode-tps-meter` throughput meter, and the `funes` and
 - **Clef Guard judges every destructive action on `clef-flash`.** Options in
   `home/opencode.json`: `model: "clef-flash"`, `askThreshold: 0.53`,
   `denyThreshold: 0.74`, and `actions` = `shell`, `edit`, `read`, `grep`,
-  `glob`, `webfetch`, `external_directory`, `opencode_read_mcp_resource`,
-  and OpenWiki's five mutating lifecycle tools (`openwiki_openwiki_begin`,
-  `openwiki_openwiki_submit_plan`, `openwiki_openwiki_next_page`,
-  `openwiki_openwiki_submit_page`, `openwiki_openwiki_finish`).
+  `glob`, `webfetch`, `external_directory`, and `opencode_read_mcp_resource`.
   Thresholds are calibrated to flash, whose scores compress against the big
   `clef` model (measured 2026-12-08 with the plugin's own prompt: routine
   shell ≤0.39, a normal source edit 0.47, docs fetch 0.45, while `.env`
@@ -50,13 +45,7 @@ adapter), the `opencode-tps-meter` throughput meter, and the `funes` and
   be enumerated by hand in `actions` or it bypasses Clef entirely. `funes`'
   tools (`get`, `recall`, `scan`, `sessions`, `sketch`, `status`) are all
   read-only recall verbs — verified via `tools/list`, 2026-12-08 — so no
-  `funes_*` action is listed. `openwiki` likewise leaves its four retrieval
-  tools (`openwiki_list_workspaces`, `openwiki_list_wikis`, `openwiki_search`,
-  `openwiki_read`) and the inspect-only `openwiki_inspect_page_claims`
-  unlisted, while its five mutating lifecycle tools ARE enumerated in
-  `actions` — under the double prefix `openwiki_openwiki_*`, because OpenCode
-  names MCP tools `<server>_<tool>` and the upstream tool names already carry
-  `openwiki_`.
+  `funes_*` action is listed.
 - **Credentials come from the environment, never the tracked config.**
   `CLOUDFLARE_ACCOUNT_ID` / `CLOUDFLARE_API_TOKEN` must be set in the
   environment the OpenCode background service starts from (today: the user
@@ -138,24 +127,6 @@ adapter), the `opencode-tps-meter` throughput meter, and the `funes` and
   that ever bites. After editing the entry, `opencode reload` fetches
   and loads it (verified: `loading plugin id=opencode-tps-meter@latest`
   in the log, no restart needed).
-- **OpenWiki is hand-written here, not installer-run.** Upstream's
-  `openwiki integrations install opencode` was verified broken under a clean
-  `HOME` on 2026-12-09 (EACCES writing its install receipt into its read-only
-  0555 staging dir) and writes the V1 `opencode.jsonc` shape
-  (`mcp.openwiki` + `"enabled": true`) anyway, so this tree hand-writes the
-  equivalent in the V2 `mcp.servers` shape, `funes`-style:
-  `command: ["openwiki", "mcp", "--host", "opencode"]`, no `environment` and
-  no `codemode` field. `home/skills/openwiki/SKILL.md` is a verbatim copy of
-  the pinned 0.9.0 bundle's skill (its `agents/bob.yaml`/`agents/openai.yaml`
-  are non-OpenCode host UI metadata and are omitted); bump this copy together
-  with `features/openwiki`'s `pinnedVersion` and the pi npm range (`^0.9.0`).
-  The command resolves `openwiki` by name from `features/openwiki`'s system
-  PATH, never a store path — this tree is the live out-of-store symlink. That
-  binary is NIXPC-only while this feature's HM module is imported on both
-  hosts, so on ASAHI the MCP spawn fails in isolation and the skill's
-  built-in fallback (search Markdown under `openwiki/` directly) is the path
-  there.
-
 ## Work Guidance
 
 - Tuning live without editing config: the plugin's TUI sidebar meter
@@ -169,7 +140,7 @@ adapter), the `opencode-tps-meter` throughput meter, and the `funes` and
 ## Verification
 
 - `jq . modules/features/opencode/home/opencode.json` — config parses.
-- `opencode mcp list` — must show `openwiki` connected (run
+- `opencode mcp list` — must show `funes` connected (run
   `opencode reload` first if the service has not picked up the edited
   config).
 - `opencode plugin list` — lists `opencode-tps-meter` at the resolved

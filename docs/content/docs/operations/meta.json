@@ -1,0 +1,9 @@
+{
+  "title": "Operations",
+  "pages": [
+    "index",
+    "herdr-daemon-and-agent-fleet",
+    "local-services-and-tailnet-publishing",
+    "runtime-state-and-repo-hygiene"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "title": "Workflows",
+  "pages": [
+    "index",
+    "adding-a-feature",
+    "changing-a-host",
+    "rebuild-and-deploy"
+  ]
+}
