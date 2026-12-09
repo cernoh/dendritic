@@ -68,6 +68,10 @@
     {
       "package": "opencode-tps-meter@latest",
       "options": { "showElapsed": true, "enableColorCoding": true }
+    },
+    {
+      "package": "git+https://github.com/anomalyco/opencode-plugin-lane.git#161c20b88d25aba19a4677a9c736800d75d199dc",
+      "options": { "executable": "lane", "dirty": true }
     }
   ]
 }

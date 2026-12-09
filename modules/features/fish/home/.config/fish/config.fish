@@ -143,6 +143,15 @@ status is-interactive; and begin
         direnv hook fish | source
     end
 
+    # lane shellenv, resolved from PATH like direnv: the fish feature
+    # packages lane itself (default.nix, features/lane's pinned
+    # derivation), so this never names a store path GC can collect. The
+    # wrapper cds into lanes on `lane new|enter` and back out on
+    # `lane merge`, and completes lane names for rm/push/enter/merge.
+    if type -q lane; and not functions -q __lane_names
+        lane shellenv fish | source
+    end
+
     # opencode-clef-guard credentials (Cloudflare Workers AI). The values
     # live ONLY in ~/.config/environment.d/opencode-clef-guard.conf — outside
     # this checkout, so git can never see or commit them (0600). Source

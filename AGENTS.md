@@ -174,6 +174,9 @@ relevant child AGENTS.md
     - `modules/features/hoard/` — pinned rleeon/hoard game-save CLI, GUI AppImage
       (`hoard-desktop`) and its `hoard.service` user daemon, NIXPC only, no
       overlay or upstream self-install/upgrade → `modules/features/hoard/AGENTS.md`
+    - `modules/features/lane/` — pinned lukeed/lane copy-on-write worktree
+      CLI, `.lane/` memory protocol, all worktree work lands via
+      `lane merge` → `modules/features/lane/AGENTS.md`
     - `modules/features/noctalia/` — Noctalia shell, the `cernoh/terminal`
       plugin, `ghostty-term` helper → `modules/features/noctalia/AGENTS.md`
     - `modules/features/nix-crab/` — NIXPC-only Steam stack: upstream
@@ -185,7 +188,8 @@ relevant child AGENTS.md
       agent definitions, plugins, `~/.omp` → `modules/features/omp/AGENTS.md`
     - `modules/features/opencode/` — OpenCode config tree, Clef Guard on
       `clef-flash` over all destructive actions, `browse` MCP against the
-      real Brave → `modules/features/opencode/AGENTS.md`
+      real Brave, plugin-lane (lane CoW worktrees) →
+      `modules/features/opencode/AGENTS.md`
     - `modules/features/openwiki/` — standalone OpenWiki CLI on PATH from the
       pinned npm tarball (vendored lockfile, dependency FOD); the Pi
       extension stays in `pi-coding-agent` at the same version →

@@ -6,14 +6,17 @@ Owns the OpenCode CLI config tree (`home/`), exposed out-of-store at
 `~/.config/opencode` so edits are live without a rebuild, plus the
 `@mattietk/opencode-clef-guard` permission policy, the
 `oh-my-opencode-slim` multi-agent plugin (with its Herdr multiplexer
-adapter), the `opencode-tps-meter` throughput meter, and the `funes`
-and `browse` MCP servers in `home/opencode.json` /
+adapter), the `opencode-tps-meter` throughput meter, the
+`opencode-plugin-lane` worktree strategy (lane copy-on-write worktrees),
+and the `funes` and `browse` MCP servers in `home/opencode.json` /
 `home/oh-my-opencode-slim.json`.
 
 ## Ownership
 
 - `default.nix` — `flake.homeManagerModules.opencode`: out-of-store symlink
-  plus the `opencode` package from nixpkgs.
+  plus the `opencode` package from nixpkgs, and an import of
+  `homeManagerModules.lane` so the plugin-lane strategy's bare `lane`
+  resolves from the profile (features/lane owns the binary).
 - `home/` — the live config tree (agents, commands, skills, plugins, MCP,
   `opencode.json`, `oh-my-opencode-slim.json`). Runtime state
   (`node_modules/`, caches) stays untracked.
@@ -151,6 +154,45 @@ and `browse` MCP servers in `home/opencode.json` /
   that ever bites. After editing the entry, `opencode reload` fetches
   and loads it (verified: `loading plugin id=opencode-tps-meter@latest`
   in the log, no restart needed).
+- **`opencode-plugin-lane` is the last plugin, and lane is the worktree
+  strategy.** The object entry in `home/opencode.json` is
+  `package: git+https://github.com/anomalyco/opencode-plugin-lane.git#161c20b…`
+  (full commit — the repo publishes no releases; its package.json is
+  0.1.0) with `options: { executable: "lane", dirty: true }`, placed
+  **after** tps-meter because OpenCode selects the last registered
+  worktree strategy (`ctx.worktree.transform`): moving it earlier lets
+  the native/slim strategy win and lane silently stops being used. It
+  loads every part (string/object entries load server+TUI per the v2
+  docs; this plugin is server-only, registering only the strategy).
+  `executable` stays the bare name `lane`: the plugin rejects relative
+  paths, and the server's PATH includes the HM profile
+  (`~/.nix-profile/bin`, verified in the running service's environ)
+  once the lane feature lands via a switch — never point it at a
+  `~/.local/bin` installer copy (features/lane/AGENTS.md owns that
+  no-shadow rule). **`dirty: true` is deliberate**, unlike the upstream
+  default: primary-checkout tracked edits and untracked, non-ignored
+  files carry into new worktrees, because on this host the live config
+  trees are routinely edited uncommitted (the browse/tps bundle this
+  feature landed with rode into its lane exactly this way) and a clean
+  worktree would silently drop that work; lane still reflinks ignored
+  caches either way. Flip it to `false` if surprise carries ever bite
+  in another repo. Lane ignores OpenCode's `worktree.directory` and
+  resolves the primary checkout from git's common dir, so lanes land
+  in `<repo>/.lane/trees/` (excluded via `.git/info/exclude`, never
+  committed) even from nested checkouts. Verified 2026-12-09 against
+  lane 0.2.0 (features/lane): the plugin's 13-test bun integration
+  suite with `LANE_BIN` pointing at the pinned binary passes all 13,
+  and 0.2.0 accepts the plugin's exact arg surface
+  (`new --base <ref> --dirty -- <name>`, `ls --json`, `rm -- <branch>`,
+  refusal text mapped to `forceRequired`). Bump the lane pin and this
+  commit together. **No new Clef action:** the plugin registers no
+  tools and no MCP server — only server-internal strategy callbacks
+  spawning `lane`/`git` (the `execute` rationale above); a lane
+  refusing to discard edits surfaces as OpenCode's `forceRequired`,
+  not a silent deletion. All worktree work goes through lane:
+  `lane new [--dirty]` → work in the lane → `lane check` →
+  `lane merge` (or `lane push` + `lane prune`) — never
+  `git worktree add` by hand (features/lane/AGENTS.md).
 ## Work Guidance
 
 - Tuning live without editing config: the plugin's TUI sidebar meter
@@ -172,6 +214,17 @@ and `browse` MCP servers in `home/opencode.json` /
   `@latest` version, and the log shows
   `loading plugin id=opencode-tps-meter@latest` after `opencode reload`
   with no error line naming it.
+- `opencode plugin list` after `opencode reload` also lists the lane
+  plugin at the pinned commit (`161c20b…`), with a
+  `loading plugin id=…opencode-plugin-lane…` log line and no error
+  naming it, and `command -v lane` in a fresh shell resolves under
+  `~/.nix-profile/bin` (the switch landed the lane feature — a
+  `~/.local/bin/lane` anywhere is the shadowing bug, see
+  features/lane/AGENTS.md). Strategy proof: create a worktree session
+  in a scratch repo and confirm the checkout appears under
+  `<scratch>/.lane/trees/` with its ignored cache `filefrag`-shared
+  (``encoded,shared`` extents on btrfs), then remove it through
+  OpenCode and confirm `lane ls` is empty.
 - Feed `plugins[0].options` to the installed package's `parseConfig`
   (`src/config.ts`) and assert `ok`, the model, both thresholds, and the
   action set.

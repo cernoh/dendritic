@@ -35,7 +35,7 @@
 #   - Companion binaries the config invokes are packaged here: zoxide fzf
 #     bat eza fastfetch lazygit direnv. nix-output-monitor backs the
 #     nom-switch function. nvim comes from the nvf feature.
-{ ... }: {
+{ self, ... }: {
   # Home-manager feature module. Import IS enabling.
   flake.homeManagerModules.fish =
     {
@@ -100,7 +100,11 @@
       # keybindings and functions (see header note for what comes from where).
       # `direnv` is here because config.fish sources its hook on every
       # interactive shell: the shell owns the binary it runs at startup, so
-      # the hook survives a GC of another feature's closure.
+      # the hook survives a GC of another feature's closure. `lane` is
+      # here for the same reason (its shellenv hook, same guarded
+      # pattern): features/lane's pinned derivation, also imported by
+      # features/opencode for plugin-lane — the duplicate store path
+      # collapses to one symlink in the profile.
       home.packages = with pkgs; [
         fastfetch
         eza
@@ -110,6 +114,7 @@
         direnv
         lazyjj
         lazygit
+        self.packages.${pkgs.stdenv.hostPlatform.system}.lane
         # nom-switch renders a rebuild as a build tree (functions/).
         nix-output-monitor
       ];

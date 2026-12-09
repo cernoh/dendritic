@@ -13,9 +13,13 @@
 #
 # The CLI itself ships from nixpkgs here; v3 relied on an out-of-band
 # profile install.
-{
-  ...
-}:
+#
+# `homeManagerModules.lane` rides along (imports below): the
+# plugin-lane entry in home/opencode.json shells out to a bare `lane`
+# on the server's PATH, so importing this module must be the whole
+# enable switch for the worktree strategy — see features/opencode/
+# AGENTS.md ("plugin-lane") and features/lane/AGENTS.md.
+{ self, ... }:
 {
   flake.homeManagerModules.opencode =
     {
@@ -24,6 +28,8 @@
       ...
     }:
     {
+      imports = [ self.homeManagerModules.lane ];
+
       home.file.".config/opencode".source =
         config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/dendritic/modules/features/opencode/home";
 

@@ -41,6 +41,18 @@ The login shell itself is not this feature's: it is set in
   intentional and harmless: `programming` also gets `direnv` from
   `programs.direnv`, and a `buildEnv` collapses the same store path to one
   symlink.
+- **Lane's shellenv is the second hook cut to the direnv pattern.**
+  `config.fish` sources `lane shellenv fish` under
+  `type -q lane; and not functions -q __lane_names`, so `lane new|enter`
+  cd into the lane and `lane merge` cd back out, with lane-name
+  completion. This feature packages lane (`self.packages.lane`, the
+  features/lane derivation also imported by `features/opencode` for
+  plugin-lane) for the same GC reason as direnv — never move the hook
+  into `programs.fish.interactiveShellInit`, which the `mkForce`'d
+  `config.fish` above shadows entirely. Lane's contracts (trees under
+  `.lane/trees/`, never committed; land by `lane merge`) live in
+  `features/lane/AGENTS.md`; the hook's home here and the binary's home
+  there are deliberate.
 - **`programs.direnv` is not fish's, and the split is load-bearing.**
   `programming` owns `programs.direnv` + `nix-direnv` — the `~/.config/direnv`
   config and the `direnvrc` behind `use flake`. This feature owns the binary
@@ -78,6 +90,7 @@ The login shell itself is not this feature's: it is set in
 ```sh
 nix-instantiate --parse modules/features/fish/default.nix
 fish -i -c 'functions -q __direnv_export_eval; and echo hook-loaded'   # no startup error
+fish -i -c 'functions -q __lane_names; and echo lane-hook-loaded'      # after the switch that lands lane
 nix eval --impure --json .#nixosConfigurations.NIXPC.config.home-manager.users.davr.home.packages \
   --apply 'ps: builtins.filter (p: (p.pname or p.name or "") == "direnv") ps'
 ```
