@@ -13,6 +13,18 @@
           "HF_HUB_USER_AGENT_ORIGIN": "funes; agent/opencode"
         },
         "disabled": false
+      },
+      "browse": {
+        "type": "local",
+        "command": [
+          "/home/davr/.local/bin/browse",
+          "mcp"
+        ],
+        "cwd": "/home/davr",
+        "pool": true,
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        }
       }
     }
   },
@@ -31,7 +43,24 @@
           "glob",
           "webfetch",
           "external_directory",
-          "opencode_read_mcp_resource"
+          "opencode_read_mcp_resource",
+          "browse_navigate",
+          "browse_click",
+          "browse_fill",
+          "browse_type",
+          "browse_press",
+          "browse_select",
+          "browse_drag",
+          "browse_eval",
+          "browse_dialog",
+          "browse_upload",
+          "browse_emulate",
+          "browse_webmcp",
+          "browse_settings",
+          "browse_tabs",
+          "browse_recording",
+          "browse_network",
+          "browse_console"
         ]
       }
     },

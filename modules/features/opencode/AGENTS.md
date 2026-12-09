@@ -7,7 +7,8 @@ Owns the OpenCode CLI config tree (`home/`), exposed out-of-store at
 `@mattietk/opencode-clef-guard` permission policy, the
 `oh-my-opencode-slim` multi-agent plugin (with its Herdr multiplexer
 adapter), the `opencode-tps-meter` throughput meter, and the `funes`
-MCP server in `home/opencode.json` / `home/oh-my-opencode-slim.json`.
+and `browse` MCP servers in `home/opencode.json` /
+`home/oh-my-opencode-slim.json`.
 
 ## Ownership
 
@@ -22,7 +23,8 @@ MCP server in `home/opencode.json` / `home/oh-my-opencode-slim.json`.
 - **Clef Guard judges every destructive action on `clef-flash`.** Options in
   `home/opencode.json`: `model: "clef-flash"`, `askThreshold: 0.53`,
   `denyThreshold: 0.74`, and `actions` = `shell`, `edit`, `read`, `grep`,
-  `glob`, `webfetch`, `external_directory`, and `opencode_read_mcp_resource`.
+  `glob`, `webfetch`, `external_directory`, `opencode_read_mcp_resource`,
+  and the mutating `browse_*` tools (see the `browse` bullet below).
   Thresholds are calibrated to flash, whose scores compress against the big
   `clef` model (measured 2026-12-08 with the plugin's own prompt: routine
   shell ≤0.39, a normal source edit 0.47, docs fetch 0.45, while `.env`
@@ -55,6 +57,28 @@ MCP server in `home/opencode.json` / `home/oh-my-opencode-slim.json`.
 - **Configured `deny` rules still outrank Clef.** The guard only turns
   `ask` into `allow` below its threshold and escalates above it; hard
   denies/policies in OpenCode config are final.
+- **`browse` drives the user's real Brave through its extension, and its
+  mutating tools are Clef-judged.** The `browse` MCP server entry in
+  `home/opencode.json` is the one `browse install -a opencode` wrote for
+  the user-installed binary at `/home/davr/.local/bin/browse` (0.1.5, not
+  Nix-packaged; the absolute path is load-bearing because the background
+  service's PATH has no `~/.local/bin` — `pool: true`, `cwd: /home/davr`,
+  `OPENCODE_BROWSER_RUNTIME=auto-update`). The relay on
+  `127.0.0.1:19988` starts on demand; the paired browser is Brave on
+  NIXPC. Clef `actions` therefore enumerates every mutating
+  `browse_<tool>`: `navigate`, `click`, `fill`, `type`, `press`, `select`,
+  `drag`, `eval`, `dialog`, `upload`, `emulate`, `webmcp`, `settings`,
+  `tabs`, `recording`, `network`, `console` — unlisted, they would bypass
+  the guard entirely (the MCP resource is `*`, but the classifier still
+  sees tool metadata). Deliberately unlisted: `status`, `snapshot`,
+  `screenshot`, `screenshot_diff`, `wait_for` (the inspection loop),
+  `scroll`/`hover` (inspection aids), and `handoff`/`demonstrate`
+  (in-tab user-consent flows). `browse execute` is CLI-only, so it
+  reaches the browser through the already-judged `shell` action.
+  Verified 2026-12-09: `opencode mcp list` shows `browse` connected with
+  26 tools, the extension is connected, and a
+  navigate/snapshot/close round-trip against example.com passes Clef
+  silently and leaves no tab behind.
 - **`oh-my-opencode-slim@3.0.9` is pinned in `plugins`.** The string entry
   in `home/opencode.json` loads every part (server + TUI) per the v2 plugin
   docs; Slim's own config is the separate tracked
@@ -140,9 +164,10 @@ MCP server in `home/opencode.json` / `home/oh-my-opencode-slim.json`.
 ## Verification
 
 - `jq . modules/features/opencode/home/opencode.json` — config parses.
-- `opencode mcp list` — must show `funes` connected (run
+- `opencode mcp list` — must show `funes` and `browse` connected (run
   `opencode reload` first if the service has not picked up the edited
-  config).
+  config); `browse status` must show the extension connected (Brave on
+  NIXPC).
 - `opencode plugin list` — lists `opencode-tps-meter` at the resolved
   `@latest` version, and the log shows
   `loading plugin id=opencode-tps-meter@latest` after `opencode reload`

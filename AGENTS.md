@@ -184,7 +184,8 @@ relevant child AGENTS.md
     - `modules/features/omp/` — Oh My Pi overlay, HM wrapping, managed-skills,
       agent definitions, plugins, `~/.omp` → `modules/features/omp/AGENTS.md`
     - `modules/features/opencode/` — OpenCode config tree, Clef Guard on
-      `clef-flash` over all destructive actions → `modules/features/opencode/AGENTS.md`
+      `clef-flash` over all destructive actions, `browse` MCP against the
+      real Brave → `modules/features/opencode/AGENTS.md`
     - `modules/features/openwiki/` — standalone OpenWiki CLI on PATH from the
       pinned npm tarball (vendored lockfile, dependency FOD); the Pi
       extension stays in `pi-coding-agent` at the same version →
@@ -230,3 +231,13 @@ relevant child AGENTS.md
 - Pi sessions retain the `openwiki_*` tools (`features/pi-coding-agent`) and
   the standalone CLI stays (`features/openwiki`); `.openwikiignore` remains
   the read boundary for any Pi generation run.
+
+<!-- lane:protocol -->
+## Context memory
+
+- Before editing a file, read `.lane/memory/<path>/` if it exists, or run `lane why <path>`.
+- Record non-obvious findings with `lane note add <path> -a <anchor> "..."`.
+- Do not edit `.lane/` by hand; landing manages it.
+- Land with `lane merge`, or `lane push` where trunk is protected, then `lane prune` once it merges.
+- Detailed workflow lives in `.agents/skills/lane/SKILL.md`; run `lane install skill` if it is absent.
+<!-- /lane:protocol -->
