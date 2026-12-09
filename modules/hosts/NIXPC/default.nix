@@ -87,10 +87,6 @@ in
                                 # NIXPC only: ASAHI does not run agents.
                                 wayfinder-dashboard
                                 ({ services.wayfinder-dashboard.tailscaleServe.enable = true; })
-                                # pi-titler: local llama.cpp server that titles pi sessions with
-                                # Qwen3-1.7B. NIXPC only (CUDA on the 3050); the package is also
-                                # exposed as `packages.pi-titler` / `apps.pi-titler`.
-                                pi-titler
                                 # Pi-Bolt: the same Pi coding agent compiled ahead of time to one
                                 # native executable. It reads the very same ~/.pi/agent tree that
                                 # `pi-coding-agent` (from attrs/programming) owns, so settings,
@@ -104,6 +100,13 @@ in
                                 # provider can start at all; without the variable it
                                 # reports `not_configured` and analyses nothing.
                                 ghidra
+                                # OpenWiki's standalone CLI (`openwiki` on PATH), pinned to
+                                # the same 0.9.0 the Pi extension loads from pi's npm tree.
+                                # The CLI surface only — the Pi integration stays in
+                                # pi-coding-agent. NIXPC only: the dependency FOD hash is
+                                # the x86_64 tree, and ASAHI runs no coding agents. See
+                                # features/openwiki.
+                                openwiki
                                 wheel
                         ]
                         ++ hardwareProfiles;

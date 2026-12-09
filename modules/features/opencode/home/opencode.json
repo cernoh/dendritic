@@ -13,6 +13,16 @@
           "HF_HUB_USER_AGENT_ORIGIN": "funes; agent/opencode"
         },
         "disabled": false
+      },
+      "openwiki": {
+        "type": "local",
+        "command": [
+          "openwiki",
+          "mcp",
+          "--host",
+          "opencode"
+        ],
+        "disabled": false
       }
     }
   },
@@ -31,9 +41,19 @@
           "glob",
           "webfetch",
           "external_directory",
-          "opencode_read_mcp_resource"
+          "opencode_read_mcp_resource",
+          "openwiki_openwiki_begin",
+          "openwiki_openwiki_submit_plan",
+          "openwiki_openwiki_next_page",
+          "openwiki_openwiki_submit_page",
+          "openwiki_openwiki_finish"
         ]
       }
+    },
+    "oh-my-opencode-slim@3.0.9",
+    {
+      "package": "opencode-tps-meter@latest",
+      "options": { "showElapsed": true, "enableColorCoding": true }
     }
   ]
 }

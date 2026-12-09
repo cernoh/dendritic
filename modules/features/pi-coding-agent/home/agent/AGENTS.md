@@ -60,18 +60,14 @@ stays usable by hand. Self-check:
   empty title (current setting: 512).
 - `/name` pauses automatic retitling, same as `pi-sessions`; `/title` resumes
   it.
-- **Titles come from a local model.** `agents/title-generator.md` names
-  `pi-titler/Qwen3-1.7B-Q4_K_M`, served by the `pi-titler` feature
-  (`modules/features/pi-titler`, `nix run .#pi-titler`, `127.0.0.1:8080`).
-  `models.json` declares it as a plain OpenAI-compatible provider — not through
-  pi's built-in `llama.cpp` provider, which answers `provider_not_found` here in
-  every configuration tried, so `--model llama.cpp/…` never resolves. Without
-  the server the model is unavailable and `resolveModel` falls through to the
-  session's own model, so a title is never lost — it is just paid for again. The
-  model id is the router preset's section name, so renaming it in
-  `modules/features/pi-titler/default.nix` is a three-file change (`default.nix`,
-  `models.json`, the agent's `model:` line). The server must stay resident: a
-  title blocked on a cold load eats its own 15 s timeout.
+- **Titles come from the session's own model.** `agents/title-generator.md`
+  carries no `model:` frontmatter, so `resolveModel` in
+  `extensions/herdr-title-sync.ts` returns the current session model (`ctx.model`)
+  and titles are paid for on that provider like any other turn. There is no local
+  title model and no `pi-titler` provider in `models.json` — the local llama.cpp
+  feature was removed rather than kept resident for titles alone. `thinking:
+  off` in the agent still holds, so a reasoning session model does not spend the
+  512-token budget deliberating before answering.
 - Self-check: `node ~/.pi/agent/extensions/herdr-title-sync.check.mjs`
 
 ## Herdr agent state under Pi-Bolt
@@ -214,7 +210,9 @@ generate and read it (0.9.0). It declares its own `pi` manifest — skill
 unversioned `settings.json` entry and runs npm against the symlinked
 `~/.pi/agent/npm`, which is the lock-corruption path above. Install = bump the
 range in `npm/package.json`, `npm install --omit=dev --legacy-peer-deps` from
-there, then add `"npm:openwiki"` to `settings.json` packages.
+there, then add `"npm:openwiki"` to `settings.json` packages. The
+standalone CLI is the separate Nix feature `modules/features/openwiki`
+(pinned 0.9.0 — bump its `pinnedVersion` and this range together).
 - **OpenWiki host mode needs no provider config.** The four retrieval tools
   (`openwiki_search`, `openwiki_read`, `openwiki_list_workspaces`,
   `openwiki_list_wikis`) are local, read-only and model-free; the six lifecycle

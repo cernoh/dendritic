@@ -1,0 +1,87 @@
+{
+  "name": "openwiki",
+  "version": "0.9.0",
+  "description": "A CLI that uses a DeepAgents documentation agent to generate and maintain an OpenWiki for a codebase.",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "bin": {
+    "openwiki": "./dist/cli/cli.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/langchain-ai/openwiki.git"
+  },
+  "bugs": {
+    "url": "https://github.com/langchain-ai/openwiki/issues"
+  },
+  "homepage": "https://github.com/langchain-ai/openwiki#readme",
+  "files": [
+    "dist",
+    "integrations",
+    "skills",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "pi-package",
+    "ai",
+    "agents",
+    "documentation",
+    "wiki",
+    "deepagents",
+    "langchain",
+    "cli"
+  ],
+  "pi": {
+    "extensions": [
+      "./dist/integrations/pi/openwiki.js"
+    ],
+    "skills": [
+      "./integrations/openwiki"
+    ]
+  },
+  "dependencies": {
+    "@anthropic-ai/vertex-sdk": "^1.1.0",
+    "@aws-sdk/client-bedrock-runtime": "^3.1120.0",
+    "@azure/identity": "^4.14.1",
+    "@langchain/anthropic": "^1.5.8",
+    "@langchain/aws": "^1.4.4",
+    "@langchain/core": "^1.2.9",
+    "@langchain/google": "^0.2.3",
+    "@langchain/langgraph-checkpoint-sqlite": "^1.0.4",
+    "@langchain/openai": "^1.5.11",
+    "@langchain/openrouter": "^0.4.10",
+    "@langchain/protocol": "^0.0.20",
+    "@langchain/tavily": "1.2.0",
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "ci-info": "^4.4.0",
+    "cron-parser": "5.10.2",
+    "cronstrue": "3.38.0",
+    "deepagents": "1.15.1",
+    "google-auth-library": "^11.0.2",
+    "ink": "~8.0.0",
+    "jsonc-parser": "^3.3.1",
+    "langchain": "^1.5.10",
+    "langsmith": "^0.9.0",
+    "marked": "^18.0.11",
+    "posthog-node": "^5.51.4",
+    "react": "^19.3.0",
+    "yaml": "^2.9.0",
+    "zod": "^4.6.7"
+  },
+  "peerDependencies": {
+    "jsdom": "^29.1.1 || ^30.0.0",
+    "mermaid": "^11.16.0 || ^12.0.0"
+  },
+  "peerDependenciesMeta": {
+    "jsdom": {
+      "optional": true
+    },
+    "mermaid": {
+      "optional": true
+    }
+  }
+}

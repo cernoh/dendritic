@@ -185,6 +185,10 @@ relevant child AGENTS.md
       agent definitions, plugins, `~/.omp` → `modules/features/omp/AGENTS.md`
     - `modules/features/opencode/` — OpenCode config tree, Clef Guard on
       `clef-flash` over all destructive actions → `modules/features/opencode/AGENTS.md`
+    - `modules/features/openwiki/` — standalone OpenWiki CLI on PATH from the
+      pinned npm tarball (vendored lockfile, dependency FOD); the Pi
+      extension stays in `pi-coding-agent` at the same version →
+      `modules/features/openwiki/AGENTS.md`
     - `modules/features/pi-coding-agent/` — the `headroom-proxy` user unit on
       loopback 8788 (uv-tool interpreter repair), Pi extension set pins, the
       PATH `pi` shim, the pre-installed CodeGraph runtime Tersio would
@@ -195,9 +199,6 @@ relevant child AGENTS.md
     - `modules/features/pi-bolt/` — Pi-Bolt release pin, the Bun ELF patch rules
       (interpreter yes, rpath never), version skew against
       `pkgs.pi-coding-agent` → `modules/features/pi-bolt/AGENTS.md`
-    - `modules/features/pi-titler/` — local llama.cpp router serving Qwen3-1.7B
-      for pi session titles; preset/pin/CUDA contracts →
-      `modules/features/pi-titler/AGENTS.md`
     - `modules/features/wayfinder-dashboard/` — mobile Wayfinder queue, project
       spaces, Herdr/Pi launches, per-ticket terminal →
       `modules/features/wayfinder-dashboard/AGENTS.md`
@@ -242,6 +243,11 @@ outside that region and the two systems never fight over the same lines.
 root is the generation read boundary: this checkout doubles as `~/.pi/agent`, so
 it excludes provider credentials, session transcripts, caches and the vendored
 `node_modules` tree. Regeneration runs in Pi host mode through the `openwiki`
-package's lifecycle tools; the pin, the native-dependency gotcha and the ignore
-matcher's anchoring rule are in
-`modules/features/pi-coding-agent/home/agent/AGENTS.md`.
+package's lifecycle tools; retrieval is available in pi or OpenCode sessions
+(OpenCode via the MCP server + skill in `features/opencode`, consuming the CLI
+by name); the pin, the native-dependency gotcha and the ignore matcher's
+anchoring rule are in
+`modules/features/pi-coding-agent/home/agent/AGENTS.md`. The GitHub Pages
+workflow (`.github/workflows/openwiki-pages.yml`) regenerates the visualizer
+from `openwiki/` in CI and publishes it at `/openwiki-visualizer/`, so no
+export is committed.
