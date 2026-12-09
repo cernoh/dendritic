@@ -36,7 +36,9 @@ https://cernoh.github.io/dendritic/
   nested attrsets, `lib.mkOption { type; default; description; }`,
   `lib.mkEnableOption "..."` — and writes
   `content/docs/modules/features/<name>/options.mdx` listing each option's
-  path, type, default (or `defaultText`), and description. Feature pages
+  path, type, default (or `defaultText`), and description, with the
+  declaration linked to its line on GitHub (`blob/main/<file>#L<n>`).
+  Feature pages
   link to it; features declaring no options get a page saying so. The
   parser reads source text, not evaluation: dynamically generated
   declarations are invisible to it. Authoring rules that keep declarations

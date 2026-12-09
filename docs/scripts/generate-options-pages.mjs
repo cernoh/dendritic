@@ -257,6 +257,10 @@ function findOptions(src, file) {
     } else {
       record.default = exprText;
     }
+    // Link target: the line of the mkOption/mkEnableOption construct.
+    const declTok = exprTokens[enableIdx] ?? exprTokens[optionIdx] ?? exprTokens[0];
+    record.line = declTok ? src.slice(0, declTok.start).split('\n').length : 0;
+    record.relFile = relative(repoRoot, file).split('\\').join('/');
     results.push(record);
   };
 
@@ -359,7 +363,8 @@ function renderPage(feature, featureDir, options) {
       if (opt.description) {
         lines.push(`- **Description:** ${escapeMdxProse(opt.description.replace(/\s+/g, ' '))}`);
       }
-      lines.push(`- **Declared in:** \`${relative(repoRoot, opt.file).split('\\').join('/')}\``, '');
+      const sourceUrl = `https://github.com/cernoh/dendritic/blob/main/${opt.relFile}${opt.line ? `#L${opt.line}` : ''}`;
+      lines.push(`- **Declared in:** [\`${opt.relFile}${opt.line ? `#L${opt.line}` : ''}\`](${sourceUrl})`, '');
     }
   }
   return { title, content: `${lines.join('\n')}\n` };
