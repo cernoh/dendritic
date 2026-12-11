@@ -73,23 +73,23 @@
     },
     "free": {
       "orchestrator": {
-        "model": "opencode-go/muse-ember-1.1-free",
+        "model": "opencode/muse-ember-1.1-free",
         "variant": "max"
       },
       "explorer": {
-        "model": "opencode-go/muse-ember-1.1-free",
+        "model": "opencode/muse-ember-1.1-free",
         "variant": "max"
       },
       "fixer": {
-        "model": "opencode-go/muse-ember-1.1-free",
+        "model": "opencode/muse-ember-1.1-free",
         "variant": "max"
       },
       "council": {
-        "model": "opencode-go/muse-ember-1.1-free",
+        "model": "opencode/muse-ember-1.1-free",
         "variant": "max"
       },
       "oracle": {
-        "model": "opencode-go/muse-ember-1.1-free",
+        "model": "opencode/muse-ember-1.1-free",
         "variant": "max"
       }
     }

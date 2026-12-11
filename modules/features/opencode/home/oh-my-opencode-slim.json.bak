@@ -1,6 +1,6 @@
 {
   "$schema": "https://unpkg.com/oh-my-opencode-slim@3.0.9/oh-my-opencode-slim.schema.json",
-  "preset": "gateway",
+  "preset": "free",
   "disabled_agents": [],
   "autoUpdate": false,
   "multiplexer": {

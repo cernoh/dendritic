@@ -3,6 +3,7 @@
 #   - System side: lazygit ships via environment.systemPackages.
 #   - Home-manager side (editor + dev env): import self.homeManagerModules.programming;
 #     system/home-manager already enables it for the primary user alongside nvf/omp.
+#   - Home-manager side (t3code): injected via home-manager.sharedModules below.
 {
   self,
   moduleWithSystem,
@@ -37,6 +38,14 @@
       };
 
       imports = modules;
+
+      # t3code is a home-manager-only feature (`programs.t3code`, server
+      # disabled so the desktop spawns its own backend). Inject it from
+      # this bundle rather than the all-host HM set in
+      # system/home-manager: importing `programming`
+      # is the whole enable switch (the gaming bundle does the same for
+      # gaming-tools). See features/t3code/default.nix.
+      home-manager.sharedModules = [ self.homeManagerModules.t3code ];
     }
   );
 }

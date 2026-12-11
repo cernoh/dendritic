@@ -87,15 +87,16 @@
                         # Every Steam title installed there died with it (ETS2, Deadlock, Dead by
                         # Daylight, CS2) — which is what a game crash on this host usually is.
                         #
-                        # The volume was therefore re-created as ext4 on 2026-12-02 and carries only
-                        # re-obtainable data: the Steam library, game archives and the ~/Downloads
-                        # landing zone. ext4 survives this drive because its metadata lives in fixed
-                        # tables and a ring journal instead of a written-in-place CoW tree; it is
-                        # still not a guarantee, so nothing irreplaceable belongs here. Personal
-                        # work (repos, unpushed commits) was rescued to the NVMe during the repair and
-                        # is back here now: the 2026-12-03 parity check reported nothing missing, and the
-                        # rescue directory was deleted afterwards. Do not re-create this volume as
-                        # btrfs, and do not read SMART PASSED as evidence that it is intact.
+                        # The volume was therefore re-created as ext4 on 2026-12-02 and carried only
+                        # re-obtainable data. On 2026-12-09 it was converted back to btrfs at the
+                        # user's explicit direction (label data2tb,
+                        # 6d35aeb0-264f-4248-bdd4-ccac4aec3a87): the full contents were
+                        # rsync-staged to /mnt/2tb-storage/.stage-2tb-ext4, checksum-verified
+                        # (336599 files, identical apparent bytes), then wiped and restored.
+                        # The SMR caution is unchanged by the filesystem choice: acked writes
+                        # may still not persist, SMART PASSED is not evidence of integrity,
+                        # and a sudden crop of game crashes after heavy writes still points
+                        # here first. Nothing irreplaceable belongs on either 2 TB SMR disk.
                         #
                         # The CMR 1 TB disk (wwn-0x5000c500c53d51b7, ST1000DM010) is deliberately NOT
                         # mounted: it is reserved for a future Windows installation, which wants the
@@ -104,27 +105,38 @@
                         # "unreadable" was the sdX letter swap, not a dead disk. Windows will
                         # overwrite it.
                         fileSystems = {
-                                # DISABLED 2026-11-13: device WWN wwn-0x5000c500e5f021d1 is not
-                                # present in /dev/disk/by-id — the disk is gone/dead. Mount would fail.
-                                # "/mnt/2tb-storage" = {
-                                #   device = "/dev/disk/by-id/wwn-0x5000c500e5f021d1-part1";
-                                #   fsType = "btrfs";
-                                #   options = [ "compress=zstd" "noatime" "nofail" ];
-                                # };
+                                # Re-enabled 2026-12-09: disabled 2026-11-13 when this
+                                # WWN vanished from /dev/disk/by-id. It was unplugged,
+                                # not dead — both spare ports read "SATA link down
+                                # (SStatus 0)" with zero ATA errors. Replugged, it
+                                # came up clean on ata2 at 6.0 Gbps: ST2000DM008-2UB102
+                                # (ZFL6P3BQ), SMART PASSED with 0 reallocated / 0
+                                # pending / 0 uncorrectable, btrfs label data2
+                                # (82d01192-b903-4ba0-9965-844adabd65c0, 364 GiB used).
+                                # Same SMR drive family as the contract above, so the
+                                # same caution applies: acked writes may not persist
+                                # under btrfs — never the sole copy of anything.
+                                # Pinned by WWN because blkid cannot probe a
+                                # block-group-tree btrfs (see the data1 note below).
+                                "/mnt/2tb-storage" = {
+                                        device = "/dev/disk/by-id/wwn-0x5000c500e5f021d1-part1";
+                                        fsType = "btrfs";
+                                        options = [ "compress=zstd" "noatime" "nofail" ];
+                                };
                                 # data1 is pinned by WWN rather than by-uuid, unlike every other entry
                                 # here. Reason (2026-10-13, issue #274): btrfs' block-group-tree default
                                 # left util-linux 2.42.3 blkid unable to probe the partition (no TYPE, no
-                                # by-uuid/by-partuuid symlinks). The volume is ext4 since 2026-12-02, so
-                                # blkid can read it again, but the WWN path stays: it is built by udev
-                                # from the drive's burned-in ID, immune to the sdX letter reordering
-                                # this host actually does (the disks swapped sda<->sdb between the live
+                                # by-uuid/by-partuuid symlinks). The volume returned to btrfs on
+                                # 2026-12-09, so blkid is blind to it again and the WWN pin is
+                                # required, not just preferred: it is built by udev from the drive's
+                                # burned-in ID, immune to the sdX letter reordering this host
+                                # actually does (the disks swapped sda<->sdb between the live
                                 # ISO and first boot).
                                 "/mnt/2tb-ext4" = {
                                         device = "/dev/disk/by-id/wwn-0x5000c500dcd3ea90-part1";
-                                        fsType = "ext4";
-                                        # No compress= (ext4 has none) and no discard: TRIM on shingled
-                                        # media buys nothing and costs band rewrites.
+                                        fsType = "btrfs";
                                         options = [
+                                                "compress=zstd:3"
                                                 "noatime"
                                                 "nofail"
                                         ];
@@ -136,7 +148,7 @@
                         # mount above; without them `~/Downloads` dangles after a re-format
                         # and Steam has no path to re-add as a library.
                         systemd.tmpfiles.rules = [
-                                # mke2fs leaves the filesystem root root-owned, so without this
+                                # A fresh mkfs (mke2fs/mkfs.btrfs) leaves the root root-owned, so without this
                                 # the volume is un-writable for the user home symlink and Steam
                                 # after any re-format (hit on 2026-12-03: `mv` -> Permission
                                 # denied creating /mnt/2tb-ext4/accel).
@@ -174,7 +186,7 @@
                                         # file pickers list the mounts at top level. mkOutOfStoreSymlink
                                         # keeps them plain symlinks (no store copy of the disk contents).
                                         home.file = {
-                                                # "2tb-storage".source = config.lib.file.mkOutOfStoreSymlink "/mnt/2tb-storage";  # disabled: disk gone
+                                                "2tb-storage".source = config.lib.file.mkOutOfStoreSymlink "/mnt/2tb-storage";
                                                 "2tb-ext4".source = config.lib.file.mkOutOfStoreSymlink "/mnt/2tb-ext4";
                                                 # Downloads is the landing zone for multi-GB archives (transmission,
                                                 # persepolis, browser: the 2026-09 Trash held a 49 GiB .7z). Keep it
@@ -185,7 +197,7 @@
                                                 "Downloads".source = config.lib.file.mkOutOfStoreSymlink "/mnt/2tb-ext4/Downloads";
                                         };
                                         xdg.configFile."gtk-3.0/bookmarks".text = ''
-                                                # file:///mnt/2tb-storage 2tb-storage
+                                                file:///mnt/2tb-storage 2tb-storage
                                                 file:///mnt/2tb-ext4 2tb-ext4
                                         '';
                                 };
