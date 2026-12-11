@@ -177,18 +177,25 @@
                         # enable from Noctalia/widget when needed. Saves ~0.3–0.5W.
                         hardware.bluetooth.powerOnBoot = lib.mkDefault false;
 
-                        # Lid / sleep behaviour tuned for a laptop.
-                        # Closing the lid (on battery or on external power), tapping the power
-                        # key, and hitting the idle timer must all suspend — never "ignore".
-                        # "ignore" here was the regression that made lid-close sleep stop working.
+                        # Lid / power-key / idle behaviour tuned for a laptop — deliberately split:
+                        # - Lid close (battery or external power) and the power key MUST suspend,
+                        #   never "ignore": "ignore" there was the regression that silently broke
+                        #   sleep-on-lid-close.
+                        # - Idle MUST be "ignore". The Mango/DMS session never maintains logind's
+                        #   IdleHint (verified 2026-12-11: hint stuck at "yes" with IdleSinceHint
+                        #   frozen through 2+ minutes of continuous typing/mouse activity), so a
+                        #   logind IdleAction timer fires ~10min after resume/unlock regardless of
+                        #   input — the "sleeps while I am typing" bug — and it pre-empts DMS's own
+                        #   idle tiers. DMS owns idle instead, via ext_idle_notifier_v1 (which
+                        #   Mango advertises), with its timeouts in ~/.config/dms/settings.json
+                        #   (battery: lock 900s / suspend 1800s; AC: lock 1200s / suspend 3600s).
                         services.logind.settings.Login = {
                                 HandleLidSwitch = "suspend-then-hibernate";
                                 HandleLidSwitchExternalPower = "suspend";
                                 HandleLidSwitchDocked = "ignore";
                                 HandlePowerKey = "suspend-then-hibernate";
                                 HandlePowerKeyLongPress = "poweroff";
-                                IdleAction = "suspend-then-hibernate";
-                                IdleActionSec = "10min";
+                                IdleAction = "ignore";
                         };
 
                         # Suspend-then-hibernate after 1h (requires swap). Even without swap
