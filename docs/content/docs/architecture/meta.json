@@ -1,0 +1,12 @@
+{
+  "title": "Architecture",
+  "pages": [
+    "index",
+    "dendritic-registration",
+    "host-composition",
+    "feature-aspect-model",
+    "bundles-and-system-modules",
+    "flake-inputs-and-pinning",
+    "color-source-and-theming"
+  ]
+}

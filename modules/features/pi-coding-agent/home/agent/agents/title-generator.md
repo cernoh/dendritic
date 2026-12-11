@@ -1,7 +1,6 @@
 ---
 name: title-generator
 description: Session title agent — names the current pi session for the herdr pane title
-model: pi-titler/Qwen3-1.7B-Q4_K_M
 thinking: off
 ---
 

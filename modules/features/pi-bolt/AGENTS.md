@@ -36,8 +36,8 @@ coding agent compiled to native code, as a second front end over the SAME
   ordinary dlopen'd shared object and DOES get a real rpath (`glibc` +
   `libxcb`).
 - **The version skew is real, not cosmetic.** The pinned release embeds its own
-  Pi build (`pi-bolt --version`, 1.4.0 for Pi-Bolt 1.0.3) while
-  `pkgs.pi-coding-agent` is 1.3.0. Extensions in `~/.pi/agent/npm` were resolved
+  Pi build (`pi-bolt --version`, 1.7.0 for Pi-Bolt 1.4.0) while
+  `pkgs.pi-coding-agent` is 1.6.1. Extensions in `~/.pi/agent/npm` were resolved
   against the nixpkgs Pi, and the newer embedded Pi may rewrite `settings.json`
   or a store file in a shape the older one will not read back. After a bump,
   verify with `pi-bolt list` and `pi-bolt doctor` that the shared config still

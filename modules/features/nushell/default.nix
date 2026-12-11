@@ -28,6 +28,7 @@
     }:
     {
       programs.nushell.enable = true;
+      programs.nushell.loadSessionVariables = true;
 
       # Checkout symlinks, mkForce over the HM-rendered text (the file-type
       # source is mkDefault-derived from text, so a forced def wins).

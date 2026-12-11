@@ -9,6 +9,8 @@
 #     (module-regenerated on every switch so the store path never goes stale)
 #   - completions ship via conf.d/plugin-*.fish and the
 #     ~/.local/share/fish/home-manager/generated_completions path below
+#   - the direnv hook resolves `direnv` from PATH; the fish feature packages
+#     it (default.nix), so no store path is baked into this file
 
 # Only execute this file once per shell.
 set -q __fish_home_manager_config_sourced; and exit
@@ -62,6 +64,27 @@ status is-interactive; and begin
     set -gx MANPAGER "nvim +Man!"
     set -gx PATH $HOME/.local/bin $PATH
 
+    # Backfill DISPLAY / WAYLAND_DISPLAY from the systemd user manager when
+    # unset or empty. Herdr panes inherit the daemon's environment, which
+    # systemd snapshots when the daemon starts at login (default.target) —
+    # before the compositor exists and mango's autostart imports the display
+    # vars into the manager — so pane shells have neither and GUI apps
+    # launched there cannot open (steam.sh: "check your DISPLAY environment
+    # variable"). Compositor- and shell-spawned terminals already carry both
+    # vars and skip the call. See features/herdr/default.nix.
+    if test -z "$DISPLAY"; or test -z "$WAYLAND_DISPLAY"
+        if type -q systemctl
+            for line in (systemctl --user show-environment 2>/dev/null)
+                switch $line
+                    case 'DISPLAY=*'
+                        test -z "$DISPLAY"; and set -gx DISPLAY (string replace 'DISPLAY=' '' $line)
+                    case 'WAYLAND_DISPLAY=*'
+                        test -z "$WAYLAND_DISPLAY"; and set -gx WAYLAND_DISPLAY (string replace 'WAYLAND_DISPLAY=' '' $line)
+                end
+            end
+        end
+    end
+
     # Better history configuration
     set -gx HISTSIZE 10000
     set -gx HISTFILESIZE 10000
@@ -113,7 +136,43 @@ status is-interactive; and begin
         set fish_complete_path $prev "$HOME/.local/share/fish/home-manager/generated_completions" $post
     end
 
-    if not functions -q __direnv_export_eval
-        /nix/store/7jf90vcsdcsn54mrydlpdhcrggrppapf-direnv-2.37.1/bin/direnv hook fish | source
+    # direnv hook, resolved from PATH: the fish feature packages direnv
+    # itself (default.nix), so this never names a store path that GC can
+    # collect out from under the shell.
+    if type -q direnv; and not functions -q __direnv_export_eval
+        direnv hook fish | source
     end
+
+    # lane shellenv, resolved from PATH like direnv: the fish feature
+    # packages lane itself (default.nix, features/lane's pinned
+    # derivation), so this never names a store path GC can collect. The
+    # wrapper cds into lanes on `lane new|enter` and back out on
+    # `lane merge`, and completes lane names for rm/push/enter/merge.
+    if type -q lane; and not functions -q __lane_names
+        lane shellenv fish | source
+    end
+
+    # opencode-clef-guard credentials (Cloudflare Workers AI). The values
+    # live ONLY in ~/.config/environment.d/opencode-clef-guard.conf — outside
+    # this checkout, so git can never see or commit them (0600). Source
+    # silently when present; export to this shell and mirror into the systemd
+    # user manager so the OpenCode background service inherits them however
+    # it is (re)started. Never print values.
+    set -l clef_env_file $HOME/.config/environment.d/opencode-clef-guard.conf
+    if test -f $clef_env_file
+        set -l clef_vars
+        while read -l line
+            string match -qr '^\s*(#|$)' $line; and continue
+            set -l kv (string split -m 1 = $line)
+            if test (count $kv) -eq 2; and test -n "$kv[2]"
+                set -gx $kv[1] $kv[2]
+                set -a clef_vars $kv[1]
+            end
+        end < $clef_env_file
+        if test (count $clef_vars) -gt 0; and type -q systemctl
+            systemctl --user import-environment $clef_vars 2>/dev/null
+        end
+        set -e clef_vars
+    end
+    set -e clef_env_file
 end

@@ -167,5 +167,15 @@
           };
         };
       };
+
+      # The bind-mount sources live on the data disk, which is empty whenever it
+      # has just been re-created (2026-12-02: btrfs -> ext4, after the SMR drive
+      # lost metadata). Without these, docker creates both directories as root on
+      # first start and the container's uid-1000 user cannot write there.
+      # systemd-tmpfiles-setup runs after local-fs.target, so the mount exists.
+      systemd.tmpfiles.rules = [
+        "d ${dataDir}/home 0755 ${user.name} users -"
+        "d ${dataDir}/workspace 0755 ${user.name} users -"
+      ];
     };
 }

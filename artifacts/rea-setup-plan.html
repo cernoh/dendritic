@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<!--
+  MARATHON ARTIFACT TEMPLATE
+  Self-contained on purpose: one file, no external assets, shareable by upload.
+  Structure to keep: .status (top bar) > nav > .verdict > .cards > .flow > footer
+  Style contract: never hardcode a hex outside :root. Add a token, don't inline a color.
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>REA SETUP PLAN // pi</title>
+<!-- Webfonts are a progressive enhancement: without network the stack falls back
+     to DejaVu Sans Condensed / Liberation Mono and the layout still holds. -->
+<!-- Theme lives in theme.css (canonical). An artifact you ship must INLINE it
+     into a <style> block — no external stylesheet, no external JS, no assets.
+     This file links it so the preview renders; drop the link when you inline. -->
+<style>
+/* ============================================================================
+   MARATHON THEME — canonical. Everything visual in an html-artifacts document
+   comes from here. Never hardcode a hex outside :root; add a token instead.
+   Self-contained artifacts must INLINE this file into a <style> block:
+     cat theme.css >> /tmp/x && sed -n '/<style>/,/<\/style>/p'
+   (or simply paste it) — no external stylesheet, no external JS, no assets.
+   ========================================================================= */
+:root{
+  /* ---- tokens: the only place a hex may appear ---- */
+  --bg:#08090A; --panel:#0F1112; --panel2:#16191B; --panel3:#1D2124;
+  --line:#24282B; --line2:#343A3E;
+  --fg:#E8EAE6; --dim:#7C8489; --dimmer:#4C5357;
+  --acid:#C9FF3D; --acid-dk:#7E9C1C; --acid-ink:#161B0D;
+  --warn:#FFB020; --bad:#FF4D5E; --cool:#5AC8FF; --violet:#A97BFF;
+  /* ---- type: the Marathon stack (dendritic `flake.fonts.marathon`) ----
+     All four resolve locally, so the document renders offline; each role
+     falls back to a stock family rather than to the next role. */
+  --f-disp:Oswald,"DejaVu Sans Condensed","Arial Narrow",Impact,system-ui,sans-serif;
+  --f-num:Orbitron,"DejaVu Sans Condensed",system-ui,sans-serif;
+  --f-ui:"DejaVu Sans Condensed",system-ui,sans-serif;
+  --f-serif:"Source Serif 4",Georgia,"DejaVu Serif",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"DejaVu Sans Mono",monospace;
+  --ls:.14em;              /* label tracking */
+  --notch:10px;            /* chamfer size */
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--fg); font-family:var(--f-ui);
+  font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  padding-bottom:64px;
+}
+/* grain + scanlines: the industrial read, costs nothing. No vignette — the
+   game's panels are flat fields separated by hairlines, not lit by a glow. */
+body::after{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:9;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px);
+}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+/* ---- labels ---- */
+.lbl{
+  font:600 11px/1 var(--f-ui); letter-spacing:var(--ls); text-transform:uppercase;
+  color:var(--dim); display:flex; align-items:center; gap:10px;
+}
+.lbl b{color:var(--acid);font-weight:600}
+.lbl .rule{flex:1;height:1px;background:var(--line)}
+
+/* ---- top status bar ---- */
+.status{
+  position:sticky; top:0; z-index:8; display:flex; align-items:center; gap:10px;
+  padding:12px 24px; background:rgba(8,9,10,.92); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line); flex-wrap:wrap;
+}
+.chip{
+  font:600 11px/1 var(--f-mono); letter-spacing:.08em; text-transform:uppercase;
+  border:1px solid var(--line2); background:var(--panel2); color:var(--fg);
+  padding:7px 10px;
+}
+.chip b{color:var(--acid)}
+.chip.on{background:var(--acid);border-color:var(--acid);color:#0A0B08}
+.chip.on b{color:#0A0B08}
+.brand{font:400 20px/1 var(--f-disp);letter-spacing:.06em;text-transform:uppercase}
+.brand span{color:var(--acid)}
+nav.top{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav.top a{
+  font:600 11px/1 var(--f-ui);letter-spacing:var(--ls);text-transform:uppercase;
+  text-decoration:none;color:var(--dim);background:var(--panel2);
+  border:1px solid var(--line);padding:8px 13px;
+}
+nav.top a:hover{color:var(--fg);border-color:var(--line2)}
+nav.top a[aria-current]{background:var(--acid);border-color:var(--acid);color:#0A0B08}
+
+/* ---- hero ---- */
+header.hero{padding:48px 0 30px;border-bottom:1px solid var(--line)}
+h1{
+  font:400 clamp(30px,5vw,58px)/0.98 var(--f-disp);
+  letter-spacing:-.01em;text-transform:uppercase;margin:14px 0 0;
+}
+h1 em{font-style:normal;color:var(--acid)}
+/* prose blocks take the serif role; everything structural stays sans/mono */
+.lede{max-width:64ch;color:var(--dim);margin-top:16px;font:16px/1.6 var(--f-serif)}
+.prompt-box{
+  margin-top:22px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);
+  border-left:2px solid var(--acid);font:13px/1.6 var(--f-mono);color:var(--dim);max-width:78ch;
+}
+.prompt-box span{display:block;font:600 10px/1 var(--f-ui);letter-spacing:var(--ls);
+  text-transform:uppercase;color:var(--acid);margin-bottom:8px}
+
+/* ---- verdict strip: flat field, acid edge, no bloom ---- */
+.verdict{
+  display:flex;gap:18px;align-items:center;flex-wrap:wrap;
+  margin:26px 0 0;padding:16px 18px;
+  background:var(--panel);border:1px solid var(--line2);border-left:3px solid var(--acid);
+  clip-path:polygon(0 0,calc(100% - var(--notch)) 0,100% var(--notch),100% 100%,var(--notch) 100%,0 calc(100% - var(--notch)));
+}
+.verdict .tag{font:700 11px/1 var(--f-mono);letter-spacing:.2em}
+.verdict p{color:var(--fg);font-size:14px}
+
+/* ---- panel: chamfered card ---- */
+.panel{
+  background:var(--panel);border:1px solid var(--line);
+  clip-path:polygon(0 0,calc(100% - var(--notch)) 0,100% var(--notch),100% 100%,var(--notch) 100%,0 calc(100% - var(--notch)));
+}
+section{margin:44px 0;scroll-margin-top:64px}
+section > .lbl{margin-bottom:14px}
+
+/* ---- grids ---- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.cards.wide{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+
+/* ---- option card (exploration pattern) ---- */
+.card{padding:20px;display:flex;flex-direction:column;gap:14px;position:relative}
+.card.pick{border-color:var(--acid);background:var(--panel2)}
+.card .key{
+  position:absolute;top:-1px;right:var(--notch);
+  background:var(--panel3);border:1px solid var(--line2);border-top:0;
+  padding:6px 12px;font:700 12px/1 var(--f-mono);letter-spacing:.18em;color:var(--dim);
+}
+.card.pick .key{background:var(--acid);color:#0A0B08;border-color:var(--acid)}
+.card h2{font:400 21px/1.15 var(--f-disp);letter-spacing:.02em;text-transform:uppercase;padding-right:56px}
+.tradeoff{color:var(--acid);font-size:12.5px;font-family:var(--f-mono);letter-spacing:.04em}
+pre{
+  padding:13px 14px;overflow:auto;font:12.5px/1.6 var(--f-mono);color:#D7DBD6;
+  border:1px solid var(--line);border-left:2px solid var(--acid-dk);background-color:var(--panel);
+}
+pre .k{color:var(--violet)} pre .s{color:var(--acid)} pre .c{color:var(--dimmer)}
+dl.pros{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:13.5px}
+dl.pros dt{font:700 10px/1.6 var(--f-mono);letter-spacing:.12em}
+dt.up{color:var(--acid)} dt.down{color:var(--bad)}
+dl.pros dd{color:var(--dim)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);margin-top:auto}
+.metrics div{background:var(--panel2);padding:10px 12px}
+/* big numerals get the squarish tech-display role */
+.metrics b{display:block;font:400 20px/1.2 var(--f-num);color:var(--acid)}
+.metrics span{font:600 9.5px/1 var(--f-ui);letter-spacing:var(--ls);text-transform:uppercase;color:var(--dimmer)}
+
+/* ---- question card (grilling frontier) ---- */
+.q{padding:20px;display:flex;flex-direction:column;gap:13px;position:relative}
+.q .qn{
+  position:absolute;top:-1px;right:var(--notch);
+  background:var(--panel3);border:1px solid var(--line2);border-top:0;
+  padding:6px 12px;font:700 12px/1 var(--f-mono);letter-spacing:.18em;color:var(--acid);
+}
+.q.answered{border-color:var(--acid-dk)}
+.q.answered .qn{background:var(--acid);color:#0A0B08;border-color:var(--acid)}
+.q h3{font:400 20px/1.2 var(--f-disp);letter-spacing:.02em;text-transform:uppercase;padding-right:64px}
+.q .body{color:var(--dim);font:14px/1.6 var(--f-serif)}
+.q .why{font:600 10px/1.5 var(--f-ui);letter-spacing:var(--ls);text-transform:uppercase;color:var(--dimmer)}
+.q .why b{color:var(--cool);font-weight:600}
+.rec{
+  border:1px solid var(--line);border-left:2px solid var(--acid);background:var(--panel2);
+  padding:11px 13px;display:flex;gap:12px;align-items:flex-start;
+}
+.rec .tag{font:700 10px/1.6 var(--f-mono);letter-spacing:.14em;color:var(--acid);white-space:nowrap}
+.rec p{font-size:13.5px;color:var(--fg)}
+.opt{
+  display:block;width:100%;text-align:left;cursor:pointer;
+  background:var(--panel2);border:1px solid var(--line);color:var(--dim);
+  padding:9px 12px;font:13px/1.5 var(--f-ui);
+}
+.opt:hover{border-color:var(--acid-dk);color:var(--fg)}
+.opt[aria-pressed="true"]{background:var(--panel3);border-color:var(--acid);color:var(--fg)}
+textarea.ans{
+  width:100%;min-height:74px;resize:vertical;
+  background:var(--panel);border:1px solid var(--line2);color:var(--fg);
+  font:13px/1.6 var(--f-mono);padding:11px 12px;
+}
+textarea.ans:focus{outline:none;border-color:var(--acid)}
+.mini{
+  align-self:flex-start;cursor:pointer;background:transparent;border:1px solid var(--line2);
+  color:var(--dim);padding:6px 10px;font:700 10px/1 var(--f-ui);letter-spacing:var(--ls);text-transform:uppercase;
+}
+.mini:hover{color:var(--acid);border-color:var(--acid)}
+
+/* ---- tabs (native platform, no library) ---- */
+.tabs > summary{list-style:none;cursor:pointer;display:flex;gap:8px;align-items:center;
+  font:600 11px/1 var(--f-ui);letter-spacing:var(--ls);text-transform:uppercase;
+  color:var(--dim);padding:12px 16px;border:1px solid var(--line);background:var(--panel)}
+.tabs > summary::-webkit-details-marker{display:none}
+.tabs[open] > summary{color:var(--acid);border-color:var(--acid)}
+.tabs .body{padding:18px;border:1px solid var(--line);border-top:0;background:var(--panel)}
+
+/* ---- table ---- */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font:600 10px/1 var(--f-ui);letter-spacing:var(--ls);text-transform:uppercase;
+  color:var(--dim);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line2)}
+td{padding:11px 12px;border-bottom:1px solid var(--line);font-family:var(--f-mono);font-size:12.5px}
+tr:hover td{background:var(--panel2)}
+td b{color:var(--acid);font-weight:400}
+
+/* ---- flow diagram (inline SVG) ---- */
+.flow{width:100%;height:auto;display:block}
+.flow text{font:600 10px var(--f-ui);letter-spacing:.12em;fill:var(--dim);text-transform:uppercase}
+.flow .node{fill:var(--panel2);stroke:var(--line2)}
+.flow .hot{stroke:var(--acid);fill:var(--panel3)}
+.flow .edge{stroke:var(--acid-dk);stroke-width:1.5;fill:none}
+.flow .edge-dim{stroke:var(--line2);stroke-width:1.5;fill:none}
+
+/* ---- export bar ---- */
+.export{
+  position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;gap:14px;align-items:center;
+  padding:11px 24px;background:rgba(8,9,10,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);
+  font:600 11px/1 var(--f-ui);letter-spacing:var(--ls);text-transform:uppercase;color:var(--dim);
+}
+.export kbd{
+  font:600 10px/1 var(--f-mono);border:1px solid var(--line2);background:var(--panel2);
+  color:var(--fg);padding:4px 6px;border-radius:2px;
+}
+button.act{
+  margin-left:auto;font:700 11px/1 var(--f-ui);letter-spacing:var(--ls);text-transform:uppercase;
+  background:var(--acid);color:#0A0B08;border:0;padding:10px 16px;cursor:pointer;
+}
+button.act:active{transform:translateY(1px)}
+#toast{position:fixed;bottom:56px;right:24px;z-index:10;background:var(--acid);color:#0A0B08;
+  padding:11px 15px;font:700 11px/1 var(--f-ui);letter-spacing:var(--ls);text-transform:uppercase;display:none}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);
+  color:var(--dimmer);font:11px/1.6 var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:720px){ .brand{font-size:16px} nav.top{margin-left:0;width:100%} }
+@media print{ body::after,.status,.export{display:none} body{background:#fff;color:#000} }
+
+</style>
+</head>
+<body>
+
+<div class="status">
+  <div class="brand">MARATHON<span>·</span>ARTIFACT</div>
+  <div class="chip">Status <b>Planned</b></div>
+  <div class="chip">Writes <b>2</b></div>
+  <div class="chip">Rev <b>01</b></div>
+  <nav class="top">
+    <a href="#verdict" aria-current="page">Overview</a>
+    <a href="#host">Host</a>
+    <a href="#actions">Actions</a>
+    <a href="#risks">Risks</a>
+    <a href="#verify">Verify</a>
+  </nav>
+</div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="lbl">Plan <b>/</b> Install <b>/</b> 2026-11-29</div>
+    <h1>Approve REA<br>for <em>pi</em></h1>
+    <p class="lede">REA is a reverse-engineering MCP server (binaries, Electron, .NET, web). Its <code>setup</code> would add one MCP registration to the pi config and drop one skill into the shared skill directory. Nothing has been written yet: this is the <code>--dry-run</code> plan, reproduced verbatim.</p>
+    <div class="prompt-box"><span>Prompt that produced this</span>Install REA and connect it to this coding agent using npx rea-agents@latest setup. Show me the setup plan for approval, then verify the installation.</div>
+  </header>
+
+  <div class="verdict" id="verdict">
+    <span class="tag">Planned, not applied</span>
+    <p><b>2 writes, both reversible</b> — <code>~/.pi/agent/mcp.json</code> (backed up first) and a new skill directory. The one real wrinkle: that config file is <b>git-tracked</b> in this repo and already dirty.</p>
+  </div>
+
+  <section id="host">
+    <div class="lbl">Package &amp; host checks <b>01</b> <span class="rule"></span> <span>All hard requirements pass</span></div>
+
+    <table>
+      <thead><tr><th>Check</th><th>Required</th><th>This host</th><th>Result</th></tr></thead>
+      <tbody>
+        <tr><td>Package</td><td>—</td><td><code>rea-agents 6.10.1</code> · MIT · morluto/rea · ~289k dl/wk</td><td>official registry</td></tr>
+        <tr><td>Node</td><td><code>^22.23.4 || ^24.22.1 || &gt;=26.12.1</code></td><td><code>v24.22.2</code></td><td><b>pass</b></td></tr>
+        <tr><td>npm</td><td>any modern</td><td><code>11.19.1</code></td><td><b>pass</b></td></tr>
+        <tr><td>procps <code>ps</code></td><td>Linux owned-process prerequisite</td><td>procps-ng <code>4.0.7</code></td><td><b>pass</b></td></tr>
+        <tr><td>Analysis engine</td><td>optional — needed for native only</td><td>none (no Ghidra / IDA / Hopper)</td><td>static JS/Electron fine</td></tr>
+        <tr><td>Payload</td><td>—</td><td>42 MB tarball, 43 bundled deps, ships its own MCP server + skill</td><td>no postinstall script</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="actions">
+    <div class="lbl">Planned actions <b>02</b> <span class="rule"></span> <span><code>setup --client pi --dry-run</code> → status: <code>planned</code></span></div>
+    <div class="cards">
+
+      <article class="panel card">
+        <div class="key">A1</div>
+        <h2>Configure Pi</h2>
+        <div class="tradeoff">◈ TRADEOFF // writes a tracked config file, but keeps a backup</div>
+<pre><span class="c">// operation: update · external: false</span>
+target  <span class="s">/home/davr/.pi/agent/mcp.json</span>
+backup  <span class="s">/home/davr/.pi/agent/mcp.json.rea.backup</span>
+
+<span class="c">// registration it writes:</span>
+command <span class="s">/run/current-system/sw/bin/node</span>
+args    <span class="s">~/.npm/_npx/af752b90495482d7/node_modules/.bin/rea</span>
+        <span class="s">mcp</span></pre>
+        <dl class="pros">
+          <dt class="up">PRO</dt><dd>Purpose-built pi writer (<code>format: "pi"</code>, upstream has a <code>verify:pi-client</code> test); preserves the 4 existing servers</dd>
+          <dt class="up">PRO</dt><dd>Backup written before the edit</dd>
+          <dt class="down">CON</dt><dd>Target is git-tracked and currently dirty</dd>
+          <dt class="down">CON</dt><dd>Pins an <code>~/.npm/_npx/</code> cache path</dd>
+        </dl>
+        <div class="metrics"><div><b>1</b><span>File</span></div><div><b>+1</b><span>Server</span></div><div><b>LOW</b><span>Risk</span></div></div>
+      </article>
+
+      <article class="panel card">
+        <div class="key">A2</div>
+        <h2>Install skill</h2>
+        <div class="tradeoff">◈ TRADEOFF // new shared-dir entry, not a replacement</div>
+<pre><span class="c">// operation: install · external: false</span>
+target  <span class="s">/home/davr/.agents/skills/reverse-engineer-anything</span>
+
+<span class="c">// pi has no per-client skillPath, so REA uses the</span>
+<span class="c">// shared destination — same dir as html-artifacts,</span>
+<span class="c">// android-*, compose, …  (currently absent)</span></pre>
+        <dl class="pros">
+          <dt class="up">PRO</dt><dd>Additive: a new directory, nothing overwritten</dd>
+          <dt class="up">PRO</dt><dd><code>~/.agents</code> is not a git repo — no repo dirt</dd>
+          <dt class="down">CON</dt><dd>Shared with every other agent's skills</dd>
+        </dl>
+        <div class="metrics"><div><b>1</b><span>Dir</span></div><div><b>NEW</b><span>Path</span></div><div><b>LOW</b><span>Risk</span></div></div>
+      </article>
+
+    </div>
+  </section>
+
+  <section id="risks">
+    <div class="lbl">Risks &amp; mitigations <b>03</b> <span class="rule"></span> <span>none block, two want a decision</span></div>
+
+    <table>
+      <thead><tr><th>#</th><th>Risk</th><th>Why it matters here</th><th>Mitigation</th></tr></thead>
+      <tbody>
+        <tr><td><b>R1</b></td><td>Tracked config written by a third party</td><td><code>~/.pi/agent</code> is an out-of-store symlink into this dendritic checkout; the repo's AGENTS.md says <code>mcp.json</code> is edited only via <code>pi mcp add</code> so pi keeps the schema it validates</td><td>REA's writer is pi-aware; after apply: <code>pi mcp list</code>, <code>git diff</code>, and restore <code>.rea.backup</code> + <code>pi mcp add</code> if it looks wrong</td></tr>
+        <tr><td><b>R2</b></td><td>Config is already dirty</td><td><code>mcp.json</code> (+13) and <code>.gitignore</code> have uncommitted changes (the <code>xerj</code> and <code>browse</code> servers) — the backup captures that state, not HEAD</td><td>Commit or stash first; <code>.rea.backup</code> is <b>not</b> gitignored, so it becomes an untracked repo file — delete it after verification or add a rule</td></tr>
+        <tr><td><b>R3</b></td><td>npx cache pin</td><td>Registration points at <code>~/.npm/_npx/af752b90495482d7/…</code>; prune that cache and pi's <code>rea</code> server fails to spawn</td><td>Accepted (vendor's documented flow): re-run <code>npx rea-agents@latest setup</code> after updates. Stable alternative: install to a fixed prefix</td></tr>
+        <tr><td><b>R4</b></td><td>Context cost of the tool catalog</td><td>Default advertises <b>every</b> tool — the CLI carries ~202 commands; pi ranks MCP tools via tool search, but eager registration is still a per-request tax</td><td>Two knobs at install time: <code>--tool-catalog-profile hot-cold</code> (on-demand) or <code>--tool-families &lt;list&gt;</code></td></tr>
+        <tr><td><b>R5</b></td><td><code>rea doctor</code> stays red</td><td>Doctor reports <code>healthy: false</code> — no Ghidra / IDA / Hopper provider configured</td><td>Expected: static JS/Electron/web analysis needs no engine. A green doctor is not the success criterion</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="verify">
+    <div class="lbl">If approved <b>04</b> <span class="rule"></span> <span>apply, then prove it</span></div>
+
+<pre><span class="c"># apply exactly the plan above, no prompts</span>
+npx -y rea-agents@latest setup <span class="k">--client</span> pi <span class="k">--yes</span>
+
+<span class="c"># verify 1 — pi registers the server and its tools</span>
+pi mcp list                 <span class="c"># expect: rea: connected, N tools</span>
+
+<span class="c"># verify 2 — the file pi will read is valid + scoped to one addition</span>
+git -C ~/.pi/agent diff -- mcp.json
+
+<span class="c"># verify 3 — skill landed</span>
+ls ~/.agents/skills/reverse-engineer-anything</pre>
+
+    <div class="verdict" style="margin-top:18px">
+      <span class="tag">Note</span>
+      <p>A running pi session reads <code>mcp.json</code> at start — the new server appears only after <code>/reload</code> or a restart. <code>--install-hopper</code> is deliberately <b>not</b> part of this plan.</p>
+    </div>
+  </section>
+
+  <footer>Artifact · generated by pi · self-contained, upload to share · edit the file or prompt the agent, both work</footer>
+</div>
+
+<div class="export">
+  <span><kbd>1</kbd>–<kbd>3</kbd> Set pick</span>
+  <span><kbd>scroll</kbd> Read</span>
+  <button class="act" id="copy">Copy as prompt</button>
+</div>
+<div id="toast">Copied to clipboard</div>
+
+<script>
+document.getElementById('copy').onclick = async () => {
+  const text = `Approve REA plan from artifacts/rea-setup-plan.html — run \`npx -y rea-agents@latest setup --client pi --yes\`, then verify with \`pi mcp list\` (expect rea: connected) and \`git -C ~/.pi/agent diff -- mcp.json\`. Keep the existing 4 servers; delete mcp.json.rea.backup after verification. No Hopper install.`;
+  try { await navigator.clipboard.writeText(text); } catch { prompt('Copy:', text); }
+  const t = document.getElementById('toast'); t.style.display = 'block';
+  setTimeout(() => { t.style.display = 'none'; }, 1400);
+};
+</script>
+</body>
+</html>

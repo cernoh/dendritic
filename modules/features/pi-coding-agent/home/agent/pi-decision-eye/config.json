@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "preset": "balanced",
+  "reviewAlways": true,
+  "folderScope": {
+    "mode": "all",
+    "folders": []
+  },
+  "primary": "",
+  "fallback": "",
+  "stages": {
+    "local": true,
+    "doneCheck": true,
+    "semantic": true
+  },
+  "maxGateCalls": 25
+}

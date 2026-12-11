@@ -12,6 +12,10 @@ pi-freeflow-relay-state.json
 # Backup copies of the file above carry the same live tokens (one such .bak
 # was nearly committed via a squash-merge; unstage, never track).
 *.bak
+# pi-cowboy: a full checkout per agent and one 26 KB model catalog per harness,
+# both regenerated on demand. config.json beside them is real config (tracked).
+pi-cowboy/worktrees/
+pi-cowboy/pi-cowboy-*-models.json
 # Ephemeral herdsman state: peers, mailboxes, supervision snapshots, lock
 # dirs. config.json next to it is real config and stays tracked.
 pi-herdsman/runtime/
@@ -21,7 +25,8 @@ extensions/auto-router.events.jsonl
 extensions/auto-router.stats.json
 extensions/auto-router.latency.json
 extensions/auto-router.ratings.json
-# Written on every switch by home.activation.piTheme from features/scheme.
+# Written on every switch by home.activation.piTheme from features/scheme, plus
+# the fallback copies pi-slate writes for its own shipped themes.
 themes/
 # `*.log*`, not `*.log`: a rotated log is `….log.1`, which `*.log` never matched,
 # so a 67k-line log was tracked. Same reason broker.pid is listed here.
@@ -39,10 +44,21 @@ npm/node_modules/
 # tree copy, so a live socket makes every `nix eval .#…` and `nixos-rebuild` on
 # this checkout fail with "has an unsupported type".
 pi-sessions/messaging/
-# pi-jev-eye keeps its routing rule next to its counters: `routing.json` is
-# declarative config (which model serves light vs heavy), `usage.json` is
-# per-day request and spend accounting, rewritten on every call.
-pi-jev-eye/usage.json
+# pi-decision-eye (the successor of the unpublished @bismawy/pi-jev-eye) keeps
+# its credential, preset config and per-day spend ledger in one directory:
+# `config.json` is declarative settings and stays tracked, `auth.json` is a
+# secret (covered by the auth.json rule above), and the rest is runtime state.
+pi-decision-eye/auth.json
+pi-decision-eye/usage.json
+pi-decision-eye/usage-trash/
+# Retired @bismawy/pi-jev-eye state. Nothing reads it any more; it is kept only
+# as the pre-migration copy of the Jev/Clef credential, so it must never be
+# committed. Delete the directory once /decision works against the new key.
+pi-jev-eye/
 # Scratch working directory some pi tool creates; it holds nothing but an
 # ignore-all `.gitignore`, so commit nothing and never let it dirty a tree copy.
 git/
+# npm registry metadata cached by pi-plugin-manager (description + latest
+# version per package, stamped with a fetch time). Regenerated on its next
+# check, like the other catalog caches above.
+pi-plugin-manager-cache.json

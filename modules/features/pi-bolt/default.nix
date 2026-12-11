@@ -12,9 +12,9 @@
 # Three consequences worth knowing before touching anything:
 #
 # 1. **Two runtime versions, one config directory.** The pinned release embeds
-#    its own Pi build (`pi-bolt --version` reports it, 1.4.0 at the time of
+#    its own Pi build (`pi-bolt --version` reports it, 1.7.0 at the time of
 #    writing) which is NOT necessarily the `pkgs.pi-coding-agent` version
-#    (1.3.0). Extension peer ranges in ~/.pi/agent/npm were resolved against
+#    (1.5.2). Extension peer ranges in ~/.pi/agent/npm were resolved against
 #    the nixpkgs Pi, and a newer embedded Pi may rewrite `settings.json` or a
 #    store file in a shape the older one does not read. So: run `pi-bolt list`
 #    (and `pi-bolt doctor`) after a bump, and if the two disagree, match the

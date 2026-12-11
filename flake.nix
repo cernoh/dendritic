@@ -8,6 +8,7 @@
   nixConfig = {
     substituters = [
       "https://cache.nixos.org"
+      "https://install.determinate.systems"
       "https://nix-community.cachix.org"
       "https://noctalia.cachix.org"
       "https://nixos-apple-silicon.cachix.org"
@@ -17,6 +18,7 @@
     ];
     trusted-public-keys = [
       "cache.nixos.org-1:6NCHdD59X431o0gWypbMrAURkbJ16ZPMQFGspcDShjY="
+      "cache.flakehub.com-3:hJuILl5sVK4iKm86JzgdXW12Y2Hwd5G07qKtHTOcDCM="
       "nix-community.cachix.org-1:mB9FSh9qf2dCimDSUo8Zy7bkq5CX+/rkCWyvRCYg3Fs="
       "noctalia.cachix.org-1:pCOR47nnMEo5thcxNDtzWpOxNFQsBRglJzxWPp3dkU4="
       "nixos-apple-silicon.cachix.org-1:8psDu5SA5dAD7qA0zMy5UT292TxeEPzIz8VVEr2Js20="
@@ -41,7 +43,10 @@
     # come from the input's own eval-system nixpkgs and break aarch64 hosts
     # evaluated from any other machine (issue #16).
     asahi = {
-      url = "github:tpwrules/nixos-apple-silicon";
+      # Canonical home is nix-community/nixos-apple-silicon (the
+      # guide's repo); tpwrules/… is its pre-transfer name and
+      # only resolves via GitHub's 301 redirect to the same rev.
+      url = "github:nix-community/nixos-apple-silicon";
       inputs.nixpkgs.follows = "nixpkgs";
     };
     # Must NOT follow nixpkgs (issue #179): upstream builds the shell and the
@@ -147,34 +152,22 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
     nix-crab = {
-      url = "github:ItszFinn/nix-crab";
-
+      url = "github:DarkReaperBoy/steamlauncher";
       inputs.nixpkgs.follows = "nixpkgs";
-      # Upstream pins these two at github:Selectively11/… , whose
-      # account is gone (404 for the release assets, the CLI and the
-      # gh-pages flatpakrepo). crghofficial/cloudredirect is the live
-      # continuation of the same project — same C++ sources, same
-      # org.cloudredirect.CloudRedirect app id, Linux `cloud_redirect.so`
-      # + `cloud_redirect_cli` + flatpak repo — and the only place the
-      # assets still exist, so nix-crab's inputs follow ours instead.
-      # See modules/features/nix-crab/AGENTS.md.
-      inputs.cloudredirect.follows = "cloudredirect";
-      inputs.cloudredirect-cli.follows = "cloudredirect-cli";
     };
-    # CloudRedirect assets for modules/features/nix-crab (NIXPC only).
-    # `type = file`, so the release assets are pinned by narHash in
-    # flake.lock; bump the tag here and re-lock — the URLs are
-    # versioned on purpose (upstream's `releases/latest` form breaks
-    # the lock's narHash on every upstream release).
-    cloudredirect = {
-      type = "file";
-      url = "https://github.com/crghofficial/cloudredirect/releases/download/v2.6.5/cloud_redirect.so";
-      flake = false;
+    assella = {
+      url = "github:UltimatePlayer97/ASSella-nix";
+      inputs.nixpkgs.follows = "nixpkgs";
     };
-    cloudredirect-cli = {
-      type = "file";
-      url = "https://github.com/crghofficial/cloudredirect/releases/download/v2.6.5/cloud_redirect_cli";
-      flake = false;
+    # Determinate Nix (modules/features/determinate): the system
+    # Nix implementation on both hosts. Must NOT follow nixpkgs —
+    # upstream builds Determinate Nix and determinate-nixd against
+    # its own locked nixpkgs-weekly and publishes them to
+    # install.determinate.systems (the cache in nixConfig above;
+    # upstream's README warns a follow causes cache misses). Only
+    # its nixosModules.default is consumed.
+    determinate = {
+      url = "https://flakehub.com/f/DeterminateSystems/determinate/*";
     };
   };
   outputs = inputs: inputs.flake-parts.lib.mkFlake { inherit inputs; } (inputs.import-tree ./modules);

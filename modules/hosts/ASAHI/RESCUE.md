@@ -11,8 +11,8 @@ The chain is managed by the asahi tooling from `modules/system/drivers/asahi.nix
 (`flake.nixosModules.asahiPlatform` → `inputs.asahi`'s
 `apple-silicon-support`), not by `bootctl`: `modules/system/core/boot.nix`
 pins `efi.canTouchEfiVariables = false` on aarch64 because U-Boot does not
-implement EFI variable writes. The tracked `asahi` input is tpwrules/
-nixos-apple-silicon main HEAD (linux-asahi 7.1.8 at the time of writing),
+implement EFI variable writes. The tracked `asahi` input is nix-community/
+nixos-apple-silicon main HEAD (linux-asahi 7.3.7 at the time of writing),
 CI-bumped weekly — every bump lands a new kernel + bootchain that only
 activates at reboot (see the `/run/reboot-required` banner from issue #72).
 

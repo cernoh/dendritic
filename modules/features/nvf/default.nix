@@ -28,7 +28,7 @@ in
       # from features/leetcode. LeetCode config targets programs.nvf, so it
       # only makes sense inside this module, not as a standalone import.
       imports = [
-        inputs.nvf.homeManagerModules.default
+        inputs.nvf.homeModules.default
         self.homeManagerModules.leetcode
       ];
 

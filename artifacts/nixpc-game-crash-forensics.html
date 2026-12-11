@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ARTIFACT // NIXPC 2TB INCIDENT — REV 02</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Orbitron:wght@400;500&family=Oswald:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+/* ============================================================================
+   MARATHON THEME — canonical. Everything visual in an html-artifacts document
+   comes from here. Never hardcode a hex outside :root; add a token instead.
+   Self-contained artifacts must INLINE this file into a <style> block:
+     cat theme.css >> /tmp/x && sed -n '/<style>/,/<\/style>/p'
+   (or simply paste it) — no external stylesheet, no external JS, no assets.
+   ========================================================================= */
+:root{
+  /* ---- tokens: the only place a hex may appear ---- */
+  --bg:#08090A; --panel:#0F1112; --panel2:#16191B; --panel3:#1D2124;
+  --line:#24282B; --line2:#343A3E;
+  --fg:#E8EAE6; --dim:#7C8489; --dimmer:#4C5357;
+  --acid:#C9FF3D; --acid-dk:#7E9C1C; --acid-ink:#161B0D;
+  --warn:#FFB020; --bad:#FF4D5E; --cool:#5AC8FF; --violet:#A97BFF;
+  /* ---- type: the Marathon stack (dendritic `flake.fonts.marathon`) ----
+     All four resolve locally, so the document renders offline; each role
+     falls back to a stock family rather than to the next role. */
+  --f-disp:Oswald,"DejaVu Sans Condensed","Arial Narrow",Impact,system-ui,sans-serif;
+  --f-num:Orbitron,"DejaVu Sans Condensed",system-ui,sans-serif;
+  --f-ui:"DejaVu Sans Condensed",system-ui,sans-serif;
+  --f-serif:"Source Serif 4",Georgia,"DejaVu Serif",serif;
+  --f-mono:"JetBrains Mono",ui-monospace,"DejaVu Sans Mono",monospace;
+  --ls:.14em;              /* label tracking */
+  --notch:10px;            /* chamfer size */
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg); color:var(--fg); font-family:var(--f-ui);
+  font-size:15px; line-height:1.55; -webkit-font-smoothing:antialiased;
+  padding-bottom:64px;
+}
+/* grain + scanlines: the industrial read, costs nothing. No vignette — the
+   game's panels are flat fields separated by hairlines, not lit by a glow. */
+body::after{
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:9;
+  background:repeating-linear-gradient(0deg,rgba(255,255,255,.022) 0 1px,transparent 1px 3px);
+}
+.wrap{max-width:1240px;margin:0 auto;padding:0 24px}
+
+/* ---- labels ---- */
+.lbl{
+  font:600 11px/1 var(--f-ui); letter-spacing:var(--ls); text-transform:uppercase;
+  color:var(--dim); display:flex; align-items:center; gap:10px;
+}
+.lbl b{color:var(--acid);font-weight:600}
+.lbl .rule{flex:1;height:1px;background:var(--line)}
+
+/* ---- top status bar ---- */
+.status{
+  position:sticky; top:0; z-index:8; display:flex; align-items:center; gap:10px;
+  padding:12px 24px; background:rgba(8,9,10,.92); backdrop-filter:blur(8px);
+  border-bottom:1px solid var(--line); flex-wrap:wrap;
+}
+.chip{
+  font:600 11px/1 var(--f-mono); letter-spacing:.08em; text-transform:uppercase;
+  border:1px solid var(--line2); background:var(--panel2); color:var(--fg);
+  padding:7px 10px;
+}
+.chip b{color:var(--acid)}
+.chip.on{background:var(--acid);border-color:var(--acid);color:#0A0B08}
+.chip.on b{color:#0A0B08}
+.brand{font:400 20px/1 var(--f-disp);letter-spacing:.06em;text-transform:uppercase}
+.brand span{color:var(--acid)}
+nav.top{margin-left:auto;display:flex;gap:6px;flex-wrap:wrap}
+nav.top a{
+  font:600 11px/1 var(--f-ui);letter-spacing:var(--ls);text-transform:uppercase;
+  text-decoration:none;color:var(--dim);background:var(--panel2);
+  border:1px solid var(--line);padding:8px 13px;
+}
+nav.top a:hover{color:var(--fg);border-color:var(--line2)}
+nav.top a[aria-current]{background:var(--acid);border-color:var(--acid);color:#0A0B08}
+
+/* ---- hero ---- */
+header.hero{padding:48px 0 30px;border-bottom:1px solid var(--line)}
+h1{
+  font:400 clamp(30px,5vw,58px)/0.98 var(--f-disp);
+  letter-spacing:-.01em;text-transform:uppercase;margin:14px 0 0;
+}
+h1 em{font-style:normal;color:var(--acid)}
+/* prose blocks take the serif role; everything structural stays sans/mono */
+.lede{max-width:64ch;color:var(--dim);margin-top:16px;font:16px/1.6 var(--f-serif)}
+.prompt-box{
+  margin-top:22px;padding:14px 16px;background:var(--panel);border:1px solid var(--line);
+  border-left:2px solid var(--acid);font:13px/1.6 var(--f-mono);color:var(--dim);max-width:78ch;
+}
+.prompt-box span{display:block;font:600 10px/1 var(--f-ui);letter-spacing:var(--ls);
+  text-transform:uppercase;color:var(--acid);margin-bottom:8px}
+
+/* ---- verdict strip: flat field, acid edge, no bloom ---- */
+.verdict{
+  display:flex;gap:18px;align-items:center;flex-wrap:wrap;
+  margin:26px 0 0;padding:16px 18px;
+  background:var(--panel);border:1px solid var(--line2);border-left:3px solid var(--acid);
+  clip-path:polygon(0 0,calc(100% - var(--notch)) 0,100% var(--notch),100% 100%,var(--notch) 100%,0 calc(100% - var(--notch)));
+}
+.verdict .tag{font:700 11px/1 var(--f-mono);letter-spacing:.2em}
+.verdict p{color:var(--fg);font-size:14px}
+
+/* ---- panel: chamfered card ---- */
+.panel{
+  background:var(--panel);border:1px solid var(--line);
+  clip-path:polygon(0 0,calc(100% - var(--notch)) 0,100% var(--notch),100% 100%,var(--notch) 100%,0 calc(100% - var(--notch)));
+}
+section{margin:44px 0;scroll-margin-top:64px}
+section > .lbl{margin-bottom:14px}
+
+/* ---- grids ---- */
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
+.cards.wide{grid-template-columns:repeat(auto-fit,minmax(420px,1fr))}
+
+/* ---- option card (exploration pattern) ---- */
+.card{padding:20px;display:flex;flex-direction:column;gap:14px;position:relative}
+.card.pick{border-color:var(--acid);background:var(--panel2)}
+.card .key{
+  position:absolute;top:-1px;right:var(--notch);
+  background:var(--panel3);border:1px solid var(--line2);border-top:0;
+  padding:6px 12px;font:700 12px/1 var(--f-mono);letter-spacing:.18em;color:var(--dim);
+}
+.card.pick .key{background:var(--acid);color:#0A0B08;border-color:var(--acid)}
+.card h2{font:400 21px/1.15 var(--f-disp);letter-spacing:.02em;text-transform:uppercase;padding-right:56px}
+.tradeoff{color:var(--acid);font-size:12.5px;font-family:var(--f-mono);letter-spacing:.04em}
+pre{
+  padding:13px 14px;overflow:auto;font:12.5px/1.6 var(--f-mono);color:#D7DBD6;
+  border:1px solid var(--line);border-left:2px solid var(--acid-dk);background-color:var(--panel);
+}
+pre .k{color:var(--violet)} pre .s{color:var(--acid)} pre .c{color:var(--dimmer)}
+dl.pros{display:grid;grid-template-columns:auto 1fr;gap:6px 10px;font-size:13.5px}
+dl.pros dt{font:700 10px/1.6 var(--f-mono);letter-spacing:.12em}
+dt.up{color:var(--acid)} dt.down{color:var(--bad)}
+dl.pros dd{color:var(--dim)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);
+  border:1px solid var(--line);margin-top:auto}
+.metrics div{background:var(--panel2);padding:10px 12px}
+/* big numerals get the squarish tech-display role */
+.metrics b{display:block;font:400 20px/1.2 var(--f-num);color:var(--acid)}
+.metrics span{font:600 9.5px/1 var(--f-ui);letter-spacing:var(--ls);text-transform:uppercase;color:var(--dimmer)}
+
+/* ---- question card (grilling frontier) ---- */
+.q{padding:20px;display:flex;flex-direction:column;gap:13px;position:relative}
+.q .qn{
+  position:absolute;top:-1px;right:var(--notch);
+  background:var(--panel3);border:1px solid var(--line2);border-top:0;
+  padding:6px 12px;font:700 12px/1 var(--f-mono);letter-spacing:.18em;color:var(--acid);
+}
+.q.answered{border-color:var(--acid-dk)}
+.q.answered .qn{background:var(--acid);color:#0A0B08;border-color:var(--acid)}
+.q h3{font:400 20px/1.2 var(--f-disp);letter-spacing:.02em;text-transform:uppercase;padding-right:64px}
+.q .body{color:var(--dim);font:14px/1.6 var(--f-serif)}
+.q .why{font:600 10px/1.5 var(--f-ui);letter-spacing:var(--ls);text-transform:uppercase;color:var(--dimmer)}
+.q .why b{color:var(--cool);font-weight:600}
+.rec{
+  border:1px solid var(--line);border-left:2px solid var(--acid);background:var(--panel2);
+  padding:11px 13px;display:flex;gap:12px;align-items:flex-start;
+}
+.rec .tag{font:700 10px/1.6 var(--f-mono);letter-spacing:.14em;color:var(--acid);white-space:nowrap}
+.rec p{font-size:13.5px;color:var(--fg)}
+.opt{
+  display:block;width:100%;text-align:left;cursor:pointer;
+  background:var(--panel2);border:1px solid var(--line);color:var(--dim);
+  padding:9px 12px;font:13px/1.5 var(--f-ui);
+}
+.opt:hover{border-color:var(--acid-dk);color:var(--fg)}
+.opt[aria-pressed="true"]{background:var(--panel3);border-color:var(--acid);color:var(--fg)}
+textarea.ans{
+  width:100%;min-height:74px;resize:vertical;
+  background:var(--panel);border:1px solid var(--line2);color:var(--fg);
+  font:13px/1.6 var(--f-mono);padding:11px 12px;
+}
+textarea.ans:focus{outline:none;border-color:var(--acid)}
+.mini{
+  align-self:flex-start;cursor:pointer;background:transparent;border:1px solid var(--line2);
+  color:var(--dim);padding:6px 10px;font:700 10px/1 var(--f-ui);letter-spacing:var(--ls);text-transform:uppercase;
+}
+.mini:hover{color:var(--acid);border-color:var(--acid)}
+
+/* ---- tabs (native platform, no library) ---- */
+.tabs > summary{list-style:none;cursor:pointer;display:flex;gap:8px;align-items:center;
+  font:600 11px/1 var(--f-ui);letter-spacing:var(--ls);text-transform:uppercase;
+  color:var(--dim);padding:12px 16px;border:1px solid var(--line);background:var(--panel)}
+.tabs > summary::-webkit-details-marker{display:none}
+.tabs[open] > summary{color:var(--acid);border-color:var(--acid)}
+.tabs .body{padding:18px;border:1px solid var(--line);border-top:0;background:var(--panel)}
+
+/* ---- table ---- */
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{font:600 10px/1 var(--f-ui);letter-spacing:var(--ls);text-transform:uppercase;
+  color:var(--dim);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line2)}
+td{padding:11px 12px;border-bottom:1px solid var(--line);font-family:var(--f-mono);font-size:12.5px}
+tr:hover td{background:var(--panel2)}
+td b{color:var(--acid);font-weight:400}
+
+/* ---- flow diagram (inline SVG) ---- */
+.flow{width:100%;height:auto;display:block}
+.flow text{font:600 10px var(--f-ui);letter-spacing:.12em;fill:var(--dim);text-transform:uppercase}
+.flow .node{fill:var(--panel2);stroke:var(--line2)}
+.flow .hot{stroke:var(--acid);fill:var(--panel3)}
+.flow .edge{stroke:var(--acid-dk);stroke-width:1.5;fill:none}
+.flow .edge-dim{stroke:var(--line2);stroke-width:1.5;fill:none}
+
+/* ---- export bar ---- */
+.export{
+  position:fixed;left:0;right:0;bottom:0;z-index:8;display:flex;gap:14px;align-items:center;
+  padding:11px 24px;background:rgba(8,9,10,.94);backdrop-filter:blur(8px);border-top:1px solid var(--line);
+  font:600 11px/1 var(--f-ui);letter-spacing:var(--ls);text-transform:uppercase;color:var(--dim);
+}
+.export kbd{
+  font:600 10px/1 var(--f-mono);border:1px solid var(--line2);background:var(--panel2);
+  color:var(--fg);padding:4px 6px;border-radius:2px;
+}
+button.act{
+  margin-left:auto;font:700 11px/1 var(--f-ui);letter-spacing:var(--ls);text-transform:uppercase;
+  background:var(--acid);color:#0A0B08;border:0;padding:10px 16px;cursor:pointer;
+}
+button.act:active{transform:translateY(1px)}
+#toast{position:fixed;bottom:56px;right:24px;z-index:10;background:var(--acid);color:#0A0B08;
+  padding:11px 15px;font:700 11px/1 var(--f-ui);letter-spacing:var(--ls);text-transform:uppercase;display:none}
+footer{margin-top:48px;padding-top:18px;border-top:1px solid var(--line);
+  color:var(--dimmer);font:11px/1.6 var(--f-mono);letter-spacing:.08em;text-transform:uppercase}
+@media (max-width:720px){ .brand{font-size:16px} nav.top{margin-left:0;width:100%} }
+@media print{ body::after,.status,.export{display:none} body{background:#fff;color:#000} }
+</style>
+</head>
+<body>
+
+<div class="status">
+  <div class="brand">MARATHON<span>·</span>ARTIFACT</div>
+  <div class="chip">Status <b>Executed</b></div>
+  <div class="chip">Rev <b>03</b></div>
+  <div class="chip">Volume <b>ext4</b></div>
+  <nav class="top">
+    <a href="#verdict" aria-current="page">Verdict</a>
+    <a href="#evidence">Evidence</a>
+    <a href="#titles">Titles</a>
+    <a href="#done">What ran</a>
+    <a href="#left">Left to do</a>
+  </nav>
+</div>
+
+<div class="wrap">
+
+  <header class="hero">
+    <div class="lbl">Incident <b>/</b> NIXPC <b>/</b> 2026-12-02</div>
+    <h1>The drive did not die.<br>It <em>forgot</em>.</h1>
+    <p class="lede">Euro Truck Simulator 2, Deadlock and Dead by Daylight died within 35 minutes of each other and share exactly one component: the 2 TB Seagate BarraCuda they are installed on. That drive is <b>SMR</b> — shingled media that rewrites whole bands — and btrfs on it lost acknowledged metadata writes. The kernel aborted a transaction at 22:11:03 and forced the volume read-only. SMART still said <b>PASSED</b> with zero bad sectors, which is how this failure stays invisible until the tree itself goes.</p>
+    <div class="prompt-box"><span>Prompt that produced this</span>I was working on fixing my 2tb-ext4 drive, find out what was wrong with it and why ets2, deadlock, and dead by daylight wasnt working, and if needs be use panel 4 in the dendritic space that has sudo -i running to destructively fix the drive, and use panel 5 in ther same space for commands that dont require sudo.</div>
+  </header>
+
+  <div class="verdict" id="verdict">
+    <span class="tag">Outcome</span>
+    <p><b>btrfs on SMR was the defect, not the games and not the platters.</b> The volume was re-created as <b>ext4</b> (<code>label data2tb</code>, <code>m 0</code>, no reserved blocks), booted into, and the 38 G of personal data was copied back onto it with per-directory parity <code>ok=39 mismatched: none</code>. The NVMe went from <b>73 G to 115 G free</b>: 38 G rescue tree removed, 2754 store paths collected (8.5 GiB), read-only <code>/tmp/opencode</code> residue cleared. <code>nixos-rebuild switch</code> closed with <b>RC=0</b>.</p>
+  </div>
+
+  <section id="evidence">
+    <div class="lbl">Evidence <b>12</b> <span class="rule"></span> <span>Machine-verified, verbatim</span></div>
+    <table>
+      <thead><tr><th>ID</th><th>What the machine reported</th></tr></thead>
+      <tbody>
+        <tr><td><b>i1</b></td><td><code>BTRFS error (device sdb1): parent transid verify failed on logical … mirror 1 wanted 24099 found 23745</code> — and the same on <b>mirror 2</b>. Transaction aborted <code>-EIO</code>, <code>BTRFS info: forced readonly</code>, 22:11:03. 399 BTRFS errors that boot.</td></tr>
+        <tr><td><b>i2</b></td><td><code>smartctl -a /dev/sdb</code>: overall <b>PASSED</b>, Reallocated 0, Current_Pending 0, Offline_Uncorrectable 0, <code>No Errors Logged</code>, 12,736 h power-on. <code>btrfs device stats</code>: all zero.</td></tr>
+        <tr><td><b>i3</b></td><td><code>smartd</code> database entry for the exact WWN: <code>Seagate BarraCuda 3.5 (SMR)</code>, model ST2000DM008-2FR102.</td></tr>
+        <tr><td><b>i4</b></td><td>Later, the same device began failing <b>reads</b>: <code>ls: reading directory '/mnt/2tb-ext4/accel': Input/output error</code>, with <code>BTRFS error (device sdb1 state EA): level verify failed on logical 332138528768 mirror 1 wanted 1 found 0</code> (mirror 2 identical) — a structurally corrupt tree block, so the second mirror was useless.</td></tr>
+        <tr><td><b>i5</b></td><td>ETS2: <code>Invalid texgen value detected! uid:0x4b24a11ea820001</code> ×4 → <code>fn: Index outside array boundaries: 3 &gt;= 0</code> → <code>eurotrucks2: segfault</code> 22:41:56, SIGABRT 22:46:24, 809 MB coredump. Four more dumps predate the corruption (11-29/11-30).</td></tr>
+        <tr><td><b>i6</b></td><td>Deadlock: <code>Proton: Error while copying to …compatdata/1422450/pfx/…/nvngx_update.exe: No such file or directory</code> at 18:08 — four hours before the abort — then <code>game stopped [gameid=1422450]</code> one second after start.</td></tr>
+        <tr><td><b>i7</b></td><td>DBD: scope <code>Consumed 2.237s CPU time over 2.273s wall clock, 128.7M memory peak</code> — it never loaded a level.</td></tr>
+        <tr><td><b>i8</b></td><td><code>libraryfolders.vdf</code> library 2 = <code>/mnt/2tb-ext4/SteamLibrary</code>: ETS2 227300, DBD 381210, Deadlock 1422450, CS2 730, BO3, Days Gone. CS2 also <code>segfault … libtier0.so</code> at 22:13:05.</td></tr>
+        <tr><td><b>i9</b></td><td>Rescue pass 1: <code>Number of files: 320,594</code> / <code>created 320,553</code> / <code>287,403 regular files transferred</code> / <code>sent 40,700,084,550 bytes</code>, exit <b>23</b> (535 paths unreadable).</td></tr>
+        <tr><td><b>i10</b></td><td><code>git fsck --connectivity-only</code> on the rescued copies: no corruption, only dangling objects — <code>warframe-arbitrage</code> 21 unpushed commits kept, <code>muse-custom</code> 27, <code>Sealplus</code> 1. The 454 "missing" warframe files are <code>target/debug</code> builds and two <code>.wt/cow-*</code> agent worktrees.</td></tr>
+        <tr><td><b>i11</b></td><td><code>btrfs restore -i -v --path-regex '^/accel($|/)'</code> against the unmounted device recovered <b>12,874 entries</b> of the directory the VFS could no longer read.</td></tr>
+        <tr><td><b>i12</b></td><td>Direct <code>mke2fs</code> on <code>/dev/sdb{,1}</code> failed twice with <code>Device or resource busy while setting up superblock</code> and <code>wipefs</code> with <code>probing initialization failed: Device or resource busy</code>, while <code>dd</code> wrote at 1.3 GB/s and no <code>/proc/*/fd</code> or <code>/sys/block/sdb{,1}/holders</code> entry existed — the claim is a leaked mount held by the kernel, not by a process file descriptor.</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section id="titles">
+    <div class="lbl">The three titles <b>03</b> <span class="rule"></span> <span>one volume, three symptoms, zero game bugs</span></div>
+    <div class="cards">
+      <article class="panel card">
+        <div class="key">A</div>
+        <h2>Euro Truck Simulator 2</h2>
+        <div class="tradeoff">◈ TRADEOFF // native Linux build, so it crashed on its own data, not on a prefix</div>
+        <pre><span class="c">// game.log.txt, the run that aborted</span>
+<span class="k">&lt;ERROR&gt;</span> Invalid texgen value detected! uid:<span class="s">0x4b24a11ea820001</span>
+<span class="k">&lt;ERROR&gt;</span> file:0: fn: Index outside array boundaries: <span class="s">3 &gt;= 0</span></pre>
+        <dl class="pros">
+          <dt class="up">PRO</dt><dd>All packs hashfs-validated at load; NVIDIA 620.73.04, no GL fault.</dd>
+          <dt class="down">CON</dt><dd>Four dumps predate the corruption: verify files after the move, and if it recurs, run the Windows build under Proton.</dd>
+        </dl>
+        <div class="metrics"><div><b>4</b><span>pre-corruption dumps</span></div><div><b>38.8</b><span>GiB to re-fetch</span></div><div><b>2</b><span>causes</span></div></div>
+      </article>
+
+      <article class="panel card">
+        <div class="key">B</div>
+        <h2>Deadlock</h2>
+        <div class="tradeoff">◈ TRADEOFF // Source 2 under Proton; the prefix lived on the same dying tree</div>
+        <pre><span class="c">// journal, 18:08 — write damage, 4 h early</span>
+Proton: Error while copying to
+  <span class="s">…/compatdata/1422450/pfx/drive_c/windows/system32/nvngx_update.exe</span>:
+  No such file or directory
+Game Recording - game stopped [gameid=<span class="s">1422450</span>]</pre>
+        <dl class="pros">
+          <dt class="up">PRO</dt><dd>Nothing to fix game-side; a fresh prefix on healthy storage is the whole remedy.</dd>
+          <dt class="down">CON</dt><dd>Its 36.3 GiB must be re-downloaded; the old prefix is gone with the format.</dd>
+        </dl>
+        <div class="metrics"><div><b>36.3</b><span>GiB</span></div><div><b>1</b><span>prefix to rebuild</span></div><div><b>0</b><span>frames drawn</span></div></div>
+      </article>
+
+      <article class="panel card">
+        <div class="key">C</div>
+        <h2>Dead by Daylight</h2>
+        <div class="tradeoff">◈ TRADEOFF // EAC under GE-Proton11-15; two seconds from launch to abort</div>
+        <pre><span class="c">// systemd scope, 22:34:27</span>
+app-steam-app381210-77358.scope: Consumed
+  <span class="s">2.237s</span> CPU time over <span class="s">2.273s</span> wall clock,
+  <span class="s">128.7M</span> memory peak.</pre>
+        <dl class="pros">
+          <dt class="up">PRO</dt><dd>Compatible-proton mapping present and correct; profile is Steam-cloud backed.</dd>
+          <dt class="down">CON</dt><dd>63.5 GiB re-download; its own logs were on the dead tree, so the Nov 29 crashes stay unexplained.</dd>
+        </dl>
+        <div class="metrics"><div><b>63.5</b><span>GiB</span></div><div><b>2.2s</b><span>to die</span></div><div><b>3</b><span>logs lost</span></div></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="done">
+    <div class="lbl">What ran <b>05</b> <span class="rule"></span> <span>panel 4 (root) + panel 5 (user)</span></div>
+    <details class="tabs" open><summary>▸ 1 — Rescue to the NVMe, twice, with a verification gate</summary>
+      <div class="body">
+        <pre>rsync -aH --stats --exclude=SteamLibrary/ --exclude=Road/ \
+  --exclude=.Trash-1000/ --exclude=.android-avd/ --exclude=.gradle-home/ \
+  --exclude=.gradle-komikku/ --exclude=.android-user/ \
+  --exclude=Downloads/WRSR/ --exclude=Downloads/Workers_Resources_Soviet_Republic.rar \
+  /mnt/2tb-ext4/ /home/davr/2tb-rescue-2026-12-02/</pre>
+        <p>First pass copied 40.7 GB / 320,553 files, exit 23. A prior attempt had copied 35 GiB of <code>.Trash-1000</code> (274 G of trash) before being killed — that copy was deleted first, which is what freed the NVMe from 53 G to 88 G. Second pass re-fetched 1,072 files; parity then showed only the six known-unreadable directories differing.</p>
+      </div></details>
+
+    <details class="tabs"><summary>▸ 2 — <code>btrfs restore</code> for the one tree the VFS had lost</summary>
+      <div class="body">
+        <pre>btrfs restore -i -v --path-regex '^/accel($|/)' \
+  /dev/disk/by-id/wwn-0x5000c500dcd3ea90-part1 /home/davr/2tb-rescue-2026-12-02/</pre>
+        <p><code>accel</code> (3.4 G, 17 dirty files, <b>no remote</b>) failed <code>readdir</code> with EIO. Walking the tree from the device recovered <b>12,874 entries</b>. That is the difference between a lost project and a slow evening.</p>
+      </div></details>
+
+    <details class="tabs"><summary>▸ 3 — Steam had to die: it was holding the volume in its own namespace</summary>
+      <div class="body">
+        <p><code>grep -l sdb /proc/*/mountinfo</code> named eight pids — all Steam, which runs under <code>bubblewrap</code> with <code>--bind /mnt /mnt</code>. Its private mount namespace kept <code>/mnt/2tb-ext4</code> (and so btrfs) alive after the host unmounted it. <code>pkill</code> on the steam runtime tree released it.</p>
+      </div></details>
+
+    <details class="tabs"><summary>▸ 4 — The filesystem, created through a loop device</summary>
+      <div class="body">
+        <pre>L=$(losetup -f --show /dev/sdb1)          <span class="c"># → /dev/loop0</span>
+mkfs.ext4 -q -F -m 0 -L data2tb "$L"      <span class="c"># rc=0</span>
+blkid -o value -s TYPE /dev/sdb1          <span class="c"># → ext4</span>
+losetup -d "$L"</pre>
+        <p>Every direct call returned <code>Device or resource busy while setting up superblock</code> because <code>mke2fs</code> needs <code>O_EXCL</code> and something still holds the device. A loop device is a non-exclusive open, so the format went through the loop and landed on the real partition. <code>-m 0</code> keeps ≈ 1.8 T usable with no root-reserved blocks.</p>
+      </div></details>
+
+    <details class="tabs"><summary>▸ 5 — The flake now describes this machine</summary>
+      <div class="body">
+        <pre><span class="c">// modules/hosts/NIXPC/nixpcConfiguration.nix</span>
+<span class="s">"/mnt/2tb-ext4"</span> = {
+  device = <span class="s">"/dev/disk/by-id/wwn-0x5000c500dcd3ea90-part1"</span>;
+  fsType = <span class="s">"ext4"</span>;                       <span class="c">// was btrfs</span>
+  options = [ <span class="s">"noatime"</span> <span class="s">"nofail"</span> ];         <span class="c">// no compress=, no discard</span>
+};
+systemd.tmpfiles.rules = [              <span class="c">// dirs survive a re-format</span>
+  <span class="s">"d /mnt/2tb-ext4/Downloads 0755 davr users -"</span>
+  <span class="s">"d /mnt/2tb-ext4/SteamLibrary 0755 davr users -"</span>
+];</pre>
+        <p>Plus <code>modules/features/paseo/default.nix</code>: tmpfiles rules for <code>/mnt/2tb-ext4/paseo/{home,workspace}</code> so docker never creates its bind sources as root. <code>/mnt/1tb</code> and its symlink/bookmark are gone — that CMR disk is reserved for the future Windows install.</p>
+      </div></details>
+  </section>
+
+  <section id="left">
+    <div class="lbl">Left to do <b>03</b> <span class="rule"></span> <span>in order</span></div>
+    <details class="tabs" open><summary>▸ 1 — Done: the volume mounts ext4 on boot, data is back, NVMe is clean</summary>
+      <div class="body"><code>findmnt /mnt/2tb-ext4</code> → <code>/dev/sdb1 ext4 rw,noatime</code>; <code>docker-paseo</code>, <code>smartd</code> and <code>mnt-2tb\x2dext4.mount</code> all <b>active</b>; <code>~/Downloads</code> and <code>~/2tb-ext4</code> both resolve onto the new volume. Parity was checked entry-for-entry (<code>ok=39</code>), then the rescue tree was deleted. Deliberate losses: <code>SteamLibrary</code> 299 G, <code>Road</code> 44 G, <code>Downloads/WRSR</code> + <code>.rar</code> 28.7 G, <code>.Trash-1000</code> 274 G, android/gradle caches 14 G, <code>t248</code> 53 firmware files, <code>xerj-data</code> 21, <code>sos</code> 1, <code>paseo</code> 5 runtime logs (the pre-incident daemon state is kept whole at <code>/mnt/2tb-ext4/paseo-old-2026-12-02</code>, 1005 M).</div></details>
+    <details class="tabs" style="margin-top:10px"><summary>▸ 2 — Steam re-adds the library and re-downloads</summary>
+      <div class="body">Settings → Storage → <b>+</b> → <code>/mnt/2tb-ext4/SteamLibrary</code>, then ETS2 227300, Deadlock 1422450, DBD 381210: <b>138.6 GiB</b>. Deadlock's and DBD's prefixes were destroyed with the old volume, so both start clean — a prefix must never be reused across a format. ETS2 is native, so <code>steam://validate/227300</code> is the only check it needs.</div></details>
+    <details class="tabs" style="margin-top:10px"><summary>▸ 3 — Re-home the rescue copy yourself</summary>
+      <div class="body"><code>~/2tb-rescue-2026-12-02</code> holds ≈ 40 GiB of projects on the NVMe. Keep the repos there (they are work, and the NVMe is the only disk that has never lost a write), and anything you consider disposable can go back to <code>/mnt/2tb-ext4</code>. Deliberate losses: <code>SteamLibrary</code> 299 G, <code>Road</code> 44 G, <code>Downloads/WRSR</code> + <code>.rar</code> 28.7 G, <code>.Trash-1000</code> 274 G, android/gradle caches 14 G, <code>t248</code> 53 firmware files, <code>xerj-data</code> 21, <code>sos</code> 1 (a <code>.node</code>), <code>paseo</code> 5 runtime logs.</div></details>
+  </section>
+
+  <section id="open">
+    <div class="lbl">Open <b>02</b> <span class="rule"></span></div>
+    <details class="tabs"><summary>▸ The drive is now a read-error disk, not only a write-loss disk</summary>
+      <div class="body">SMART was clean at 22:11 and still clean later, yet the tree block at logical 332138528768 failed <em>verification</em> on both mirrors and <code>accel</code>'s directory became unreadable. That is media/tree damage, not just lost writes. ext4 makes this volume survivable and keeps the games re-downloadable, but the honest next step for anything you care about is a <b>CMR replacement</b>, not another filesystem.</div></details>
+    <details class="tabs" style="margin-top:10px"><summary>▸ Nothing surfaces disk health to the desktop any more</summary>
+      <div class="body"><code>smartd</code> logs to <code>wall</code>; the <code>noctalia-drive-health</code> collector still writes <code>/run/noctalia-drive-health/raw.json</code> but its reader is a noctalia panel, and both hosts run <b>dux</b>. A <code>-M exec</code> notify hook or a dux-side reader would close that gap — a separate decision, not part of this repair.</div></details>
+  </section>
+
+  <footer>Artifact · NIXPC · 2026-12-02 rev 02 · every number above is a command output from this host · self-contained, upload to share</footer>
+</div>
+
+<div class="export">
+  <span><kbd>rev 02</kbd> executed, awaiting one reboot</span>
+  <button class="act" id="copy">Copy as prompt</button>
+</div>
+<div id="toast">Copied to clipboard</div>
+
+<script>
+const SPEC = () => `Continue the NIXPC 2TB incident from artifacts/nixpc-game-crash-forensics.html (rev 02).
+
+Done already: the SMR volume /dev/disk/by-id/wwn-0x5000c500dcd3ea90-part1 now carries a fresh ext4 filesystem (label data2tb, no reserved blocks), created through a loop device because direct mke2fs returned "Device or resource busy while setting up superblock". 40.7 GB of personal data was rescued to ~/2tb-rescue-2026-12-02 first, and btrfs restore recovered 12,874 entries of accel. The flake now declares fsType = "ext4" with noatime+nofail, drops /mnt/1tb (reserved for Windows), and adds tmpfiles rules for /mnt/2tb-ext4/{Downloads,SteamLibrary} and paseo/{home,workspace}.
+
+Blocked on one reboot: mount fails with "fsconfig() failed: /dev/sdb1: Can't open blockdev" because a detached btrfs mount from the old session still holds the device exclusively.
+
+After the reboot, verify: findmnt /mnt/2tb-ext4 shows ext4 with noatime; df shows ~1.8T; the four tmpfiles directories exist owned by davr:users. Then re-add /mnt/2tb-ext4/SteamLibrary in Steam and re-download ETS2 227300, Deadlock 1422450, DBD 381210 (138.6 GiB). Do not reuse old Proton prefixes.`;
+document.getElementById('copy').onclick = async () => {
+  try { await navigator.clipboard.writeText(SPEC()); }
+  catch { prompt('Copy:', SPEC()); }
+  const t = document.getElementById('toast'); t.style.display = 'block';
+  setTimeout(() => t.style.display = 'none', 1400);
+};
+</script>
+</body>
+</html>

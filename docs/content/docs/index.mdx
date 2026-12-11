@@ -1,0 +1,25 @@
+---
+title: dendritic
+description: Documentation for the dendritic-pattern master flake producing the NIXPC and ASAHI NixOS configurations.
+---
+
+`dendritic` is a dendritic-pattern master flake: it produces
+`nixosConfigurations.NIXPC` (`x86_64-linux`) and `nixosConfigurations.ASAHI`
+(`aarch64-linux`), and re-exports `overlays`, `packages`, `checks` and
+`apps`. It replaced a `~/.config/home-manager-v3` tree.
+
+| Host | System | Desktop | Notes |
+| --- | --- | --- | --- |
+| `NIXPC` | x86_64-linux | MangoWM + Dux shell | NVIDIA RTX 3050, gaming stack, the herdr daemon and its two bridges, Wayfinder Relay, pi-titler, Pi-Bolt |
+| `ASAHI` | aarch64-linux | MangoWM (default) + Niri + Dux shell | Apple Silicon via `nixos-apple-silicon`, builds everything locally |
+
+## Sections
+
+<Cards>
+  <Card title="Quickstart" href="./quickstart.mdx" description="What this repository is, the five contracts to hold before touching anything, and the cheapest orientation and verification commands." />
+  <Card title="Architecture" href="./architecture/index.mdx" description="Dendritic registration, host composition, the feature aspect model, bundles, flake inputs and pinning, and the colour source." />
+  <Card title="Integrations" href="./integrations/index.mdx" description="The Dux shell and MangoWM, funes memory, the gaming and Steam stack, the Pi runtime tree, Pi-Bolt, pi-titler and the Wayfinder dashboard." />
+  <Card title="Operations" href="./operations/index.mdx" description="The herdr daemon and agent fleet, local services and tailnet publishing, and runtime state in a git-owned tree." />
+  <Card title="Testing" href="./testing/index.mdx" description="The verification ladder and the subsystem probes that catch what an eval cannot." />
+  <Card title="Workflows" href="./workflows/index.mdx" description="Adding a feature, changing a host, and rebuilding and deploying a machine." />
+</Cards>

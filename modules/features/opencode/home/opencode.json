@@ -1,3 +1,77 @@
 {
-  "$schema": "https://opencode.ai/config.json"
+  "$schema": "https://opencode.ai/config.json",
+  "mcp": {
+    "servers": {
+      "funes": {
+        "type": "local",
+        "command": [
+          "funes",
+          "mcp",
+          "crenoo/funes-memory"
+        ],
+        "environment": {
+          "HF_HUB_USER_AGENT_ORIGIN": "funes; agent/opencode"
+        },
+        "disabled": false
+      },
+      "browse": {
+        "type": "local",
+        "command": [
+          "/home/davr/.local/bin/browse",
+          "mcp"
+        ],
+        "cwd": "/home/davr",
+        "pool": true,
+        "environment": {
+          "OPENCODE_BROWSER_RUNTIME": "auto-update"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "package": "@mattietk/opencode-clef-guard",
+      "options": {
+        "model": "clef-flash",
+        "askThreshold": 0.53,
+        "denyThreshold": 0.74,
+        "actions": [
+          "shell",
+          "edit",
+          "read",
+          "grep",
+          "glob",
+          "webfetch",
+          "external_directory",
+          "opencode_read_mcp_resource",
+          "browse_navigate",
+          "browse_click",
+          "browse_fill",
+          "browse_type",
+          "browse_press",
+          "browse_select",
+          "browse_drag",
+          "browse_eval",
+          "browse_dialog",
+          "browse_upload",
+          "browse_emulate",
+          "browse_webmcp",
+          "browse_settings",
+          "browse_tabs",
+          "browse_recording",
+          "browse_network",
+          "browse_console"
+        ]
+      }
+    },
+    "oh-my-opencode-slim@3.0.9",
+    {
+      "package": "opencode-tps-meter@latest",
+      "options": { "showElapsed": true, "enableColorCoding": true }
+    },
+    {
+      "package": "git+https://github.com/anomalyco/opencode-plugin-lane.git#161c20b88d25aba19a4677a9c736800d75d199dc",
+      "options": { "executable": "lane", "dirty": true }
+    }
+  ]
 }

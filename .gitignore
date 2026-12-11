@@ -18,3 +18,14 @@ modules/features/pi-coding-agent/home/agent/cache/
 modules/features/pi-coding-agent/home/agent/pi-sessions/index.sqlite
 modules/features/pi-coding-agent/home/agent/pi-sessions/index.sqlite.lock.sqlite
 modules/features/pi-coding-agent/home/agent/toolcall-audit.jsonl
+
+# CodeGraph index (Tersio add-on; `~/.tersio/codegraph/bundles` holds the
+# runtime, this is the per-project database it writes into the repo root).
+/.codegraph/
+# `nix build` result symlinks: machine-specific /nix/store paths, never source
+# (one under modules/system/ slipped into a checkpoint commit).
+result
+result-*
+# Backup copies of tracked config (`*.bak` beside the live file); checkpoint
+# commits swept one into the tree before this rule existed.
+*.bak

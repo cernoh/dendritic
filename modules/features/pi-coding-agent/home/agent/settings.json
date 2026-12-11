@@ -27,17 +27,14 @@
     "npm:pi-vision-tool",
     "npm:@quintinshaw/pi-dynamic-workflows",
     "./extensions/auto-router-utc.ts",
-    "npm:pi-auto-router",
-    {
-      "source": "npm:@bismawy/pi-arnative",
-      "extensions": [
-        "!extensions/todos.ts"
-      ]
-    },
-    "npm:@bismawy/pi-jev-eye",
-    "../../../../mnt/2tb-ext4/pi-lazy-extensions-clef"
+    "./extensions/headroom-proxy-port.ts",
+    "npm:pi-slate",
+    "npm:@bismawy/pi-decision-eye",
+    "../../../../mnt/2tb-ext4/pi-lazy-extensions-clef",
+    "npm:pi-plugin-manager",
+    "git:github.com/lucasamonrc/pi-auto-router"
   ],
-  "lastChangelogVersion": "1.4.0",
+  "lastChangelogVersion": "1.7.0",
   "pi-computer-use": {
     "mode": "path",
     "binaryPath": "${HOME}/.local/share/cua-driver/cua-driver"
@@ -54,12 +51,30 @@
   "defaultTools": [
     "+codemode"
   ],
-  "theme": "arnative-garden",
+  "theme": "system",
   "quietStartup": true,
   "terminal": {
     "showTerminalProgress": true
   },
-  "defaultProvider": "auto-router",
-  "defaultModel": "failover",
-  "hideThinkingBlock": false
+  "defaultProvider": "opencode-go",
+  "defaultModel": "deepseek-v4.1-flash",
+  "hideThinkingBlock": false,
+  "extensionChangelogVersions": {
+    "{\"source\":\"npm:pi-freeflow\",\"scope\":\"user\"}": "1.45.0",
+    "{\"source\":\"npm:pi-web-access\",\"scope\":\"user\"}": "0.48.0",
+    "{\"source\":\"npm:pi-subagents\",\"scope\":\"user\"}": "0.90.0",
+    "{\"source\":\"npm:pi-agent-browser-native\",\"scope\":\"user\"}": "0.9.60",
+    "{\"source\":\"npm:@andrewjacop/pi-herdr\",\"scope\":\"user\"}": "0.6.0",
+    "{\"source\":\"npm:pi-sessions\",\"scope\":\"user\"}": "0.24.0",
+    "{\"source\":\"npm:pi-commandcode-provider\",\"scope\":\"user\"}": "0.8.9",
+    "{\"source\":\"npm:pi-lazy-loader\",\"scope\":\"user\"}": "0.1.0",
+    "{\"source\":\"npm:@valdo766hi/pi-lazy-skill-tool\",\"scope\":\"user\"}": "0.3.1",
+    "{\"source\":\"npm:pi-context-view\",\"scope\":\"user\"}": "0.9.0",
+    "{\"source\":\"npm:pi-auto-router\",\"scope\":\"user\"}": "0.3.1",
+    "{\"source\":\"npm:pi-slate\",\"scope\":\"user\"}": "0.4.3",
+    "{\"source\":\"npm:@bismawy/pi-decision-eye\",\"scope\":\"user\"}": "0.1.1"
+  },
+  "extensions": [
+    "/home/davr/.local/share/opencode-console/cli/pi-extension.js"
+  ]
 }

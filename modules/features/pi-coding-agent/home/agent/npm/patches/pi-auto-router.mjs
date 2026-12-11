@@ -6,12 +6,47 @@
 // node patches/pi-auto-router.mjs           apply (idempotent)
 // node patches/pi-auto-router.mjs --check   verify only; exit 1 if missing
 
-import { readFileSync, writeFileSync } from "node:fs";
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const checkOnly = process.argv.includes("--check");
+
+// `settings.json` declares this package as `git:github.com/lucasamonrc/…`, so pi
+// clones it under the agent dir (`agent/git/<host>/<repo>`) and `npm install`
+// never sees it. A plain npm install of the same name lands in
+// `npm/node_modules` instead. Patch whichever checkout exists, and skip — not
+// fail — when neither does: this script is a `postinstall` hook, so a machine
+// that has the npm half but has not yet let pi reconcile its git packages must
+// not make `npm install` exit nonzero.
+//
+// The two checkouts are also *different extensions under one name*. The npm
+// release (`danialranjha/pi-auto-router` 0.3.1) is the policy-engine flavor:
+// `index.ts` + `src/types.ts` + `src/policy-engine.ts`, reading
+// `~/.pi/agent/extensions/auto-router.routes.json`. The git checkout
+// (`lucasamonrc/pi-auto-router` 0.1.x) is the earlier classifier-only flavor:
+// `src/{catalog,classifier,router,setup,cloudflare,config}.ts`, reading
+// `~/.pi/agent/auto-router.json`, with no policy engine and no place for these
+// hunks. Require the policy-engine files, so the wrong flavor is skipped with a
+// reason instead of reported as a broken patch.
+const candidates = [
+  join(root, "node_modules", "pi-auto-router"),
+  join(root, "..", "git", "github.com", "lucasamonrc", "pi-auto-router"),
+];
+const isPolicyEngineCheckout = (dir) =>
+  existsSync(join(dir, "package.json")) &&
+  existsSync(join(dir, "src", "types.ts")) &&
+  existsSync(join(dir, "src", "policy-engine.ts"));
+const packageRoot = candidates.find(isPolicyEngineCheckout);
+if (!packageRoot) {
+  const found = candidates.find((dir) => existsSync(join(dir, "package.json")));
+  const why = found
+    ? `${found} is the classifier-only git flavor (0.1.x), which has no policy engine`
+    : `no pi-auto-router checkout at ${candidates.join(" or ")}`;
+  console.log(`skip ${checkOnly ? "check" : "patch"} — ${why}`);
+  process.exit(0);
+}
 
 const patches = [
   {
@@ -88,7 +123,7 @@ const patches = [
 
 let failed = false;
 for (const patch of patches) {
-  const file = join(root, "node_modules", "pi-auto-router", patch.file);
+  const file = join(packageRoot, patch.file);
   let text;
   try {
     text = readFileSync(file, "utf8");

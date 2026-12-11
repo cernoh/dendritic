@@ -19,6 +19,10 @@
         user
         bootloader
         nixSettings
+        # Determinate Nix as the daemon/`nix.package` implementation on
+        # both hosts (features/determinate). In `core`, not a host list:
+        # whatever imports `core` runs Determinate Nix.
+        determinate
         hardware
         locale
       ];

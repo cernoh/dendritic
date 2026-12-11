@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "missionId": "c32f7f19-0c6b-4afe-9642-e4d359906042",
+  "projectRoot": "/mnt/2tb-ext4/warframe-arbitrage/.wt/cow-db-repositories-ea5z8n0p",
+  "recordPath": "/home/davr/.pi/agent/missions/projects/7e6f0a80053fecb3f7ad47f87f2013beabfabfd1fdcde1b611603a5bcc5da609/c32f7f19-0c6b-4afe-9642-e4d359906042.json",
+  "title": "[prompt redacted]",
+  "status": "completed",
+  "updatedAt": "2026-11-21T21:32:20.914Z",
+  "lastRunId": "chatcmpl-tool-b323e51852e014d5"
+}

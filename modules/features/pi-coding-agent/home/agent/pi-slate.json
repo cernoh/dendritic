@@ -1,0 +1,10 @@
+{
+  "version": 1,
+  "surfaces": [
+    "editor",
+    "sidebar",
+    "tool-cards"
+  ],
+  "density": "comfortable",
+  "progress": "dna-helix"
+}

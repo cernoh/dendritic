@@ -25,6 +25,11 @@ in
         bootvine
         nixpcDesktop
         nvidiaDrivers
+        # Full-performance profile: PPD/TLP/auto-cpufreq off, governor + AMD
+        # EPP/boost pinned, NVIDIA power limit raised to the card's maximum and
+        # persistence on, irqbalance across all 16 threads. NIXPC only — ASAHI
+        # imports system/watt instead (battery life first).
+        performance
         # smartmontools + smartd over the NVMe and the three SATA disks, plus
         # the noctalia drive-health plugin's root collector as a declared
         # service/timer pair; see system/disk-health.
@@ -82,10 +87,6 @@ in
         # NIXPC only: ASAHI does not run agents.
         wayfinder-dashboard
         ({ services.wayfinder-dashboard.tailscaleServe.enable = true; })
-        # pi-titler: local llama.cpp server that titles pi sessions with
-        # Qwen3-1.7B. NIXPC only (CUDA on the 3050); the package is also
-        # exposed as `packages.pi-titler` / `apps.pi-titler`.
-        pi-titler
         # Pi-Bolt: the same Pi coding agent compiled ahead of time to one
         # native executable. It reads the very same ~/.pi/agent tree that
         # `pi-coding-agent` (from attrs/programming) owns, so settings,
@@ -95,12 +96,10 @@ in
         # build needs AVX2; see features/pi-bolt/AGENTS.md for the pin, the
         # variant table, and why the binary must not be re-patched.
         pi-bolt
-        # Steam client unlock stack (SLSsteam, Millennium, ACCELA, SteaMidra,
-        # CloudRedirect). NIXPC only: ASAHI runs no Steam client. It imports
-        # upstream's modules file by file and swaps CloudRedirect's dead
-        # upstream for a live mirror — see features/nix-crab/AGENTS.md before
-        # touching either.
-        nix-crab
+        # Ghidra 12.2 plus GHIDRA_INSTALL_DIR, so REA's Ghidra
+        # provider can start at all; without the variable it
+        # reports `not_configured` and analyses nothing.
+        ghidra
         wheel
       ]
       ++ hardwareProfiles;

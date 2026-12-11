@@ -10,7 +10,7 @@ auto-registered by [import-tree](https://github.com/vic/import-tree) — see the
 | Host | System | Desktop | Notes |
 |---|---|---|---|
 | `NIXPC` | x86_64-linux | MangoWM + Dux Shell | NVIDIA GPU, gaming (Steam bundle + tools), MCP containers, Paseo web UI on the tailnet |
-| `ASAHI` | aarch64-linux | MangoWM (default) + Niri + Dux Shell | Apple Silicon via [nixos-apple-silicon](https://github.com/tpwrules/nixos-apple-silicon), Widevine DRM Firefox |
+| `ASAHI` | aarch64-linux | MangoWM (default) + Niri + Dux Shell | Apple Silicon via [nixos-apple-silicon](https://github.com/nix-community/nixos-apple-silicon), Widevine DRM Firefox |
 
 ## Rebuild
 
@@ -26,6 +26,19 @@ sudo nixos-rebuild switch --impure --flake ~/.config/dendritic#ASAHI
 `/etc/nixos/hardware-configuration.nix` (which stays out of this repo by design).
 Evaluated anywhere else, hosts fall back to a placeholder root filesystem —
 evaluation still succeeds, deploys only happen from the machine itself.
+
+First switch to Determinate Nix on a host still running upstream Nix (once
+per host): upstream's install flags add its cache explicitly — the cache is
+also persisted in this flake's substituter lists, but a root rebuild may not
+accept the flake's `nixConfig`, so pass them anyway. Later switches need no
+flags.
+
+```sh
+sudo nixos-rebuild switch --impure \
+  --option extra-substituters https://install.determinate.systems \
+  --option extra-trusted-public-keys cache.flakehub.com-3:hJuILl5sVK4iKm86JzgdXW12Y2Hwd5G07qKtHTOcDCM= \
+  --flake ~/.config/dendritic#<HOST>
+```
 
 The `fish` feature adds `nom-switch`, which runs the same command through
 [nix-output-monitor](https://github.com/maralorn/nix-output-monitor) so a long
@@ -45,15 +58,17 @@ export `flake.homeManagerModules.<name>`; host presets and the HM glue wire them
 | Feature | What importing it enables |
 |---|---|
 | `act` | GitHub Actions local runner via [nektos/act](https://github.com/nektos/act); composes `docker`, ships a default runner image in `~/.actrc`. Enabled by the `desktop` bundle |
+| `assella` | **NIXPC only**, through the `gaming` bundle. [niwia/ASSella](https://github.com/niwia/ASSella) (an ACCELA fork) from the [ASSella-nix](https://github.com/UltimatePlayer97/ASSella-nix) flake input, bumped past its v3.1.1 pin to the current niwia tag (v3.3.0beta2) by `features/assella/_assella.overlay.nix`, with `propagatedBuildInputs` extended from the app's own `requirements.in` — upstream's list lags it, and each missing module was a `ModuleNotFoundError` at launch (`rich` on the GUI startup path) |
 | `computer-use` | Wayland desktop-control toolchain: `grim`, `slurp`, `wtype`, `wlrctl`, `wlr-randr`, `wayland-utils`. Enabled by the `desktop` bundle |
 | `dcalendar` | Dux calendar ([dux-calendar](https://github.com/duxlabs-dev/dux-calendar)) as `programs.dank-calendar` on the home-manager half; upstream also has a NixOS half that defines the same `dcal.service`, so only one may be imported. Lives in `features/dux/` (`calendar.nix`) |
+| `determinate` | [Determinate Nix](https://determinate.systems/nix/) as the system Nix implementation on both hosts: upstream's one NixOS module imported whole through `core`, owning `nix.package` and the nix-daemon (`determinate-nixd`), with its install cache persisted in the dual-homed substituter lists. The input must not follow `nixpkgs` (upstream publishes its builds against its own locked nixpkgs-weekly), and the generated `nix.conf` lands at `nix/nix.custom.conf` under the nixd-managed main file |
 | `dms` | Dux Modular Shell ([dux-shell](https://github.com/duxlabs-dev/dux-shell)), the maintained DMS fork: bar, panels, launcher, lock screen, dynamic wallpaper theming via matugen, as `programs.dank-material-shell`. NixOS half wires the system services its widgets need (UPower, geoclue2, power-profiles-daemon, polkit); the home-manager half owns `dms.service` and the shell's feature flags. Lives in `features/dux/` (`shell.nix`) |
 | `dms-greeter` | greetd login UI matching the Dux shell ([dux-greeter](https://github.com/duxlabs-dev/dux-greeter)) as `programs.dms-greeter`, run on MangoWM; NixOS half only, since a greeter runs before any user session. Lives in `features/dux/` (`greeter.nix`) |
 | `dsearch` | Indexed filesystem search daemon behind the shell's search panel ([dux-search](https://github.com/duxlabs-dev/dux-search)) as `programs.dsearch`; home-manager only — upstream publishes no NixOS module. Lives in `features/dux/` (`search.nix`) |
 | `dux` | The whole dux suite in one import: shell, greeter, search, calendar — the one directory (`features/dux/`) that holds all four, so the shell's settings are identical on NIXPC and ASAHI. Both hosts import it in place of `noctalia` + `noctaliaGreeter`, and it also contributes the shell's compositor keys through `dendritic.mango.extraBinds` (launcher on `SUPER+D`, screenshots on `SUPER+SHIFT+S` / `CTRL+Print` / `ALT+Print`) |
 | `docker` | Docker runtime + compose CLI; sibling module `mcpContainers` provisions the omp MCP stack (scrapling :8000, agentwebsearch-mcp :8902) as systemd-managed oci-containers |
 | `easyeffects` | [EasyEffects](https://github.com/wwmm/easyeffects) the way its wiki documents a NixOS install: HM `services.easyeffects.enable` plus NixOS `programs.dconf.enable`, so presets persist through dconf instead of shipping as a bare system package. Imported by the `audio` system module |
-| `fish` | fish shell config + companion CLI tools (direnv hook comes from `programming`) |
+| `fish` | fish shell config + companion CLI tools (**packages `direnv` itself** and sources the hook from PATH; `programming` owns `programs.direnv`/`use flake`) |
 | `flatpak` | Declarative Flatpak management via [nix-flatpak](https://github.com/gmodena/nix-flatpak): OBS Studio, Sober, and the pinned Spotifast and [Nuvio](https://github.com/NuvioMedia/NuvioDesktop) release bundles on NIXPC (all x86_64-only); no apps on ASAHI |
 | `funes` | [funes](https://github.com/huggingface/funes) agent-memory CLI via overlay (`overlays.funes`, `packages.funes`); pinned upstream release binary. Ships the binary only — `funes add pi` is a one-time interactive step you run yourself, because it edits pi's git-tracked config |
 | `gaming-tools` | Lutris, MangoHud, Wine, Vulkan tooling and friends — beyond Steam |
@@ -61,12 +76,15 @@ export `flake.homeManagerModules.<name>`; host presets and the HM glue wire them
 | `herdr` | **NIXPC only.** The [`herdr`](https://herdr.dev) daemon itself: `herdr server` as a systemd user service, so the multiplexer every other herdr thing attaches to is owned by a unit rather than by whichever client connects first. Its PATH carries `git` (herdr has no in-process git and shells out for every worktree operation), and the start job stays open until the API socket answers, so `herdr-web`, `herdr-web-ui`, and `wayfinder-dashboard` can order `After=herdr.service` and never spawn a detached daemon of their own |
 | `herdr-web` | **NIXPC only.** Mobile web UI for `herdr` ([eyalev/herdr-web](https://github.com/eyalev/herdr-web)): the bridge runs as a systemd user service on loopback, with `node-pty` compiled so panes reflow to the phone width. NIXPC publishes it on the tailnet through `tailscale serve` |
 | `herdr-web-ui` | **NIXPC only.** The other herdr client ([devswha/herdr-web-ui](https://github.com/devswha/herdr-web-ui)): a Bun server + React client with a chat view for agent panes, a file viewer, remote PCs over SSH, and web push. Built from a pinned release tag; `bun install --frozen-lockfile` runs in a fixed-output derivation, so `bun.lock` (and its xterm IME patch) decides the dependency tree, and its hash is the x86_64 tree. Runs as a systemd user service on loopback, `node` on PATH for the terminal sidecar. NIXPC publishes it on the tailnet through `tailscale serve`, beside `herdr-web` |
+| `hoard` | **NIXPC only**, through the `gaming` bundle: [rleeon/hoard](https://github.com/rleeon/hoard)'s `hoard` CLI and `hoardd` from a pinned release tarball, with the daemon as `hoard.service` under systemd --user, plus the same release's desktop AppImage as `hoard-desktop` (via `appimage-run`). No self-host server or admin CLI |
+| `lane` | [lane](https://github.com/lukeed/lane) copy-on-write Git worktrees (pinned prebuilt v0.2.0, musl-static) — ignored caches reflink-cloned under `.lane/trees/`, never committed; OpenCode worktrees go through it via `opencode-plugin-lane` in the `opencode` feature (`dirty: true`, last plugin), and fish sources its shellenv hook. All worktree work: `lane new [--dirty]` → `lane check` → `lane merge` |
 | `lazygit` | lazygit built by this flake, into `environment.systemPackages` |
 | `leetcode` | LeetCode runner (kawre/leetcode.nvim) inside nvf: fzf-lua picker + plenary/nui/devicons bundled, `<leader>l*` bindings, login via `:Leet cookie update` |
 | `mango` | MangoWM session on both hosts; the settings both hosts share live in the feature, the machine facts (outputs, GPU env, monitor binds, gaps) in each host's `_mango-settings.nix` |
 | `niri` | Niri compositor + session on ASAHI, live-editable `config.kdl` |
 | `nautilus` | Nautilus file manager (replaces Thunar) plus gvfs, and the default handler for `inode/directory`. Enabled by the `desktop` bundle |
 | `nixpc-desktop` | NIXPC desktop application suite (browsers, media, utilities) |
+| `nix-crab` | **NIXPC only.** Declarative Steam via [nix-crab](https://github.com/DarkReaperBoy/steamlauncher) (the maintained continuation of ItszFinn/nix-crab), now one flat `programs.nix-crab.*` block: SLSsteam injected into the Steam package through `LD_AUDIT`, proton-ge as a compat tool, protontricks, plus `protonup-qt`. No home-manager — user files, where any are enabled, are written by activation snippets. nix-crab is the sole owner of `programs.steam` (it replaced the deleted `steam` feature), and every option that would let Nix own a tool's config file — `slssteam.manageConfig`, steam-config-nix per-game writes, ACCELA's seeded config — is off |
 | `noctalia` | Noctalia desktop shell v5 (bars, panels, launcher, lock screen); settings are per-host. Includes the `cernoh/terminal` panel plugin and its `ghostty-term` helper (libghostty-vt) |
 | `noctalia-greeter` | greetd login UI matching Noctalia; each host picks `--session <compositor>` inline |
 | `nushell` | nushell as secondary interactive shell, incl. `nixpc-rebuild` / `asahi-rebuild` helpers |
@@ -74,18 +92,20 @@ export `flake.homeManagerModules.<name>`; host presets and the HM glue wire them
 | `omp` | [Oh My Pi](https://github.com/can1357/oh-my-pi) agent CLI via overlay (`overlays.omp`, `packages.omp`); `~/.omp` symlinked out-of-store |
 | `opencode` | OpenCode agent CLI config tree, out-of-store |
 | `paseo` | Paseo daemon and its bundled web UI as a Docker container, generated by [compose2nix](https://github.com/aksiksi/compose2nix) from `compose.yaml`; state lives on the 2TB ext4 disk, a child image adds the agent CLIs, and `tailscale serve` publishes the UI on the tailnet. NIXPC only |
+| `performance` | **NIXPC only.** Full-performance profile, counterpart to ASAHI's `system/watt`: force-disables power-profiles-daemon/TLP/auto-cpufreq, pins the governor and AMD EPP/boost at boot, raises the NVIDIA power limit to the card's reported maximum with persistence mode on, and enables irqbalance across all 16 threads. No kernel flags |
 | `pi-bolt` | [Pi-Bolt](https://github.com/opensec-git/Pi-Bolt) — the same Pi coding agent compiled ahead of time to one native executable (~10× sooner to first prompt, a fraction of Node's CPU and memory), installed as `pi-bolt` via overlay (`overlays.pi-bolt`, `packages.pi-bolt`). Pinned upstream release binary; it reads the very same `~/.pi/agent` tree as `pi-coding-agent`, so settings, extensions, skills and the theme are shared. The pinned release embeds its own Pi build, so its version can differ from `pkgs.pi-coding-agent`. NIXPC only |
-| `pi-titler` | **NIXPC only.** Local llama.cpp router holding Qwen3-1.7B Q4_K_M on `127.0.0.1:8080`, used only to name pi sessions, so tab titles cost no API call and survive being offline. Router preset with `load-on-startup` so the model is already resident when a title is asked for; the GGUF is pinned by commit and hash, and CUDA is a nixpkgs config flag (`cudaSupport`), so aarch64 would get the CPU build. Losing the server degrades titles to the session's own model |
 | `posy-cursors` | Posy cursor themes |
 | `prismlauncher` | [Prism Launcher](https://prismlauncher.org/) Minecraft launcher (HM `programs.prismlauncher`); instances on the 2TB disk. NIXPC only |
 | `programming` | Dev environment: git, direnv, tmux, zellij, gh, editors' companions |
 | `retrosmart-cursor` | Retrosmart `mac-ish` cursor theme, recolored with the sepia palette (`outline` = `text`, `fill` = `base`); built from a pinned source tree and set as the pointer cursor on both hosts |
+| `rom` | [rom](https://github.com/manic-systems/rom), the output monitor for Nix builds, from the tagged nixpkgs release into `environment.systemPackages`, with upstream's bash, zsh, fish and nushell completion install replicated on top because nixpkgs ships the binary only. Enabled by the `programming` bundle |
 | `scheme` | The flake-wide sepia palette: roles, base16, ANSI, the Noctalia palette document, the greeter palette, the omp theme, and the host wallpaper. Every themed feature nix renders itself reads this; GTK, Qt, MangoWM and the terminal are the exception and follow the Dux shell's runtime palette |
-| `steam` | `programs.steam` + protontricks + compat packages, plus `protonup-qt` in `environment.systemPackages` |
 | `stylix` | Loaded but deliberately not colouring GTK or Qt: both targets are off because the Dux shell's dynamic theming owns `~/.config/gtk-{3,4}.0/gtk.css` and the qt6ct colours. What remains is the non-colour scaffolding — HM's `gtk` options (theme, GTK4 mirror, stylix fonts) and a `qt` module pointed at `qt6ct`. Enabled by the `desktop` bundle |
+| `t3code` | T3 Code desktop (`programs.t3code`) with the headless server disabled (`server.enable = false` — the desktop spawns its own backend) and `t3code-desktop` wrapped with `--ozone-platform=x11`; home-manager-only, injected by the `programming` bundle through `home-manager.sharedModules` |
 | `usb-automount` | udev-triggered USB mounting under `/run/media/<user>` with mount/unmount notifications |
 | `vesktop` | [Vesktop](https://github.com/Vencord/Vesktop) — Discord client with Vencord built in (HM `programs.vesktop`), on both hosts. Declared settings merge into user-owned files (`mutableSettings`), because Vesktop and Vencord rewrite them at runtime; the sepia Discord theme ships as a theme file rather than QuickCSS, and both the theme and the splash colors read `self.scheme` |
 | `wayland-base` | Qt Wayland platforms, Chromium/Electron ozone flags, Firefox Wayland, fuzzel |
+| `wfhelper` | **NIXPC only**, through the `gaming` bundle: [WFHelper](https://github.com/WFHelper/WFHelper), a Warframe companion (inventory, relic/riven reward overlays, warframe.market prices, EE.log arbitrations), from a pinned x86_64 AppImage unpacked with `appimageTools.extract` and run through `appimageTools.wrapAppImage`, with its menu entry and icon. Also sets the host-wide `kernel.yama.ptrace_scope = 0` upstream requires for reading the running game's memory |
 | `widevine` | Widevine DRM-enabled Firefox (aarch64 — without it Netflix-class playback breaks on Asahi) |
 | `wayfinder-dashboard` | Wayfinder Relay: a mobile-first queue of open, unblocked tickets across project spaces, with a live terminal per running ticket and a slash-command bar read from the installed pi. Starting a ticket claims it on GitHub, creates a tab in that project's Herdr workspace, starts Pi, and submits the one-ticket Wayfinder brief; the ticket terminal reads the pane, sends keystrokes back, and offers pi's own `/commands` so answers and commands can be typed from the phone. A Deno systemd user service runs on loopback; NIXPC publishes it with `tailscale serve` |
 
@@ -96,7 +116,7 @@ modules/
   parts.nix           shared flake-parts plumbing: systems list, output-option declarations
   attrs/              machine-class bundles composing features by name
     desktop/            core + network + audio + usb-automount + home-manager glue
-    gaming/             the Steam + Sober bundle
+    gaming/             the Steam + Hoard game-save + WFHelper bundle
     programming/        system-side dev tools (HM side comes from the programming feature)
   features/<app>/     opt-in feature modules (the table above)
   features/_template/  copy this directory to start a new feature; `_` keeps it out of the flake
@@ -172,6 +192,14 @@ hosts, and a weekly flake-lock bump.
   the shell runs against. Names matter too: upstream's options are
   `programs.dank-material-shell`, `programs.dms-greeter`, `programs.dsearch` and
   `programs.dank-calendar`, none of which match this repo's feature names.
+- **The `determinate` input must not follow nixpkgs**: upstream builds
+  Determinate Nix and `determinate-nixd` against its own locked
+  nixpkgs-weekly and publishes them to `install.determinate.systems` (in both
+  substituter lists, with the `cache.flakehub.com-3` key); a follow changes
+  the store paths and every build becomes a local Nix compile. Only its
+  `nixosModules.default` is consumed (by `features/determinate`, imported by
+  `core`), and the generated `nix.conf` is retargeted to `nix.custom.conf`
+  under the nixd-managed main file — see `modules/features/determinate/AGENTS.md`.
 - **Noctalia inputs must not follow nixpkgs** (#179): upstream builds the shell
   and the greeter against its own locked nixpkgs and publishes them to
   `noctalia.cachix.org`. A follow changes every store path, so Nix substitutes
@@ -186,7 +214,7 @@ hosts, and a weekly flake-lock bump.
   invalidate a rejection. The registry (`flake.nixosHardwareProfiles`) is the
   only place a profile becomes applicable, so a bad upstream change reaches a
   host only through a key that host already names.
-- **Asahi bootchain builds locally**: tpwrules/nixos-apple-silicon publish no
+- **Asahi bootchain builds locally**: nix-community/nixos-apple-silicon publish no
   binary cache for linux-asahi/uboot-asahi/m1n1 (`nixos-apple-silicon.cachix.org`
   covers everything else), so every `asahi` input bump rebuilds the ~4 heavy
   bootchain derivations on the Mac (issue #73). Plan for it: reboot after a

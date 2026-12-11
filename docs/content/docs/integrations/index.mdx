@@ -1,0 +1,12 @@
+---
+title: Integrations
+description: The integrations this flake carries — the Dux shell and MangoWM, funes memory, the gaming and Steam stack, the Pi runtime tree, Pi-Bolt and the herdr identity, pi-titler, and the Wayfinder dashboard.
+---
+
+- [The Dux shell and MangoWM](dux-shell-and-mango.mdx) - How the four Dux inputs become four exported modules in one directory, why the upstream option names differ from the feature names, how the shell contributes its compositor keys through dendritic.mango.extraBinds, and how MangoWM's build-time validation turns a keyword or bind mistake into a failed rebuild.
+- [funes memory](funes-memory.mdx) - The pinned prebuilt funes binary that indexes past agent sessions into one memory, the packaging facts that decide whether it runs (interpreter rewrite in preFixup, installCheckPhase), and the two companion tools and scanner shim the push path cannot work without.
+- [The gaming and Steam stack](gaming-steam-stack.mdx) - The NIXPC-only gaming surface — nix-crab as the sole owner of programs.steam with SLSsteam injected through LD_AUDIT, the gaming bundle's proton extras, hoard's pinned client and its one sync unit, and per-host Flatpak lists whose admission test is the remote's arch matrix.
+- [Pi-Bolt and the herdr identity](pi-bolt-and-herdr-identity.mdx) - Pi-Bolt is the same Pi agent compiled ahead of time over the same ~/.pi/agent tree, so nothing about Pi is duplicated in its feature — what is load-bearing is the Bun ELF patch rules, the version skew against pkgs.pi-coding-agent, and reporting under herdr's own ("herdr:pi","pi") identity.
+- [The Pi runtime tree](pi-runtime-tree.mdx) - modules/features/pi-coding-agent/home/agent is symlinked to ~/.pi/agent, so this checkout IS pi's configuration — the installed extension set and its version floor, the npm/patches postinstall re-apply hooks, the pre-patched CodeGraph runtime, the PATH pi shim, and the theme activation that survives as an override.
+- [pi-titler](pi-titler.mdx) - One llama.cpp router holding Qwen3-1.7B Q4_K_M on 127.0.0.1:8080 so pi session titles cost no API call — the preset/model-id agreement across three files, reasoning=off, load-on-startup, the pinned GGUF, and how losing the server degrades instead of breaking.
+- [The Wayfinder dashboard](wayfinder-dashboard.mdx)

@@ -31,7 +31,12 @@
 { self, ... }:
 {
   flake.nixosModules.dux =
-    { config, lib, pkgs, ... }:
+    {
+      config,
+      lib,
+      pkgs,
+      ...
+    }:
     let
       # Store path, not a bare `dms`. A mango bind runs through `spawn_shell`,
       # whose PATH is whatever the session inherited — and the shell's own
