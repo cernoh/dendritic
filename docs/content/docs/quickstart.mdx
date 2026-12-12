@@ -30,8 +30,8 @@ only one host ships its home-manager half from its own NixOS module through
 
 **3. One colour source.** `modules/features/scheme` publishes `flake.scheme`, and
 every themed feature reads `self.scheme` instead of writing a hex. GTK, Qt,
-MangoWM, the terminal and the Pi TUI are the documented exception: they follow the
-Dux shell's wallpaper-derived matugen palette at runtime.
+MangoWM, the terminal, the Pi TUI and T3 Code are the documented exception: they
+follow the Dux shell's wallpaper-derived matugen palette at runtime.
 → `architecture/color-source-and-theming.mdx`
 
 **4. Some config trees are live symlinks into this checkout.** `~/.pi`,

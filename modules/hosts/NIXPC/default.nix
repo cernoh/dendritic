@@ -101,6 +101,11 @@ in
         # reports `not_configured` and analyses nothing.
         ghidra
         wheel
+        # Helium browser: upstream's signed Linux tarball repacked in-tree
+        # (`features/helium`); its NixOS module injects the home-manager
+        # half, and nixpc-desktop carries the same NVIDIA Vulkan-off flags
+        # as Brave. NIXPC only — ASAHI keeps Brave. See features/helium.
+        helium
       ]
       ++ hardwareProfiles;
   };

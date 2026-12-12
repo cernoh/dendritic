@@ -75,8 +75,8 @@ greetd. Nothing here names a colour — see `Local Contracts`.
   Noctalia's `cernoh/terminal` dropdown had no DMS equivalent (DMS's only
   `scratchpad` IPC target is Hyprland-gated), so `SUPER+SHIFT+T` was dropped
   rather than remapped.
-- **Theming is runtime, not build-time — the shell owns GTK, Qt, MangoWM and the
-  terminal.** `enableDynamicTheming` only puts `matugen` on PATH; the shell's
+- **Theming is runtime, not build-time — the shell owns GTK, Qt, MangoWM, the
+  terminal and (via a registered user template) T3 Code.** `enableDynamicTheming` only puts `matugen` on PATH; the shell's
   `matugenTemplate*` settings (all default on except Neovim) then write *include*
   files: `~/.config/gtk-{3,4}.0/dank-colors.css` (and `gtk.css` itself, which
   `gtk.sh` creates because nothing else owns it here), `~/.config/mango/dms/colors.conf`,
@@ -97,6 +97,11 @@ greetd. Nothing here names a colour — see `Local Contracts`.
   - `features/ghostty` names `--theme=dankcolors` and passes **no** explicit
     colour flags: an explicit colour key always beats a `theme` in any order, so
     keeping the old `--background`/`--palette` flags would pin the terminal.
+  - `features/t3code` has no DMS template to turn on, so it registers a user
+    template in `~/.config/matugen/dms/configs/t3code.toml` (the plugin-config
+    dir this runner appends to its merged config) writing one theme with both
+    palettes to `~/.t3/userdata/themes/matugen.json`; see
+    `features/t3code/AGENTS.md`.
   - `features/nvf`, `zellij`, `tmux` and `omp` stay on `self.scheme`. Neovim's
     template exists but defaults off, and turning it on needs a `settings` key —
     which this feature must not declare (previous bullet). DMS has no template

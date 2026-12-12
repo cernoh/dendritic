@@ -12,10 +12,11 @@ exclusion, `flake.nixosModules`/`flake.homeManagerModules` as values),
 (`flake.nix` + `modules/system/core/nix-settings.nix` stay in sync; an input
 whose packages upstream publishes to a cache MUST NOT follow `nixpkgs`), one
 color source (`self.scheme` from `modules/features/scheme` for everything nix
-renders and never a hardcoded hex; GTK, Qt, MangoWM, the terminal and the Pi
-TUI are the documented exception and follow the Dux shell's wallpaper-derived
-palette at runtime — the Pi TUI through `"theme": "system"`, which reads the
-terminal's own colors), `nixfmt` (RFC style) formatting.
+renders and never a hardcoded hex; GTK, Qt, MangoWM, the terminal, the Pi
+TUI and T3 Code are the documented exception and follow the Dux shell's
+wallpaper-derived palette at runtime — the Pi TUI through
+`"theme": "system"`, which reads the terminal's own colors, T3 Code through
+a matugen template this repo registers), `nixfmt` (RFC style) formatting.
 
 Verification ladder (cheapest first): `nix-instantiate --parse <file>` →
 `nix eval .#nixosConfigurations.<HOST>.config.<option> --impure` →
@@ -171,6 +172,10 @@ relevant child AGENTS.md
     - `modules/features/funes/` — pinned prebuilt `funes` binary plus its
       mandatory `hf` and `trufflehog` companions, no auto `funes add` →
       `modules/features/funes/AGENTS.md`
+    - `modules/features/helium/` — Helium browser, NIXPC only: upstream's
+      signed Linux tarball repacked in-tree, `helium-wrapper` launcher
+      chain, no nixpkgs/community-flake/Flatpak route →
+      `modules/features/helium/AGENTS.md`
     - `modules/features/hoard/` — pinned rleeon/hoard game-save CLI, GUI AppImage
       (`hoard-desktop`) and its `hoard.service` user daemon, NIXPC only, no
       overlay or upstream self-install/upgrade → `modules/features/hoard/AGENTS.md`
@@ -204,6 +209,10 @@ relevant child AGENTS.md
     - `modules/features/pi-bolt/` — Pi-Bolt release pin, the Bun ELF patch rules
       (interpreter yes, rpath never), version skew against
       `pkgs.pi-coding-agent` → `modules/features/pi-bolt/AGENTS.md`
+    - `modules/features/t3code/` — T3 Code desktop, server off, the X11
+      wrapper, and its matugen template (one theme covering both appearances,
+      written at wallpaper-change time, never by HM activation) →
+      `modules/features/t3code/AGENTS.md`
     - `modules/features/wayfinder-dashboard/` — mobile Wayfinder queue, project
       spaces, Herdr/Pi launches, per-ticket terminal →
       `modules/features/wayfinder-dashboard/AGENTS.md`

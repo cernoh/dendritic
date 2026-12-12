@@ -106,6 +106,14 @@
       "maxTokens": 65536
     },
     {
+      "id": "gpt-6.3-astra",
+      "name": "GPT-6.3 Astra (CC)",
+      "api": "openai-responses",
+      "reasoning": false,
+      "contextWindow": 1050000,
+      "maxTokens": 65536
+    },
+    {
       "id": "gpt-6.2-astra",
       "name": "GPT-6.2 Astra (CC)",
       "api": "openai-responses",
@@ -268,7 +276,7 @@
     {
       "id": "moonshotai/Kimi-K3.1-Pro",
       "name": "Kimi K3.1 Pro (CC)",
-      "api": "openai-responses",
+      "api": "openai-completions",
       "reasoning": true,
       "contextWindow": 1048576,
       "maxTokens": 65536
@@ -760,14 +768,6 @@
       "reasoning": true,
       "contextWindow": 256000,
       "maxTokens": 256000
-    },
-    {
-      "id": "stealth/tinsel-alpha:free",
-      "name": "Tinsel Alpha (CC)",
-      "api": "openai-responses",
-      "reasoning": false,
-      "contextWindow": 1048576,
-      "maxTokens": 65536
     },
     {
       "id": "stealth/crux-alpha:free",

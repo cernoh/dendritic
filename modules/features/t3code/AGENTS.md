@@ -1,0 +1,92 @@
+# T3 Code (`features/t3code`)
+
+## Purpose
+
+The T3 Code desktop client (`programs.t3code`, home-manager only, injected by
+the `programming` bundle): the enable switch, the server-off contract, the
+`--ozone-platform=x11` wrapper, a local version override to upstream's newest
+release while nixpkgs lags, and a Dux-matugen theme that follows the
+wallpaper in both appearances.
+
+## Ownership
+
+`default.nix` owns the package wrapper and the theme registration.
+`_t3code.pkg.nix` is the local version override (nixpkgs' derivation with
+version/src and the two lockfile hashes replaced; the only place the pinned
+upstream version and its hashes live).
+`matugen/t3code-theme.json` is the matugen template (data, not a nix module):
+it maps every T3 colour role onto an M3 role for both palettes and is the
+only place that mapping lives.
+
+## Local Contracts
+
+- **The version is overridden locally, temporarily.** nixpkgs' `t3code`
+  still carries 0.1.8, so `_t3code.pkg.nix` reuses nixpkgs' derivation and
+  wrapper unchanged and replaces only version/src plus the `pnpmDeps` and
+  resource-monitor `cargoHash` lockfile hashes (currently upstream
+  0.1.16), with the old `postPatch` dropped (upstream now defaults the
+  Vite host to `127.0.0.1` and commits its SPDX templates) and one
+  `undici` catalog-specifier alignment patch applied in both postPatches
+  (the pinned pnpm 12.9 cannot reconcile it frozen against the lockfile
+  pnpm 12.26 generated). Delete `_t3code.pkg.nix` and use `pkgs.t3code`
+  directly once the pinned nixpkgs reaches the target version; the bump
+  recipe and drift checklist are in that file's header.
+- **Theming is runtime, not build-time — the sixth matugen surface.** DMS has
+  no built-in T3 template, so this feature registers a user template in
+  `~/.config/matugen/dms/configs/t3code.toml` (the plugin-config dir DMS's
+  matugen runner appends to its merged config on every run; it never claims
+  the user's `~/.config/matugen/config.toml`). The template writes
+  `~/.t3/userdata/themes/matugen.json` on every wallpaper/theme change, and
+  `userSettings.defaultTheme = "matugen"` selects it. T3's light/dark/system
+  appearance switch then picks the matching half of that one file: dark base
+  (`appearance = "dark"` + `canvas`/`accent`) and a complete
+  `variants.light`. Every T3 colour role is present in both halves, mapped
+  from an M3 role (`{{colors.<role>.dark.hex}}` / `.light.hex`), so no
+  built-in colour leaks through a partial palette. Colours come from the
+  matugen run, never from `self.scheme`.
+- **`programs.t3code.themes` stays unset, on purpose.** Upstream's activation
+  copies each declared theme over `~/.t3/userdata/themes/<id>.json` on every
+  switch; a declared theme here would clobber the matugen output with a
+  build-time palette until the next wallpaper change. The matugen template
+  is the only writer of `matugen.json`. (T3 refuses symlinks in the themes
+  dir, which is why HM's `themes` copies at all — and why the template
+  writes a regular file directly.)
+- **A missing file is fine.** Before DMS's first matugen run at login,
+  `matugen.json` does not exist and T3 shows its built-in theme; DMS runs
+  matugen at startup, so the file appears without a rebuild.
+- **The server contract is the header of `default.nix`**: headless server
+  OFF (the desktop spawns its own backend; enabling both listens twice and
+  the desktop quits), desktop wrapped with `--ozone-platform=x11`.
+
+## Work Guidance
+
+- To retune the mapping, edit `matugen/t3code-theme.json` only — both
+  palettes use the same role table, dark in `colors`, light in
+  `variants.light`. A new T3 colour role must be added to both halves or it
+  falls back to the built-in palette for that half.
+- Verify a template edit by rendering it with the live matugen binary (see
+  Verification) before relying on a wallpaper change to do it.
+
+## Verification
+
+- `nix-instantiate --parse modules/features/t3code/default.nix`
+- `nix-instantiate --parse modules/features/t3code/_t3code.pkg.nix`
+- Build the overridden package (the `^out` is required — a bare `.drv`
+  path is realised as itself and builds nothing):
+  `nix build --no-link --print-out-paths "$(nix eval --impure --raw .#nixosConfigurations.NIXPC.config.home-manager.users.davr.programs.t3code.package.drvPath)^out"`
+  must succeed, and the output's `bin/t3 --help` must run (proves the
+  server bundle) while `bin/t3code-desktop` execs the 0.1.16 wrapper
+  with `--ozone-platform=x11`.
+- `nix eval .#nixosConfigurations.NIXPC.config.home-manager.users.davr.programs.t3code.userSettings --impure`
+  must report `defaultTheme = "matugen"`, and
+  `.config.xdg.configFile."matugen/dms/configs/t3code.toml".text` must name
+  the template input and `~/.t3/userdata/themes/matugen.json` as the output.
+- Render check (no rebuild, no wallpaper change): run the installed
+  `matugen` against the template with a config that imports the live
+  `~/.local/state/dms/dms-colors.json` palette, then confirm the output is
+  valid JSON with all 61 roles in both halves and `#rrggbb` values.
+- `nix flake check --impure` covers the eval.
+
+## Child DOX Index
+
+None.

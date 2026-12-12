@@ -1,11 +1,11 @@
 ---
 title: The colour source and theming exceptions
-description: How the sepia palette in modules/features/scheme becomes the flake-wide colour source through self.scheme, and how GTK, Qt, MangoWM, the terminal and the Pi TUI hand colour to the Dux shell's wallpaper-derived matugen palette at runtime instead.
+description: How the sepia palette in modules/features/scheme becomes the flake-wide colour source through self.scheme, and how GTK, Qt, MangoWM, the terminal, the Pi TUI and T3 Code hand colour to the Dux shell's wallpaper-derived matugen palette at runtime instead.
 ---
 
 `modules/features/scheme` is the single colour source for everything this flake
 renders. It publishes `flake.scheme`, and every themed feature reads
-`self.scheme` instead of writing a hex of its own. Five surfaces are the
+`self.scheme` instead of writing a hex of its own. Six surfaces are the
 documented exception: they follow the Dux shell's wallpaper-derived palette at
 runtime, because they must recolour when the wallpaper changes rather than when
 the flake is rebuilt.
@@ -93,7 +93,11 @@ then write *include* files from the current wallpaper:
 `~/.config/gtk-{3,4}.0/dank-colors.css` (and `gtk.css` itself),
 `~/.config/mango/dms/colors.conf`, `~/.config/ghostty/themes/dankcolors`,
 `~/.config/qt6ct/colors/matugen.conf` and `~/.config/qtengine/config.json`. A
-wallpaper change recolours all of them with no rebuild.
+wallpaper change recolours all of them with no rebuild. T3 Code is the one
+surface DMS has no built-in template for: `features/t3code` registers a user
+template in `~/.config/matugen/dms/configs/t3code.toml`, which the same runner
+appends to its merged config, so the shell writes T3's theme file on the same
+runs.
 
 `features/stylix` is loaded but colours nothing, on purpose. Both its halves set
 `targets.gtk.enable = false` and `targets.qt.enable = false`:
@@ -113,7 +117,7 @@ What stylix still owns is the non-colour scaffolding: `autoEnable = false`,
 font taken from `stylix.fonts`, and a `qt` module pointed at `qt6ct` for
 `QT_QPA_PLATFORMTHEME`.
 
-### The five surfaces that follow the wallpaper
+### The six surfaces that follow the wallpaper
 
 | Surface | How it gets its colour |
 | --- | --- |
@@ -122,6 +126,7 @@ font taken from `stylix.fonts`, and a `qt` module pointed at `qt6ct` for
 | MangoWM | `source_optional = /home/<user>/.config/mango/dms/colors.conf` |
 | the terminal | ghostty's `--theme=dankcolors` |
 | the Pi TUI | `"theme": "system"` in `~/.pi/agent/settings.json` |
+| T3 Code | the registered matugen template writing `~/.t3/userdata/themes/matugen.json`, selected by `defaultTheme = "matugen"` |
 
 Two of those are easy to break in a rebuild:
 
@@ -139,8 +144,21 @@ beats a `theme` in any order, which would pin the terminal to the build-time
 palette and silently ignore every matugen run. A missing theme file is not an
 error, so the terminal still starts before matugen has painted.
 
-The Pi TUI is the cheapest of the five: pi's own `system` theme builds its
+The Pi TUI is the cheapest of the six: pi's own `system` theme builds its
 palette from the terminal's reported colours, and ghostty's colours are the
 matugen output, so nothing is rendered or copied per wallpaper. The generated
 `~/.pi/agent/themes/sepia.json` stays as an explicit override (`/theme sepia`)
 and is not the live default.
+
+T3 Code needs more than a name reference, because its themes are whole JSON
+files the server publishes as environment themes. One matugen run carries
+both palettes (`{{colors.<role>.dark.hex}}` and `.light.hex`), so the
+registered template emits a single theme — dark base plus a complete light
+variant, every colour role mapped from an M3 role in both halves — to
+`~/.t3/userdata/themes/matugen.json`, and T3's appearance switch picks the
+matching half. `programs.t3code.themes` stays unset on purpose: upstream's
+activation copies declared themes over that directory on every switch, which
+would clobber the matugen output with a build-time palette. The server
+watches the themes directory and republishes `environmentThemes` when the
+file changes; before DMS's first run at login the file does not exist and T3
+simply shows its built-in theme.
