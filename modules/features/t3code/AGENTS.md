@@ -5,8 +5,8 @@
 The T3 Code desktop client (`programs.t3code`, home-manager only, injected by
 the `programming` bundle): the enable switch, the server-off contract, the
 `--ozone-platform=x11` wrapper, a local version override to upstream's newest
-release while nixpkgs lags, and a Dux-matugen theme that follows the
-wallpaper in both appearances.
+release while nixpkgs lags (with T3 Connect's public config baked in),
+and a Dux-matugen theme that follows the wallpaper in both appearances.
 
 ## Ownership
 
@@ -31,6 +31,17 @@ only place that mapping lives.
   pnpm 12.26 generated). Delete `_t3code.pkg.nix` and use `pkgs.t3code`
   directly once the pinned nixpkgs reaches the target version; the bump
   recipe and drift checklist are in that file's header.
+- **T3 Connect is enabled in the build, linked by the user.** Upstream
+  gates Connect on public config (Clerk publishable key, JWT template, CLI
+  OAuth client ID, relay URL); source builds without it report "T3 Connect
+  is unavailable in this build". `_t3code.pkg.nix` exports upstream's
+  production public identifiers (`.env.example`, the same values official
+  builds bake in — public by design, not secrets) in `preBuild`, so the
+  server, desktop and web bundles all embed them; runtime env still
+  overrides. Linking a T3 account is a one-time browser-OAuth user action
+  (`t3 connect` or the desktop's Connect settings) and stays outside Nix —
+  no credential is ever declared here. Deletion caveat: stock nixpkgs
+  builds bake no public config, so re-check Connect when the override goes.
 - **Theming is runtime, not build-time — the sixth matugen surface.** DMS has
   no built-in T3 template, so this feature registers a user template in
   `~/.config/matugen/dms/configs/t3code.toml` (the plugin-config dir DMS's
@@ -76,7 +87,9 @@ only place that mapping lives.
   `nix build --no-link --print-out-paths "$(nix eval --impure --raw .#nixosConfigurations.NIXPC.config.home-manager.users.davr.programs.t3code.package.drvPath)^out"`
   must succeed, and the output's `bin/t3 --help` must run (proves the
   server bundle) while `bin/t3code-desktop` execs the 0.1.16 wrapper
-  with `--ozone-platform=x11`.
+  with `--ozone-platform=x11`. The output's `bin/t3 connect --help` must
+  print connect usage, not "T3 Connect is unavailable" (proves the public
+  config baked in).
 - `nix eval .#nixosConfigurations.NIXPC.config.home-manager.users.davr.programs.t3code.userSettings --impure`
   must report `defaultTheme = "matugen"`, and
   `.config.xdg.configFile."matugen/dms/configs/t3code.toml".text` must name
