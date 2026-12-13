@@ -59,6 +59,7 @@ export `flake.homeManagerModules.<name>`; host presets and the HM glue wire them
 |---|---|
 | `act` | GitHub Actions local runner via [nektos/act](https://github.com/nektos/act); composes `docker`, ships a default runner image in `~/.actrc`. Enabled by the `desktop` bundle |
 | `assella` | **NIXPC only**, through the `gaming` bundle. [niwia/ASSella](https://github.com/niwia/ASSella) (an ACCELA fork) from the [ASSella-nix](https://github.com/UltimatePlayer97/ASSella-nix) flake input, bumped past its v3.1.1 pin to the current niwia tag (v3.3.0beta2) by `features/assella/_assella.overlay.nix`, with `propagatedBuildInputs` extended from the app's own `requirements.in` — upstream's list lags it, and each missing module was a `ModuleNotFoundError` at launch (`rich` on the GUI startup path) |
+| `bottles` | **NIXPC only**, through the `gaming` bundle: [Bottles](https://usebottles.com/) Wineprefix manager from nixpkgs (`pkgs.bottles`, a multiArch FHS wrapper) as a home package — the Lutris/Steam-adjacent route for non-Steam Windows games. No pin and no Nix-owned config: prefixes and settings stay app-managed under `~/.local/share/bottles` |
 | `computer-use` | Wayland desktop-control toolchain: `grim`, `slurp`, `wtype`, `wlrctl`, `wlr-randr`, `wayland-utils`. Enabled by the `desktop` bundle |
 | `dcalendar` | Dux calendar ([dux-calendar](https://github.com/duxlabs-dev/dux-calendar)) as `programs.dank-calendar` on the home-manager half; upstream also has a NixOS half that defines the same `dcal.service`, so only one may be imported. Lives in `features/dux/` (`calendar.nix`) |
 | `determinate` | [Determinate Nix](https://determinate.systems/nix/) as the system Nix implementation on both hosts: upstream's one NixOS module imported whole through `core`, owning `nix.package` and the nix-daemon (`determinate-nixd`), with its install cache persisted in the dual-homed substituter lists. The input must not follow `nixpkgs` (upstream publishes its builds against its own locked nixpkgs-weekly), and the generated `nix.conf` lands at `nix/nix.custom.conf` under the nixd-managed main file |
@@ -117,7 +118,7 @@ modules/
   parts.nix           shared flake-parts plumbing: systems list, output-option declarations
   attrs/              machine-class bundles composing features by name
     desktop/            core + network + audio + usb-automount + home-manager glue
-    gaming/             the Steam + Hoard game-save + WFHelper bundle
+    gaming/             the Steam + Hoard game-save + WFHelper + Bottles bundle
     programming/        system-side dev tools (HM side comes from the programming feature)
   features/<app>/     opt-in feature modules (the table above)
   features/_template/  copy this directory to start a new feature; `_` keeps it out of the flake
