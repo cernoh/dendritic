@@ -26,13 +26,17 @@
     {
       imports = modules;
 
-      # The gaming tools are a home-manager-only feature (lutris, mangohud,
-      # gamescope, wine/winetricks, vulkan diagnostics, nvidia-vaapi-driver).
-      # Inject them from this NIXPC-only bundle rather than the all-host HM
-      # set: importing `gaming` is the whole enable switch, and ASAHI never
+      # The gaming tools and Bottles are home-manager-only features
+      # (lutris, mangohud, gamescope, wine/winetricks, vulkan diagnostics,
+      # nvidia-vaapi-driver; Bottles' nixpkgs FHS wrapper). Inject them
+      # from this NIXPC-only bundle rather than the all-host HM set:
+      # importing `gaming` is the whole enable switch, and ASAHI never
       # sees the packages. `gaming-tools` used to be exported but imported
       # nowhere, so none of it was actually installed on this host.
-      home-manager.sharedModules = [ self.homeManagerModules.gamingTools ];
+      home-manager.sharedModules = [
+        self.homeManagerModules.gamingTools
+        self.homeManagerModules.bottles
+      ];
 
       # GameMode: lets games request the "performance" governor,
       # renice, and I/O priority while running.
