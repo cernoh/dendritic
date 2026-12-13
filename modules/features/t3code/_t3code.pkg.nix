@@ -31,6 +31,17 @@
 #     lockfile's concrete `8.12.4` (`ERR_PNPM_OUTDATED_LOCKFILE` in the
 #     deps fetch). `8.12.4` must stay equal to `catalog.undici` in
 #     upstream's `pnpm-workspace.yaml`.
+#   - T3 Connect enabled: upstream's production public config (`.env.example`:
+#     Clerk publishable key, JWT template name, CLI OAuth client ID, relay
+#     URL — public identifiers baked into official builds, not secrets) is
+#     exported in `preBuild`, so the server, desktop and web bundles embed
+#     it. Without it every surface reports "T3 Connect is unavailable in
+#     this build" (`apps/server/src/cloud/publicConfig.ts`:
+#     `hasCloudPublicConfig`). Runtime env still overrides the baked values.
+#     Linking an account (`t3 connect`, or the desktop's Connect settings —
+#     a browser OAuth/device-grant flow) is a one-time user action and
+#     stays outside Nix. Deletion caveat: stock nixpkgs builds bake no
+#     public config, so re-check Connect after dropping this override.
 #
 # Bump recipe (next upstream release, while still needed):
 #   1. `nix flake prefetch github:pingdotgg/t3code/v<VER>` -> new src hash
@@ -41,8 +52,9 @@
 #      `scripts/update-release-package-versions.ts` exists,
 #      `build:desktop` script, workspace package names
 #      (`@t3tools/monorepo`, `t3`, `@t3tools/desktop`, `@t3tools/scripts`),
-#      Electron/Node/pnpm majors vs the pinned nixpkgs, and whether the
-#      dropped `postPatch` assumptions still hold
+#      Electron/Node/pnpm majors vs the pinned nixpkgs, whether the
+#      dropped `postPatch` assumptions still hold, and whether
+#      `.env.example`'s T3 Connect public identifiers below still match
 #   4. delete this file and use `pkgs.t3code` directly once the flake's
 #      nixpkgs pin reaches the target version
 {
@@ -65,9 +77,29 @@ let
     substituteInPlace apps/server/package.json \
       --replace-fail '"undici": "catalog:"' '"undici": "8.12.4"'
   '';
+  # T3 Connect production public config, verbatim from upstream
+  # `.env.example` (the same values official release builds bake in).
+  # Public identifiers, not secrets — the publishable key is designed to
+  # ship in clients. Keep in sync with `.env.example` on every bump.
+  connectPublicConfig = {
+    clerkPublishableKey = "pk_live_Y2xlcmsudDMuY29kZXMk";
+    clerkJwtTemplate = "t3-relay";
+    clerkCliOAuthClientId = "hzxSgY2cH10sDU2r";
+    relayUrl = "https://relay.t3.codes";
+  };
   unwrapped = pkgs.t3code.passthru.unwrapped.overrideAttrs (old: {
     inherit version src;
     postPatch = undiciPatch;
+    # Bake T3 Connect's public config into all three bundles (see the
+    # header). Exported at the head of preBuild so the pnpm rebuild and
+    # `build:desktop` vite configs all read it via `loadRepoEnv`.
+    preBuild = ''
+      export T3CODE_CLERK_PUBLISHABLE_KEY=${connectPublicConfig.clerkPublishableKey}
+      export T3CODE_CLERK_JWT_TEMPLATE=${connectPublicConfig.clerkJwtTemplate}
+      export T3CODE_CLERK_CLI_OAUTH_CLIENT_ID=${connectPublicConfig.clerkCliOAuthClientId}
+      export T3CODE_RELAY_URL=${connectPublicConfig.relayUrl}
+    ''
+    + old.preBuild;
     pnpmDeps = pkgs.fetchPnpmDeps {
       pnpm = pkgs.pnpm_12;
       inherit (old) pname pnpmWorkspaces;

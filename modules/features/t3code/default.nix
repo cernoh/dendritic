@@ -67,6 +67,12 @@
 #   override reuses nixpkgs' derivation and wrapper unchanged, replacing
 #   only version/src and the two lockfile hashes. Delete it and use
 #   `pkgs.t3code` directly once the pinned nixpkgs reaches that version.
+# - T3 Connect is enabled in the build: `_t3code.pkg.nix` bakes upstream's
+#   production public config (Clerk publishable key, JWT template, CLI
+#   OAuth client ID, relay URL — public identifiers from `.env.example`,
+#   as in official builds) into the bundles; without it the nix build
+#   reports Connect unavailable. Linking a T3 account stays a user action
+#   outside Nix (`t3 connect`, or the desktop's Connect settings).
 {
   ...
 }:
