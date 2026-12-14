@@ -1,11 +1,12 @@
-# helium — Helium browser on NIXPC
+# helium — Helium browser on both hosts
 
 ## Purpose
 
 Installs [imputnet/helium](https://github.com/imputnet/helium) — a
 privacy-focused Chromium fork — from upstream's signed Linux binary
-tarball, repacked in-tree. Imported by `modules/hosts/NIXPC/default.nix`
-only; ASAHI does not import it and keeps Brave. Importing the NixOS module
+tarball, repacked in-tree. Both hosts import it: NIXPC (alongside Brave,
+which keeps its NVIDIA flag contract in `nixpc-desktop`) and ASAHI,
+where it replaces Brave wholesale. Importing the NixOS module
 is the enable switch: it injects the home-manager half
 (`homeManagerModules.helium`) through `home-manager.sharedModules`.
 
@@ -64,12 +65,26 @@ is the enable switch: it injects the home-manager half
   `modules/features/nixpc-desktop/AGENTS.md`. This feature adds no ozone
   flag of its own — the wrapper's hint is the generic half, the
   nixpc-desktop flags are the NVIDIA half.
-- **The profile is app-owned.** Helium's user-data dir is
-  `~/.config/net.imput.helium`; nothing here manages it (no `home.file`,
-  no declared preferences). Helium ships its own uBlock Origin fork, so
-  no extensions are declared either. The Linux tarball has no
-  self-updater — never run one; a pin bump in `_helium.pkg.nix` is the
-  only update path.
+- **The profile is app-owned, bar one file.** Helium's user-data dir is
+  `~/.config/net.imput.helium`; nothing here manages it (no declared
+  preferences, no extensions — Helium ships its own uBlock Origin fork).
+  The one `home.file` is the aarch64 Widevine pointer below. The Linux
+  tarball has no self-updater — never run one; a pin bump in
+  `_helium.pkg.nix` is the only update path.
+- **Widevine on aarch64 is pointed, on x86_64 it is downloaded.** The
+  tarball bundles no CDM and Chromium's component updater has no
+  ARM64/Linux Widevine payload — the gap `features/brave` pointers
+  around for Brave on ASAHI. So the HM half writes
+  `.config/net.imput.helium/WidevineCdm/latest-component-updated-widevine-cdm`
+  at the packaged `widevine-cdm`'s linux_arm64 CDM, gated on
+  `hostPlatform.isAarch64` (x86_64's updater fetches its own, exactly as
+  with Brave). `force = true`, same reason as Brave's: Chromium rewrites
+  the pointer at runtime, so the live file always diverges from the
+  store text. **That file MUST be built from the inner (HM) `pkgs`, not
+  the outer perSystem one:** perSystem `pkgs` carries no
+  `allowUnfree` and eval dies refusing `widevine-cdm` — found 2026-12-14
+  when the pointer first landed on ASAHI. (Firefox's Widevine on ASAHI
+  is the separate `widevine` feature and is untouched.)
 - **Hashes are per-architecture and move together.** Release assets are
   `helium-<version>-{x86_64,arm64}_linux.tar.xz`, GPG-signed (key
   `BE67 7C19 89D3 5EAB 2C5F 26C9 3516 01AD 01D6 378E`, upstream README).
@@ -80,8 +95,11 @@ is the enable switch: it injects the home-manager half
 
 ## Work Guidance
 
-- NIXPC only. ASAHI does not import the module; the aarch64 hash is
-  carried so enabling it there later is an import, not a repack.
+- Both hosts. ASAHI swapped Brave for Helium on 2026-12-14 (verified:
+  `packages.aarch64-linux.helium` builds — installCheck included — and
+  ASAHI's toplevel evals with Helium in `da`'s profile, Brave gone, the
+  Widevine pointer resolving at the packaged CDM). NIXPC keeps Brave
+  beside it; do not "deduplicate" the two hosts' browsers.
 - If Helium lands in nixpkgs, drop `_helium.pkg.nix`, point
   `programs.helium.package`'s default at `pkgs.helium`, and re-check the
   wrapper (nixpkgs' package will have its own ozone handling).
@@ -97,15 +115,21 @@ is the enable switch: it injects the home-manager half
 nix-instantiate --parse modules/features/helium/default.nix
 nix-instantiate --parse modules/features/helium/_helium.pkg.nix
 nix build --no-link --print-out-paths '.#packages.x86_64-linux.helium'
+nix build --no-link --print-out-paths '.#packages.aarch64-linux.helium'
 nix eval --impure --json .#nixosConfigurations.NIXPC.config.home-manager.users.davr.programs.helium.commandLineArgs
 nix eval --impure .#nixosConfigurations.NIXPC.config.home-manager.users.davr.home.packages
+nix eval --impure .#nixosConfigurations.ASAHI.config.home-manager.users.da.home.packages
+nix eval --impure --raw .#nixosConfigurations.ASAHI.config.home-manager.users.da.home.file.'".config/net.imput.helium/WidevineCdm/latest-component-updated-widevine-cdm".text'
 nix flake check --impure
 ```
 
 The build's installCheck proves the ELF rewrite and launcher chain
-resolve; the evals prove the merged flags and that the (wrapped) package
-landed in davr's profile on NIXPC. Neither proves a Wayland window
-paints — that is the nixpc-desktop screenshot check.
+resolve (both arches); the evals prove the merged flags, that the
+(wrapped) package landed in davr's profile on NIXPC and `da`'s on ASAHI,
+and that ASAHI's Widevine pointer resolves at the packaged CDM (the same
+eval must *fail* — attribute missing — on NIXPC's x86_64). Neither
+proves a Wayland window paints — that is the nixpc-desktop screenshot
+check on NIXPC, and a real launch on ASAHI.
 
 ## Child DOX Index
 

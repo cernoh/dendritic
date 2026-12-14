@@ -174,9 +174,10 @@ relevant child AGENTS.md
     - `modules/features/funes/` — pinned prebuilt `funes` binary plus its
       mandatory `hf` and `trufflehog` companions, no auto `funes add` →
       `modules/features/funes/AGENTS.md`
-    - `modules/features/helium/` — Helium browser, NIXPC only: upstream's
-      signed Linux tarball repacked in-tree, `helium-wrapper` launcher
-      chain, no nixpkgs/community-flake/Flatpak route →
+    - `modules/features/helium/` — Helium browser, both hosts (ASAHI's
+      browser in place of Brave): upstream's signed Linux tarball
+      repacked in-tree, `helium-wrapper` launcher chain, the aarch64
+      Widevine pointer, no nixpkgs/community-flake/Flatpak route →
       `modules/features/helium/AGENTS.md`
     - `modules/features/hoard/` — pinned rleeon/hoard game-save CLI, GUI AppImage
       (`hoard-desktop`) and its `hoard.service` user daemon, NIXPC only, no

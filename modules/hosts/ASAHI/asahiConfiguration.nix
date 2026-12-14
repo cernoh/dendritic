@@ -211,7 +211,6 @@
             posyCursors
             clipboard
             widevine
-            brave
             vesktop
           ];
           # One-shot at graphical login: if the flag file is present, surface a

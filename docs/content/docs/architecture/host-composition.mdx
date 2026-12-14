@@ -70,7 +70,7 @@ nixpkgs advances `new_feature`.
 
 System modules: `asahiConfiguration`, `bootvine`, `asahiPlatform`, `widevine`,
 `niri`, `mango`, `wayland`, `dux`, `ghostty`, `programming`, `watt`, `timeSync`,
-`tailscale`, `flatpakAsahi`, `obs`, then an inline module setting
+`tailscale`, `flatpakAsahi`, `obs`, `helium`, then an inline module setting
 `services.xserver.xkb = { layout = "gb"; variant = "mac"; }` and
 `console.keyMap = "gb"`, then `{ services.clight.enable = true; }`.
 
@@ -100,8 +100,12 @@ precisely so a later input bump cannot undo them:
   the `gb(mac)` keymap reaches `€`/`#` through `ISO_Level3_Shift`.
 
 ASAHI's home-manager additions are `niri`, `dux`, `ghostty`, `posyCursors`,
-`clipboard`, `widevine`, `brave`, `vesktop`, plus its own
-`asahi-reboot-notify` oneshot.
+`clipboard`, `widevine`, `vesktop`, plus its own
+`asahi-reboot-notify` oneshot. Helium reaches the user differently: its
+NixOS module injects the home-manager half through
+`home-manager.sharedModules`, so it is imported in the system list above,
+not here — it replaced Brave as this host's browser, Widevine pointer
+included.
 
 ## 5. Profiles are spliced, not assigned
 
