@@ -3,8 +3,8 @@
 ## Purpose
 
 The T3 Code desktop client (`programs.t3code`, home-manager only, injected by
-the `programming` bundle): the enable switch, the server-off contract, the
-`--ozone-platform=x11` wrapper, a local version override to upstream's newest
+the `programming` bundle): the enable switch, the always-on headless server,
+the `--ozone-platform=x11` wrapper, a local version override to upstream's newest
 release while nixpkgs lags (with T3 Connect's public config baked in),
 and a Dux-matugen theme that follows the wallpaper in both appearances.
 
@@ -46,9 +46,13 @@ only place that mapping lives.
   no built-in T3 template, so this feature registers a user template in
   `~/.config/matugen/dms/configs/t3code.toml` (the plugin-config dir DMS's
   matugen runner appends to its merged config on every run; it never claims
-  the user's `~/.config/matugen/config.toml`). The template writes
-  `~/.t3/userdata/themes/matugen.json` on every wallpaper/theme change, and
-  `userSettings.defaultTheme = "matugen"` selects it. T3's light/dark/system
+  the user's `~/.config/matugen/config.toml`). The templates write the same
+  theme to both homes on every wallpaper/theme change —
+  `~/.t3/userdata/themes/matugen.json` (server home) and
+  `~/.t3-desktop/userdata/themes/matugen.json` (desktop client home; the
+  client-home bullet below). `userSettings.defaultTheme = "matugen"`
+  selects it server-side; the client home's selection is the activation
+  merger described there, because upstream HM hardcodes `~/.t3/userdata`. T3's light/dark/system
   appearance switch then picks the matching half of that one file: dark base
   (`appearance = "dark"` + `canvas`/`accent`) and a complete
   `variants.light`. Every T3 colour role is present in both halves, mapped
@@ -58,16 +62,56 @@ only place that mapping lives.
 - **`programs.t3code.themes` stays unset, on purpose.** Upstream's activation
   copies each declared theme over `~/.t3/userdata/themes/<id>.json` on every
   switch; a declared theme here would clobber the matugen output with a
-  build-time palette until the next wallpaper change. The matugen template
-  is the only writer of `matugen.json`. (T3 refuses symlinks in the themes
-  dir, which is why HM's `themes` copies at all — and why the template
-  writes a regular file directly.)
+  build-time palette until the next wallpaper change. The matugen templates
+  are the only writers of the two `matugen.json` files. (T3 refuses
+  symlinks in the themes dir, which is why HM's `themes` copies at all —
+  and why the templates write regular files directly.)
 - **A missing file is fine.** Before DMS's first matugen run at login,
   `matugen.json` does not exist and T3 shows its built-in theme; DMS runs
   matugen at startup, so the file appears without a rebuild.
-- **The server contract is the header of `default.nix`**: headless server
-  OFF (the desktop spawns its own backend; enabling both listens twice and
-  the desktop quits), desktop wrapped with `--ozone-platform=x11`.
+- **The server is ON — it is the T3 Connect host.** HM's `t3code.service`
+  user unit runs the pinned `t3 serve --no-browser`; linger is enabled, so
+  it starts at boot and survives logout and desktop quits. The managed
+  cloudflared tunnel exists only while a server runs: server OFF (the old
+  contract) left the desktop's backend as the only server, and closing the
+  desktop put the tunnel down (HTTP 530 `tunnel_down`, 2026-12-14). The
+  desktop attaches to the running server on 3773 (verified on 0.1.16:
+  single listener, desktop stays up, no
+  `DesktopLocalEnvironmentAuthBackendNotConfiguredError`); the earlier
+  quit-on-external-server behavior is gone. Desktop wrapped with
+  `--ozone-platform=x11`.
+- **Never `t3 service install`.** Upstream's installer downloads a pinned
+  foreign runtime into `~/.t3/runtime/versions/<ver>/t3` and verifies it by
+  execution — exit 127 on NixOS — and would bypass this pin and the
+  wrapper's cloudflared override anyway. The HM unit is the background
+  service. If the tunnel is missing while the server runs (`t3 connect
+  status` unreachable): a `CloudLinkAccountMismatchError` in the unit
+  journal means the relay-side link belongs to another account —
+  `t3 connect unlink` (revokes the relay record), `t3 connect link`, then
+  restart `t3code.service`; a stored credential needs no browser sign-in.
+  A fresh link can also read as DNS-missing for up to ~30 minutes (stale
+  negative cache) while the tunnel is already registered in
+  `~/.t3/userdata/logs/relay-client.ndjson`.
+- **The desktop uses a separate client home (`~/.t3-desktop`).** The
+  wrapper defaults `T3CODE_HOME` there (an explicit environment value
+  wins). The server owns `~/.t3` and its home-ownership lock: a desktop
+  sharing that home error-boxes "This T3 home is unavailable" and quits
+  (0.1.16, any live owner — only SSH-launched servers yield). In its own
+  home the desktop spawns a scratch loopback backend (3774) and pairs to
+  the running server (3773) as a remote environment — the dialog's own
+  prescribed flow, one-time per client home: `t3 pair` mints a
+  `t3code://pair?…` link (5-minute TTL by default) to open in the
+  desktop, or pair from its environment UI. HM `userSettings` and the
+  matugen theme in the server home serve the paired/server
+  environments (web and mobile clients); the client home's local
+  environment is scratch for connections, but not for theming —
+  upstream HM hardcodes `~/.t3/userdata`, so this feature mirrors the
+  theme there itself (the second matugen template output above, plus
+  activation entries `t3codeDesktopThemeSettings` — upstream's
+  `mkImpureConfigMerger` shape writing `defaultTheme = "matugen"`
+  into `~/.t3-desktop/userdata/settings.json` — and
+  `t3codeDesktopThemesDir`, which `mkdir -p`s the client themes dir
+  so a matugen run before first launch still lands).
 
 ## Work Guidance
 
@@ -93,11 +137,25 @@ only place that mapping lives.
 - `nix eval .#nixosConfigurations.NIXPC.config.home-manager.users.davr.programs.t3code.userSettings --impure`
   must report `defaultTheme = "matugen"`, and
   `.config.xdg.configFile."matugen/dms/configs/t3code.toml".text` must name
-  the template input and `~/.t3/userdata/themes/matugen.json` as the output.
+  the template input and both outputs (`~/.t3/userdata/themes/matugen.json`
+  and `~/.t3-desktop/userdata/themes/matugen.json`). After activation,
+  `~/.t3-desktop/userdata/settings.json` must also report
+  `defaultTheme = "matugen"` (activation entries
+  `t3codeDesktopThemeSettings` / `t3codeDesktopThemesDir`) and the client
+  themes dir must exist.
 - Render check (no rebuild, no wallpaper change): run the installed
   `matugen` against the template with a config that imports the live
   `~/.local/state/dms/dms-colors.json` palette, then confirm the output is
   valid JSON with all 61 roles in both halves and `#rrggbb` values.
+- The desktop wrapper must launch under the client home: after
+  activation, `t3code-desktop` stays up beside the server (its scratch
+  backend listens on 3774 under `~/.t3-desktop`, the server still owns
+  3773) with no "This T3 home is unavailable" dialog in its trace.
+- The server unit is the running host: `systemctl --user is-active
+  t3code.service`, and `t3 connect status` must show the tunnel set up
+  (within ~30 minutes of a re-link a DNS-missing verdict is the stale
+  negative cache, not a failure — the relay log's `Registered tunnel
+  connection` lines are the proof).
 - `nix flake check --impure` covers the eval.
 
 ## Child DOX Index

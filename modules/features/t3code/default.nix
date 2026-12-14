@@ -1,4 +1,5 @@
-# t3code feature — T3 Code desktop client; headless server OFF.
+# t3code feature — T3 Code desktop client; headless server ON (it is
+# the T3 Connect host).
 #
 # Upstream ships `programs.t3code` in Home Manager (client package,
 # themes/keybindings/user- and client-settings, and a `server` submodule);
@@ -14,21 +15,33 @@
 # `home-manager.sharedModules`, so importing `programming` (as NIXPC
 # does) is the whole enable switch.
 #
-# - `server.enable = false` (for now). The desktop app spawns its OWN
-#   backend at startup ("bootstrap backend start requested", sequential
-#   port scan from 3773). With the HM headless server (`t3 serve` as
-#   `t3code.service`) already owning 3773, the desktop was pushed to
-#   3774, its `desktop:get-local-environment-bearer-token` handler
-#   failed with `DesktopLocalEnvironmentAuthBackendNotConfiguredError`,
-#   and the app quit ~10s later. Re-enabling the background server
-#   needs the desktop pointed at that external server first — do not
-#   just flip this back on.
+# - `server.enable = true`: the headless server (`t3 serve` as the HM
+#   user unit `t3code.service`, `--no-browser`) is what keeps this host
+#   reachable through T3 Connect — its managed cloudflared tunnel only
+#   exists while a server runs, so with the server off the tunnel was
+#   down whenever the desktop was closed (HTTP 530, `tunnel_down`).
+#   The desktop attaches to the running server on 3773 instead of
+#   spawning its own backend (verified on 0.1.16, 2026-12-14: one
+#   listener, desktop stays up, no bearer-token failure) — this
+#   replaces the earlier server-off contract, under which the desktop
+#   spawned its own backend and an HM server beside it made it quit.
+#   Do NOT use upstream's `t3 service install` for this: it downloads
+#   a pinned foreign runtime into `~/.t3/runtime/versions` and fails
+#   verification on NixOS (exit 127), besides bypassing the Nix pin
+#   and the wrapper's cloudflared override. If `t3 connect status`
+#   reports the tunnel missing while the server runs, re-provision
+#   the link under the stored account — `t3 connect unlink`, then
+#   `t3 connect link`, then restart `t3code.service` (the unlink
+#   revokes the relay-side record; no browser sign-in is needed
+#   while a stored credential exists). See `AGENTS.md`.
 # - Theming follows the Dux shell's matugen palette at runtime, in BOTH
 #   appearances. DMS has no built-in T3 template, so this feature registers
 #   a user template (`matugen/dms/configs/t3code.toml`, the plugin-config
 #   dir DMS's matugen runner appends to its merged config on every run)
-#   whose input is `matugen/t3code-theme.json` and whose output is
-#   `~/.t3/userdata/themes/matugen.json`. One matugen run carries both
+#   whose input is `matugen/t3code-theme.json` and whose outputs are
+#   `~/.t3/userdata/themes/matugen.json` (server home) and
+#   `~/.t3-desktop/userdata/themes/matugen.json` (desktop client home,
+#   see the client-home bullet below). One matugen run carries both
 #   palettes (`{{colors.<role>.dark.hex}}` and `.light.hex`), so the single
 #   emitted file is one theme with a dark base (`appearance = "dark"`,
 #   plus `canvas`/`accent` so T3 can also derive a palette from it) and a
@@ -41,15 +54,37 @@
 #     each declared theme over `~/.t3/userdata/themes/<id>.json` on every
 #     switch, which would clobber the matugen-written file with a
 #     build-time palette until the next wallpaper change. The matugen
-#     output is the only writer; T3's server watches the themes dir and
-#     republishes `environmentThemes` when the file changes (the desktop
-#     itself reapplies on its next theme refresh/launch).
+#     outputs are the only writers; each home's server watches its
+#     themes dir and republishes `environmentThemes` when the file
+#     changes (the desktop itself reapplies on its next theme
+#     refresh/launch).
 #   - The template is NOT in `programs.t3code.themes` for the same reason,
 #     and it is not rendered from `self.scheme`: like GTK/Qt/MangoWM/
 #     ghostty/Pi, T3 Code is a runtime-palette surface (the sixth; see
 #     `features/dux/AGENTS.md` and `docs/.../color-source-and-theming.mdx`).
 #     Before DMS's first matugen run at login the file simply does not
 #     exist and T3 shows its built-in theme.
+# - The desktop runs under a SEPARATE client home (`~/.t3-desktop`,
+#   the wrapper's default `T3CODE_HOME`). The server owns `~/.t3`:
+#   its home-ownership lock makes any desktop sharing that home quit
+#   with "This T3 home is unavailable" (verified on 0.1.16 — the
+#   desktop's preflight error-boxes and exits whenever a live server
+#   owns its state dir, service-managed or not; only an SSH-launched
+#   server yields). With its own home the desktop spawns a scratch
+#   loopback backend there (3774) and pairs to the running server
+#   (3773) as a remote environment — the flow the dialog itself
+#   prescribes. One-time pairing: mint a link with `t3 pair` on the
+#   host and open it in the desktop (or pair from the desktop's
+#   environment UI). Upstream HM hardcodes `~/.t3/userdata` for
+#   themes/settings, so this feature mirrors the theme into the
+#   client home itself: a second matugen template output, plus an
+#   activation merger (upstream's own `mkImpureConfigMerger` shape)
+#   writing `defaultTheme = "matugen"` into
+#   `~/.t3-desktop/userdata/settings.json`. The server home's copy
+#   serves the paired/server environments (web and mobile clients);
+#   the client home's copy themes the desktop's local environment.
+#   An explicit `T3CODE_HOME` in the environment wins over the
+#   wrapper's default.
 # - The desktop binary is wrapped with `--ozone-platform=x11`. Under
 #   Wayland the Electron/Chromium GPU process logs `'--ozone-platform=
 #   wayland' is not compatible with Vulkan. Consider switching to
@@ -81,6 +116,7 @@
   flake.homeManagerModules.t3code =
     {
       config,
+      lib,
       pkgs,
       ...
     }:
@@ -88,6 +124,12 @@
       # nixpkgs' t3code at the newest upstream version; see the header
       # and `_t3code.pkg.nix` for why this is not yet `pkgs.t3code`.
       t3codePinned = import ./_t3code.pkg.nix { inherit pkgs; };
+      # The desktop's separate client home (see the header): upstream's
+      # HM module hardcodes `~/.t3/userdata`, so the client-home theme
+      # wiring below mirrors its settings activation by hand.
+      t3codeDesktopUserDataDir = "${config.home.homeDirectory}/.t3-desktop/userdata";
+      jsonFormat = pkgs.formats.json { };
+      json5 = pkgs.python3Packages.toPythonApplication pkgs.python3Packages.json5;
       t3codeX11 = pkgs.symlinkJoin {
         name = "t3code-x11";
         paths = [ t3codePinned ];
@@ -95,6 +137,7 @@
           rm -f "$out/bin/t3code-desktop"
           cat > "$out/bin/t3code-desktop" <<'WRAPPER'
           #!${pkgs.runtimeShell}
+          export T3CODE_HOME="''${T3CODE_HOME:-${config.home.homeDirectory}/.t3-desktop}"
           exec "${t3codePinned}/bin/t3code-desktop" --ozone-platform=x11 "$@"
           WRAPPER
           chmod +x "$out/bin/t3code-desktop"
@@ -106,25 +149,59 @@
       programs.t3code = {
         enable = true;
         package = t3codeX11;
-        # Desktop owns its backend lifecycle; see the header.
-        server.enable = false;
+        # The always-on headless server that carries the T3 Connect
+        # tunnel; the desktop attaches to it. See the header.
+        server.enable = true;
+        server.extraArgs = [ "--no-browser" ];
         # The matugen-written theme (see the header). Selecting it here is
         # a default, not a pin inside the app: changing theme in T3's UI
         # still works until the next activation re-merges this value.
         userSettings.defaultTheme = "matugen";
       };
 
-      # DMS matugen user template: registered in the plugin-config dir DMS
-      # appends to its merged matugen config on every wallpaper/theme run
-      # (`~/.config/matugen/dms/configs/*.toml`), so this feature never has
-      # to claim the user's own `~/.config/matugen/config.toml`. The input
-      # is this feature's template file (a store path, regenerated with the
-      # generation); the output is a regular file T3's server watches.
+      # Client-home theme selection (see the header): merge
+      # `defaultTheme = "matugen"` into the desktop home's
+      # settings.json with upstream's own merger shape, and make sure
+      # its themes dir exists before the first matugen run writes there.
+      home.activation.t3codeDesktopThemeSettings = lib.hm.dag.entryAfter [ "linkGeneration" ] (
+        lib.hm.generators.mkImpureConfigMerger {
+          inherit pkgs;
+          format = "json";
+          empty = "{}";
+          jqOperation = "$dynamic * $static";
+          path = "${t3codeDesktopUserDataDir}/settings.json";
+          mode = "600";
+          staticSettings = jsonFormat.generate "t3code-desktop-settings" {
+            defaultTheme = "matugen";
+          };
+          reader = "${lib.getExe json5} --as-json";
+        }
+      );
+
+      home.activation.t3codeDesktopThemesDir = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        if [[ ! -v DRY_RUN ]]; then
+          ${lib.getExe' pkgs.coreutils "mkdir"} -p ${lib.escapeShellArg "${t3codeDesktopUserDataDir}/themes"}
+        fi
+      '';
+
+      # DMS matugen user templates: registered in the plugin-config dir
+      # DMS appends to its merged matugen config on every
+      # wallpaper/theme run (`~/.config/matugen/dms/configs/*.toml`),
+      # so this feature never has to claim the user's own
+      # `~/.config/matugen/config.toml`. The input is this feature's
+      # template file (a store path, regenerated with the generation);
+      # the outputs are regular files each home's server watches — the
+      # server home's (`~/.t3`) and the desktop client home's
+      # (`~/.t3-desktop`), both from the same input and palette.
       xdg.configFile."matugen/templates/t3code-theme.json".source = ./matugen/t3code-theme.json;
       xdg.configFile."matugen/dms/configs/t3code.toml".text = ''
         [templates.t3code]
         input_path = '${config.xdg.configFile."matugen/templates/t3code-theme.json".source}'
         output_path = '${config.home.homeDirectory}/.t3/userdata/themes/matugen.json'
+
+        [templates.t3code-desktop]
+        input_path = '${config.xdg.configFile."matugen/templates/t3code-theme.json".source}'
+        output_path = '${config.home.homeDirectory}/.t3-desktop/userdata/themes/matugen.json'
       '';
     };
 }

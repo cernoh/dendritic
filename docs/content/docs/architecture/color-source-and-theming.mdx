@@ -94,10 +94,10 @@ then write *include* files from the current wallpaper:
 `~/.config/mango/dms/colors.conf`, `~/.config/ghostty/themes/dankcolors`,
 `~/.config/qt6ct/colors/matugen.conf` and `~/.config/qtengine/config.json`. A
 wallpaper change recolours all of them with no rebuild. T3 Code is the one
-surface DMS has no built-in template for: `features/t3code` registers a user
-template in `~/.config/matugen/dms/configs/t3code.toml`, which the same runner
-appends to its merged config, so the shell writes T3's theme file on the same
-runs.
+surface DMS has no built-in template for: `features/t3code` registers user
+templates in `~/.config/matugen/dms/configs/t3code.toml`, which the same runner
+appends to its merged config, so the shell writes T3's theme file into both
+of its homes on the same runs.
 
 `features/stylix` is loaded but colours nothing, on purpose. Both its halves set
 `targets.gtk.enable = false` and `targets.qt.enable = false`:
@@ -153,12 +153,17 @@ and is not the live default.
 T3 Code needs more than a name reference, because its themes are whole JSON
 files the server publishes as environment themes. One matugen run carries
 both palettes (`{{colors.<role>.dark.hex}}` and `.light.hex`), so the
-registered template emits a single theme — dark base plus a complete light
-variant, every colour role mapped from an M3 role in both halves — to
-`~/.t3/userdata/themes/matugen.json`, and T3's appearance switch picks the
-matching half. `programs.t3code.themes` stays unset on purpose: upstream's
-activation copies declared themes over that directory on every switch, which
-would clobber the matugen output with a build-time palette. The server
-watches the themes directory and republishes `environmentThemes` when the
+registered templates emit a single theme — dark base plus a complete light
+variant, every colour role mapped from an M3 role in both halves — to both
+of T3's homes: `~/.t3/userdata/themes/matugen.json` for the always-on server
+and `~/.t3-desktop/userdata/themes/matugen.json` for the desktop's separate
+client home, and T3's appearance switch picks the matching half.
+`programs.t3code.themes` stays unset on purpose: upstream's activation
+copies declared themes over that directory on every switch, which would
+clobber the matugen output with a build-time palette. Each home's server
+watches its themes directory and republishes `environmentThemes` when the
 file changes; before DMS's first run at login the file does not exist and T3
-simply shows its built-in theme.
+simply shows its built-in theme. Upstream's Home Manager module hardcodes
+the server home, so the feature mirrors the theme into the client home
+itself — a second template output plus an activation merger writing
+`defaultTheme = "matugen"` into the client home's `settings.json`.
