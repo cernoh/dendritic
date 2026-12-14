@@ -106,6 +106,12 @@ in
         # half, and nixpc-desktop carries the same NVIDIA Vulkan-off flags
         # as Brave. NIXPC only — ASAHI keeps Brave. See features/helium.
         helium
+        # AriaNg Native (nixpkgs' Electron frontend) plus its backend:
+        # NixOS' `services.aria2` daemon, RPC on loopback 6800 with a
+        # provisioned secret file, downloads in /mnt/2tb-storage/downloads.
+        # `ariang-native` bundles no aria2 of its own, so the daemon is part
+        # of the feature, not an extra. NIXPC only — see features/ariang.
+        ariang
       ]
       ++ hardwareProfiles;
   };

@@ -158,6 +158,7 @@ relevant child AGENTS.md
     `programming`) → `modules/attrs/AGENTS.md`
   - `modules/features/` — opt-in feature modules (import = enable, HM vs NixOS,
     out-of-store symlinks) → `modules/features/AGENTS.md`
+    - `modules/features/ariang/` — AriaNg Native frontend plus the `services.aria2` system daemon (provisioned `rpcSecretFile`, loopback RPC, downloads in `/mnt/2tb-storage/downloads`), NIXPC only → `modules/features/ariang/AGENTS.md`
     - `modules/features/bottles/` — Bottles Wineprefix manager (nixpkgs multiArch FHS wrapper) through the `gaming` bundle, NIXPC only, no Nix-owned config → `modules/features/bottles/AGENTS.md`
     - `modules/features/computer-use/` — wlroots capture/injection tools,
       patched `cua-driver`, AT-SPI2 a11y bus →
