@@ -71,7 +71,11 @@ in
         })
         # Clight ambient-light daemon (clight + clightd) — needed by the DMS
         # DankClight plugin. Enabled only on asahi (laptop with ambient sensor).
-        { services.clight.enable = true; }
+        # The feature also patches clightd: unpatched, its wlr-screencopy
+        # cleanup segfaults whenever Mango refuses a frame copy from the
+        # root-owned daemon, which failed every switch (status 4). See
+        # features/clight/AGENTS.md.
+        clight
       ]
       ++ hardwareProfiles;
   };

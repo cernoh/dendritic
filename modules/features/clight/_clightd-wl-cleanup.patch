@@ -1,0 +1,58 @@
+# clightd: don't segfault when a wlr-screencopy frame copy fails.
+#
+# Upstream bug (Clightd 5.9, still on master at the time of writing):
+# wl_cleanup() dereferences output->buffer unconditionally, but a failed
+# copy never reaches frame_handle_buffer_done(), so output->buffer is
+# still NULL (calloc'd output). si_addr=0x8 in the ASAHI coredumps above
+# is exactly &((cl_buffer *)NULL)->shm_data. Guard frame/buffer, free the
+# frame struct wl_cleanup used to leak, and report a failed copy as -EIO
+# instead of a bogus 0 brightness (screen.c already has a -EIO case, and
+# the clight client treats a call error as "screen module unsupported"
+# while a 0.0 reply means "no content calibration" — both safe, but only
+# the error is honest when the compositor refused the capture).
+diff --git a/src/modules/screen_plugins/wl.c b/src/modules/screen_plugins/wl.c
+index da62056..862a5f8 100644
+--- a/src/modules/screen_plugins/wl.c
++++ b/src/modules/screen_plugins/wl.c
+@@ -161,18 +161,21 @@ static void wl_cleanup(struct cl_display *display) {
+     struct cl_output *output;
+     struct cl_output *tmp_output;
+     wl_list_for_each_safe(output, tmp_output, &display->outputs, link) {
+-        output->frame->copy_done = false;
+-        output->frame->copy_err = false;
++        if (output->frame) {
++            output->frame->copy_done = false;
++            output->frame->copy_err = false;
++        }
+         if (output->screencopy_frame != NULL) {
+             zwlr_screencopy_frame_v1_destroy(output->screencopy_frame);
+         }
+-        if (output->buffer->shm_data) {
++        if (output->buffer && output->buffer->shm_data) {
+             munmap(output->buffer->shm_data, output->frame->size);
+         }
+-        if (output->buffer->wl_buffer) {
++        if (output->buffer && output->buffer->wl_buffer) {
+             wl_buffer_destroy(output->buffer->wl_buffer);
+         }
+         free(output->buffer);
++        free(output->frame);
+         wl_output_destroy(output->wl_output);
+         wl_list_remove(&output->link);
+         free(output->name);
+@@ -236,10 +239,15 @@ static int get_frame_brightness(const char *id, const char *env) {
+                 output->buffer->shm_data, output->frame->width,
+                 output->frame->height, output->frame->stride);
+             sum += output->frame->brightness;
++        } else {
++            /* Copy failed (compositor sent `failed`) or the display
++             * connection died: report an error, not black frames. */
++            ret = -EIO;
+         }
+     }
+     if (sum > 0) {
+         sum = sum / wl_list_length(&display.outputs);
++        ret = 0;
+     }
+ err:
+     wl_cleanup(&display);

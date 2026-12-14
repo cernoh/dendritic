@@ -155,6 +155,18 @@
         focus_cross_monitor = 1;
         exchange_cross_monitor = 1;
 
+        # Idle policy, video half: DMS owns the idle *times* (ext-idle-notify
+        # tiers in ~/.config/dms/settings.json, see system/watt), and typing,
+        # clicking and scrolling already reset its monitors here because every
+        # input handler calls wlr_idle_notifier_v1_notify_activity. What the
+        # protocol misses is apps that never create a zwp_idle_inhibit (or
+        # create one only if focused when playback starts — Chromium's
+        # caveat). A focused fullscreen window therefore counts as activity:
+        # mango fakes it every second, so fullscreen video/games never lock
+        # or suspend under the user. Nothing fullscreen -> DMS tiers apply
+        # unchanged, including true-idle suspend on battery.
+        idle_inhibit_when_fullscreen = 1;
+
         # Layout values are per host (dendritic.mango.gaps / borderWidth).
         gap_inner_horizontal = host.gaps;
         gap_inner_vertical = host.gaps;
@@ -211,6 +223,14 @@
           "confine_pointer:1,title:.*[Ww]arframe.*"
           "confine_pointer:1,app_id:steam_app_230410"
           "confine_pointer:1,app_id:.*[Ww]arframe.*"
+          # Stremio (Flatpak Electron, ASAHI) asks for idle inhibition over
+          # D-Bus (org.freedesktop.ScreenSaver), which DMS never sees: DMS
+          # provides only org.gnome.ScreenSaver, clight owns the freedesktop
+          # name on ASAHI, and org.gnome.SessionManager has no owner at all.
+          # While Stremio is focused, fake activity instead (same mechanism
+          # as idle_inhibit_when_fullscreen above); lid close still suspends
+          # via logind, and unfocused Stremio idles on DMS's tiers as usual.
+          "idle_inhibit_when_focus:1,app_id:.*[Ss]tremio.*"
           "allow_csd:0,app_id:.*"
         ];
 
