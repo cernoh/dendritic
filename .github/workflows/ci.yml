@@ -27,10 +27,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - uses: DeterminateSystems/nix-installer-action@v16
-      # Pure evaluation: runners have no /etc/nixos and no /boot/vendorfw,
-      # so core's hardwareFromMachine takes the placeholder-root-filesystem
-      # branch and ASAHI keeps its neutral firmware defaults — exactly the
-      # cross-machine evaluation mode the modules were built for (#16).
+      # Pure evaluation: runners have no /etc/nixos, so core's
+      # hardwareFromMachine takes the placeholder-root-filesystem branch —
+      # exactly the cross-machine evaluation mode the modules were built
+      # for (#16). ASAHI peripheral firmware needs no eval-time host path
+      # (boot-time extraction), so it evaluates identically everywhere.
       # Real-deploy validation happens on each machine with `--impure`.
       # Deliberately no --impure: this job is the purity gate. It fails if
       # any package reachable from a host config fetches without a hash —

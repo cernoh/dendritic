@@ -5,12 +5,17 @@
 # No GPU toggles needed at the locked input revision: Asahi support lives in
 # mainline mesa now (useExperimentalGPUDriver/withRust were removed upstream).
 #
-# NOTE: upstream's peripheral-firmware machinery probes /boot/vendorfw with
-# plain pathExists and pulls the path into derivation inputs — both throw on
-# machines where /boot is absent or root-only, so ANY evaluation referencing
-# the firmware breaks cross-machine `nix flake check`. Defaults here keep
-# extraction off; hosts/ASAHI re-enables it with the real ESP path, which is
-# only evaluable/buildable on the Mac itself (root rebuild).
+# Peripheral firmware is extracted AT BOOT, upstream's recommended mode:
+# `peripheralFirmwareDirectory = null` + `extractPeripheralFirmware = true`
+# makes the initrd mount the ESP and unpack its `firmware.cpio` in early
+# boot (the asahi-peripheral-firmware units). Evaluation never probes a
+# host path, so pure, user-mode and cross-machine evaluations are
+# identical — which is what lets a user-mode `nh os switch --impure`
+# build the same generation a root `nixos-rebuild` does. The retired
+# build-time mode (directory = the root-only /boot/vendorfw) broke that
+# equivalence: `builtins.pathExists` on it throws for non-root users, so
+# nh-built generations silently shipped without Wi-Fi/webcam/ALS
+# firmware. Do not reintroduce it.
 #
 # No GPU toggles needed at the locked input revision: Asahi support lives in
 # mainline mesa now (useExperimentalGPUDriver/withRust were removed upstream).
@@ -30,9 +35,11 @@
 
       hardware.asahi.enable = true;
 
-      # Neutralise upstream's throwing auto-detection defaults (see NOTE).
+      # Boot-time extraction is the contract (see NOTE): extraction on, no
+      # build-time directory. mkDefault so a host may still choose
+      # otherwise deliberately — but read the warning before doing so.
       hardware.asahi.peripheralFirmwareDirectory = lib.mkDefault null;
-      hardware.asahi.extractPeripheralFirmware = lib.mkDefault false;
+      hardware.asahi.extractPeripheralFirmware = lib.mkDefault true;
 
       # Reboot-required signalling (issue #72). An asahi input bump ships a
       # new kernel/U-Boot/m1n1, but `switch` keeps them inert until reboot, so

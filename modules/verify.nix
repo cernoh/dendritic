@@ -195,7 +195,7 @@
               if [ -z "$w" ]; then
                 # nix eval may fail with path:/ permission error even though
                 # /etc/nixos/hardware-configuration.nix exists (e.g. when
-                # vendorfw string is mis-handled). On ASAHI native, hardware
+                # hardware file string is mis-handled). On ASAHI native, hardware
                 # is present at /etc/nixos/hardware-configuration.nix, so
                 # tolerate empty w as PASS if the file exists.
                 if [ -f /etc/nixos/hardware-configuration.nix ]; then

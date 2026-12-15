@@ -10,29 +10,6 @@
       config,
       ...
     }:
-    let
-      # Peripheral firmware (Wi-Fi, webcam, ambient light sensor) is dumped
-      # by the Asahi installer onto the ESP at /boot/vendorfw, root-only.
-      #
-      # That path must never be probed directly: for any non-root user,
-      # `builtins.pathExists` on it THROWS "Permission denied" (tryEval does
-      # not contain it either — skill asahi-vendorfw-cross-eval-trap mode 2),
-      # which would break every cross evaluation (CI, other hosts). The only
-      # situation where the path is usable is a root rebuild on this machine,
-      # so detect exactly that; everywhere else the platform module's neutral
-      # defaults stay in effect and the path never enters derivation inputs.
-      # `currentSystem or null`: pure/restricted eval drops the attribute,
-      # and `getEnv` is outright forbidden there — the && short-circuit
-      # keeps both untouched in CI-style evaluations, which always take
-      # the neutral branch.
-      evalSystem = builtins.currentSystem or null;
-      onMacAsRoot = evalSystem == "aarch64-linux" && builtins.getEnv "USER" == "root";
-      # Use a Nix path (not a string) so `${peripheralFirmwareDirectory}/firmware.cpio`
-      # copies the ESP payload into the store at eval time — host path string
-      # "/boot/vendorfw" would be evaluated inside the sandbox where /boot is
-      # invisible (sandbox = true → "firmware.cpio missing!").
-      vendorfw = if onMacAsRoot then /boot/vendorfw else null;
-    in
     {
       networking.hostName = "ASAHI";
 
@@ -147,8 +124,14 @@
       # Cap to 3 so boot adds ~270M + 123M fixed (m1n1/asahi/vendorfw) < ESP.
       boot.loader.systemd-boot.configurationLimit = 3;
 
-      hardware.asahi.peripheralFirmwareDirectory = vendorfw;
-      hardware.asahi.extractPeripheralFirmware = onMacAsRoot;
+      # Peripheral firmware: extract at boot from the ESP copy (upstream's
+      # recommended mode — see the NOTE in system/drivers/asahi.nix). Eval
+      # never probes /boot, so user-mode builds (`nh os switch --impure`)
+      # and root builds (`nixos-rebuild`) produce the same generation; the
+      # retired build-time mode required a root eval to read the root-only
+      # /boot/vendorfw and silently dropped firmware from nh-built ones.
+      hardware.asahi.peripheralFirmwareDirectory = null;
+      hardware.asahi.extractPeripheralFirmware = true;
 
       # fn is the third level, as on macOS UK. The `gb(mac)` keymap puts £ on
       # Shift+3 and € / # on the third level of 2 / 3, and XKB reaches that

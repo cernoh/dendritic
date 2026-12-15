@@ -123,6 +123,14 @@ with `notify-send --urgency critical`. Related stateVersion detail: ASAHI's
 `system.stateVersion` is `25.11` while the shared default is `25.05`, because
 stateVersion must never move backwards.
 
+**Peripheral firmware no longer needs a root eval.** Asahi's Wi-Fi, webcam and
+ambient-light firmware is unpacked from the ESP by the initrd at boot
+(`hardware.asahi.extractPeripheralFirmware` with a `null` directory — upstream's
+recommended mode), so evaluating as your normal user — `nh-switch ASAHI` —
+builds the same generation as `sudo nixos-rebuild`. The retired build-time mode
+read the root-only `/boot/vendorfw` during evaluation and silently omitted
+firmware from nh-built generations.
+
 ### Recovering a bad bootchain
 
 `modules/hosts/ASAHI/RESCUE.md` is the runbook. Two facts from it are worth

@@ -55,11 +55,12 @@ switch reports success.
    ```
 
    Mount root at e.g. `/mnt/root`, the ESP (vfat) at `/mnt/root/boot`.
-   `/boot` must be mounted inside the chroot: `asahiConfiguration.nix`
-   re-enables peripheral firmware extraction from `/boot/vendorfw` whenever a
-   root rebuild evaluates that host (`hardware.asahi.peripheralFirmwareDirectory`
-   in `modules/system/drivers/asahi.nix`), and a missing firmware path aborts
-   firmware handling on the Mac.
+   `/boot` must be mounted inside the chroot so the switch can install the
+   bootloader payload (systemd-boot entries, m1n1 `boot.bin`) onto the ESP.
+   Peripheral firmware needs no build-time access: extraction is boot-time
+   (`hardware.asahi.extractPeripheralFirmware` with a `null` directory —
+   the initrd unpacks the ESP's `firmware.cpio` at boot), so this rebuild
+   may run as root or as `da` via `nh` and produces the same generation.
 3. Chroot-rebuild with the checkout (or a fresh clone of the flake):
 
    ```sh
