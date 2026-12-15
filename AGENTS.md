@@ -161,8 +161,10 @@ relevant child AGENTS.md
     - `modules/features/ariang/` — AriaNg Native frontend plus the `services.aria2` system daemon (provisioned `rpcSecretFile`, loopback RPC, downloads in `/mnt/2tb-storage/downloads`), NIXPC only → `modules/features/ariang/AGENTS.md`
     - `modules/features/bottles/` — Bottles Wineprefix manager (nixpkgs multiArch FHS wrapper) through the `gaming` bundle, NIXPC only, no Nix-owned config → `modules/features/bottles/AGENTS.md`
     - `modules/features/clight/` — `services.clight` (user client + root
-      `clightd` daemon) for the DMS DankClight plugin, ASAHI only, on an
-      in-tree-patched `clightd` (wlr-screencopy cleanup NULL deref) →
+      `clightd` daemon) for the DMS DankClight plugin, ASAHI only, both
+      binaries in-tree-patched (clightd wlr-screencopy cleanup NULL deref;
+      clight keyboard backlight kept lit briefly after idle-dim, ALS-driven
+      via `KbdBacklight`) →
       `modules/features/clight/AGENTS.md`
     - `modules/features/computer-use/` — wlroots capture/injection tools,
       patched `cua-driver`, AT-SPI2 a11y bus →
