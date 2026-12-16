@@ -73,7 +73,8 @@ Memory is the limit to respect, not core count — see
 If anything is ever built on another machine again, decide what is transferable
 by the **drv path**, not the output name: an identical drv path means an
 identical output, a different one means the derivation is hardware-dependent and
-must build on the Mac. Measured on this repo (`linux-asahi` 7.1.13):
-`linux-asahi` and `linux-asahi-modules` matched across hosts, while
-`-modules-shrunk` and `initrd-linux-asahi` did not — the initrd embeds
-`/boot/vendorfw`, which exists only on the Mac.
+must build on the Mac. Measured on this repo (`linux-asahi` 7.1.13, build-time
+firmware mode): `linux-asahi` and `linux-asahi-modules` matched across hosts,
+while `-modules-shrunk` and `initrd-linux-asahi` did not — the initrd embedded
+`/boot/vendorfw`, which exists only on the Mac. Initrd firmware is boot-time
+now (ESP unpack in early boot), so re-measure before trusting that split.

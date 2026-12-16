@@ -13,6 +13,11 @@
 #     the eval takes the CI placeholder root filesystem and you "switch" to a
 #     system whose root fs is wrong. nh does NOT add --impure for you; the
 #     nixos-rebuild aliases in config.fish pass it for the same reason.
+#   - ASAHI needs no root eval for firmware: peripheral firmware is
+#     extracted at boot from the ESP (extractPeripheralFirmware with a
+#     null directory), so this user-mode build packs the same generation
+#     `sudo nixos-rebuild` would. The retired build-time mode read the
+#     root-only /boot/vendorfw at eval and silently dropped firmware here.
 #   - the flake is passed as an explicit path, not `.`, so the function works
 #     from any cwd even though NH_FLAKE is not set in every fish shell.
 #   - the host is checked against modules/hosts/ before the eval starts: a

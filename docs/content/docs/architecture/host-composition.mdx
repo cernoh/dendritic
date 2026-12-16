@@ -91,11 +91,13 @@ precisely so a later input bump cannot undo them:
   false` — the memory policy is zswap in front of a 12 GiB `/swapfile`.
 - `dendritic.userName = "da"` (the default is `"davr"`), and
   `system.stateVersion = "25.11"` because stateVersion must never move backwards.
-- The vendorfw gate: `hardware.asahi.peripheralFirmwareDirectory` is
-  `/boot/vendorfw` only when `builtins.currentSystem == "aarch64-linux"` **and**
-  `builtins.getEnv "USER" == "root"`. `builtins.pathExists` on that root-only
-  path throws for any other user — `tryEval` does not contain it — which would
-  break every cross evaluation.
+- Peripheral firmware is extracted **at boot**, not at build time:
+  `hardware.asahi.peripheralFirmwareDirectory = null` with
+  `extractPeripheralFirmware = true`, so the initrd unpacks the ESP's
+  `firmware.cpio` in early boot. Evaluation never probes the root-only
+  `/boot/vendorfw` path (`builtins.pathExists` on it throws for non-root
+  users — `tryEval` does not contain that), which keeps pure, cross-machine
+  and user-mode (`nh`) evaluations identical to a root rebuild.
 - `systemd.services.evremap` maps the physical `KEY_FN` to `KEY_RIGHTALT`, because
   the `gb(mac)` keymap reaches `€`/`#` through `ISO_Level3_Shift`.
 

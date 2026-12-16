@@ -125,9 +125,10 @@ gate**:
 nix eval --accept-flake-config --raw ".#nixosConfigurations.$HOST.config.system.build.toplevel.drvPath"
 ```
 
-No `--impure`. Runners have no `/etc/nixos` and no `/boot/vendorfw`, so
-`hardwareFromMachine` takes the placeholder branch and ASAHI keeps its neutral
-firmware defaults — the cross-machine evaluation mode the modules were built for.
+No `--impure`. Runners have no `/etc/nixos`, so `hardwareFromMachine` takes the
+placeholder branch — the cross-machine evaluation mode the modules were built
+for. ASAHI's peripheral firmware evaluates identically here and on the Mac:
+extraction is boot-time, so no evaluation ever probes `/boot/vendorfw`.
 The gate fails if any package reachable from a host config fetches without a hash:
 Home Manager's `.manpath` evaluates every entry of `home.packages`, which is how
 an impure `omp` package once broke both hosts (issue #173).

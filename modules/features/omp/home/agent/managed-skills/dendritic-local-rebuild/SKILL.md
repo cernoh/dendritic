@@ -26,8 +26,10 @@ Two things follow that an agent must not undo:
 nh os boot . --impure -H ASAHI --max-jobs 4 --cores 0
 ```
 - `-H ASAHI` selects `.#nixosConfigurations.ASAHI` explicitly (no hostname guessing).
-- `--impure` is mandatory: `hardwareFromMachine` reads `/etc/nixos/hardware-configuration.nix`,
-  and `asahiConfiguration.nix` reads `/boot/vendorfw` only under a root eval on this machine.
+- `--impure` is mandatory: `hardwareFromMachine` reads `/etc/nixos/hardware-configuration.nix`.
+  (Peripheral firmware needs no such flag: extraction is boot-time from the ESP, so eval
+  never touches the root-only `/boot/vendorfw` — user-mode `nh` and root `nixos-rebuild`
+  build identical generations.)
 - `boot` installs the generation and sets it default without touching the running system, which
   is what you want on a compositor host: a `switch` rewrites the live `greetd` unit mid-session.
 - Equivalent without nh:
