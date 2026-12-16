@@ -7,8 +7,9 @@
 #
 # Two things are installed from this one import:
 #   - the pinned release AppImage as `self.packages.<system>.wfhelper`, unpacked
-#     with `appimageTools.extract` and run through `appimageTools.wrapAppImage`
-#     (an FHS sandbox), with a menu entry and icon;
+#     with `appimageTools.extract` and run **natively** (patchelf + wrapper, no
+#     `wrapAppImage`/`buildFHSEnv` bubblewrap sandbox — the sandbox's user
+#     namespace is what blocks the memory read), with a menu entry and icon;
 #   - `kernel.yama.ptrace_scope = 0`, which upstream documents as required for
 #     the "Read from the running game" inventory source and mission tracking.
 #     That is a host-wide sysctl, not an app setting: see ./AGENTS.md.

@@ -13,16 +13,23 @@ optionally, the host-wide `ptrace` setting its in-game features need.
 
 ## What you get
 
-The package is built with the Nixpkgs
-[`appimageTools`](https://nixos.org/manual/nixpkgs/stable/#sec-pkgs-appimageTools)
-recipe:
+The package:
 
 - `appimageTools.extract` unpacks the AppImage's squashfs payload in the build
   sandbox (it reads the ELF section table, so the runtime stub is never
   executed) and rewrites the bundled `.desktop` entry to launch the wrapper.
-- `appimageTools.wrapAppImage` runs the extracted tree inside a `buildFHSEnv`
-  sandbox. No FUSE module or setuid helper is needed, and the AppImage is never
-  patchelf'd.
+- The extracted tree is then run **natively, without the Nixpkgs
+  `wrapAppImage`/`buildFHSEnv` bubblewrap sandbox**: the two executables are
+  `patchelf`'d to Nix's loader with an rpath to the nixpkgs libraries, and a
+  wrapper sets `LD_LIBRARY_PATH` plus `--no-sandbox`. No FUSE module or setuid
+  helper is involved.
+
+That is deliberate, not an omission. Bubblewrap creates a user namespace, and a
+process in a child user namespace cannot read another process's memory
+(`/proc/<pid>/mem`, `process_vm_readv` fail with `EPERM`). Inside the FHS
+sandbox the in-game inventory source stalls on "WAITING FOR DATA" and blames
+`kernel.yama.ptrace_scope` — even though the sysctl is already `0`. Running the
+app natively is what makes the in-game memory reader work.
 
 The install provides `bin/wfhelper`, a rewritten `share/applications/wfhelper.desktop`,
 and the bundled hicolor icon.
@@ -92,6 +99,11 @@ nix run github:<owner>/dendritic#wfhelper
 
 ## Runtime notes
 
+- **The app runs outside any sandbox.** Do not switch this package back to
+  `appimageTools.wrapAppImage`: the in-game inventory source would stop reading
+  Warframe's memory again. Verify with
+  `ELECTRON_RUN_AS_NODE=1 <pkg>/lib/wfhelper/wfhelper script.js <pid>` — `/proc/self/uid_map`
+  must be `0 0 4294967295` and opening `/proc/<pid>/mem` must succeed.
 - **Wayland overlays are best effort.** Wayland has no forced "above another
   window". On Steam, set Warframe's launch options to `PROTON_LOG=1 %command%`
   if you want overlays to appear immediately.
@@ -137,6 +149,8 @@ nix build --no-link --print-out-paths .#packages.x86_64-linux.wfhelper
 nix flake check --impure
 ```
 
-The build proves the pinned asset, the FHS wrapper, the rewritten menu entry, and
-the bundled icon. It does not prove that the GUI starts, that overlays reach the
-game, or that market login works — those need a running graphical session.
+The build proves the pinned asset, the native launcher, the rewritten menu entry,
+and the bundled icon. It does not prove that the GUI starts, that overlays reach
+the game, or that market login works — those need a running graphical session.
+The `ELECTRON_RUN_AS_NODE` probe in Runtime notes checks the memory-read
+permission without one.

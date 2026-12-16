@@ -230,8 +230,8 @@ relevant child AGENTS.md
       spaces, Herdr/Pi launches, per-ticket terminal →
       `modules/features/wayfinder-dashboard/AGENTS.md`
     - `modules/features/wfhelper/` — pinned Warframe companion AppImage,
-      `appimageTools.extract` + `wrapAppImage` packaging, and the host-wide
-      ptrace sysctl its in-game features need →
+      `appimageTools.extract` + native (no-bwrap) launcher packaging, and the
+      host-wide ptrace sysctl its in-game features need →
       `modules/features/wfhelper/AGENTS.md`
   - `modules/hosts/` — host presets (`NIXPC` x86_64, `ASAHI` aarch64,
     `hardwareFromMachine` gate) → `modules/hosts/AGENTS.md`
