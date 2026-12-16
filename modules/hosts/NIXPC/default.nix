@@ -42,6 +42,11 @@ in
         # keeps sudo and GUI auth prompts rare. Both hosts run MangoWM.
         wayland
         dux
+        # CUPS + Avahi mDNS printing capability (socket-activated localhost
+        # CUPS, IPP Everywhere/AirPrint, system-config-printer); capability
+        # only — no queue or printer model is configured. See
+        # features/printing/AGENTS.md.
+        printing
         ghostty
         # tailscaled (services.tailscale). ASAHI imports the same module; the
         # daemon needs a one-time `sudo tailscale up` per machine.

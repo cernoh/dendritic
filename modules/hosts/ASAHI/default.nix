@@ -37,6 +37,10 @@ in
         # flatpak feature also imports `portals`; the import is idempotent).
         wayland
         dux
+        # CUPS + Avahi mDNS printing capability (same feature as NIXPC;
+        # capability only — no queue or printer model is configured). See
+        # features/printing/AGENTS.md.
+        printing
         ghostty
         programming
         watt

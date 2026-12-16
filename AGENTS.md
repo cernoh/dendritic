@@ -220,6 +220,11 @@ relevant child AGENTS.md
     - `modules/features/pi-bolt/` — Pi-Bolt release pin, the Bun ELF patch rules
       (interpreter yes, rpath never), version skew against
       `pkgs.pi-coding-agent` → `modules/features/pi-bolt/AGENTS.md`
+    - `modules/features/printing/` — CUPS + Avahi mDNS printing capability on
+      both hosts (socket-activated localhost CUPS, IPP Everywhere/AirPrint
+      driverless, gutenprint/hplip/splix, `nssmdns4`), no queue or SANE, portal
+      Print via `xdg-desktop-portal-gtk` →
+      `modules/features/printing/AGENTS.md`
     - `modules/features/t3code/` — T3 Code desktop + always-on HM server
       unit (the T3 Connect host; the desktop attaches to it), the
       per-arch ozone wrapper (X11 on x86_64, Wayland on aarch64), and
