@@ -629,6 +629,17 @@ oracle, review, exploration, delegated work):
   `oracle`, `review` (`herdr tab rename <tab> <label>`).
 - Never spawn background work when not inside herdr; fall back to normal tools.
 
+## T3 Code background agents
+
+When `T3CODE_THREAD_ID` is set (Pi running under the T3 Code server) and I ask
+for background subagents (research, prototype, oracle, review, exploration,
+delegated work), spawn them through T3 Code's `delegate_task` (call
+`orchestrator_capabilities` once per thread before the first launch) instead of
+pi's own `subagent` tool. T3-delegated subagents are real child threads: their
+timeline and commands open in T3 Code's right panel, whereas pi-subagents
+async children do not appear there. Keep Pi's `subagent` tool for direct
+foreground work and non-T3 sessions; do not mix both tools in one fan-out.
+
 ## funes — recall past sessions before re-deriving them
 
 Every pi session is indexed into a funes memory and published to
