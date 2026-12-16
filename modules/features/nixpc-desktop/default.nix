@@ -30,7 +30,7 @@
 { ... }: {
   # NixOS side: NVIDIA/Wayland GPU env for this host.
   flake.nixosModules.nixpcDesktop =
-    { ... }:
+    { lib, ... }:
     {
       environment.sessionVariables = {
         GBM_BACKEND = "nvidia-drm";
@@ -41,6 +41,62 @@
         SDL_VIDEODRIVER = "wayland,x11";
         STEAM_USE_DYNAMIC_VGUI = "1";
       };
+
+      # mpv is this host's default video player. The HM half below installs
+      # mpv (and VLC, which stays installed but is default for nothing).
+      # This is the NixOS half on purpose, matching `nautilus`: it renders
+      # /etc/xdg/mimeapps.list, so the per-user ~/.config/mimeapps.list
+      # keeps winning where it speaks and is not taken over by HM.
+      # Only the video MIME types mpv's own mpv.desktop claims are pinned;
+      # audio types are deliberately left alone. Keep this list in step
+      # with `MimeType=` in mpv.desktop when mpv's set changes.
+      xdg.mime.defaultApplications = lib.genAttrs [
+        "application/mxf"
+        "application/vnd.ms-asf"
+        "application/x-extension-mp4"
+        "application/x-matroska"
+        "application/x-ogm"
+        "application/x-ogm-video"
+        "video/3gp"
+        "video/3gpp"
+        "video/3gpp2"
+        "video/avi"
+        "video/divx"
+        "video/dv"
+        "video/fli"
+        "video/flv"
+        "video/mkv"
+        "video/mp2t"
+        "video/mp4"
+        "video/mp4v-es"
+        "video/mpeg"
+        "video/msvideo"
+        "video/ogg"
+        "video/quicktime"
+        "video/vnd.avi"
+        "video/vnd.divx"
+        "video/vnd.mpegurl"
+        "video/vnd.rn-realvideo"
+        "video/webm"
+        "video/x-avi"
+        "video/x-flc"
+        "video/x-flic"
+        "video/x-flv"
+        "video/x-m4v"
+        "video/x-matroska"
+        "video/x-mpeg2"
+        "video/x-mpeg3"
+        "video/x-ms-afs"
+        "video/x-ms-asf"
+        "video/x-msvideo"
+        "video/x-ms-wmv"
+        "video/x-ms-wmx"
+        "video/x-ms-wvxvideo"
+        "video/x-ogm"
+        "video/x-ogm+ogg"
+        "video/x-theora"
+        "video/x-theora+ogg"
+      ] (_: [ "mpv.desktop" ]);
     };
 
   # Home-manager feature module. Import IS enabling.
