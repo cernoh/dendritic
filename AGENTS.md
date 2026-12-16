@@ -221,8 +221,9 @@ relevant child AGENTS.md
       (interpreter yes, rpath never), version skew against
       `pkgs.pi-coding-agent` → `modules/features/pi-bolt/AGENTS.md`
     - `modules/features/t3code/` — T3 Code desktop + always-on HM server
-      unit (the T3 Connect host; the desktop attaches to it), the X11
-      wrapper, and its matugen template (one theme covering both appearances,
+      unit (the T3 Connect host; the desktop attaches to it), the
+      per-arch ozone wrapper (X11 on x86_64, Wayland on aarch64), and
+      its matugen template (one theme covering both appearances,
       written at wallpaper-change time, never by HM activation) →
       `modules/features/t3code/AGENTS.md`
     - `modules/features/wayfinder-dashboard/` — mobile Wayfinder queue, project

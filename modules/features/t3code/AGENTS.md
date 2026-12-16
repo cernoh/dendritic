@@ -4,7 +4,8 @@
 
 The T3 Code desktop client (`programs.t3code`, home-manager only, injected by
 the `programming` bundle): the enable switch, the always-on headless server,
-the `--ozone-platform=x11` wrapper, a local version override to upstream's newest
+the per-arch ozone wrapper (X11 on x86_64, native Wayland on aarch64),
+a local version override to upstream's newest
 release while nixpkgs lags (with T3 Connect's public config baked in),
 and a Dux-matugen theme that follows the wallpaper in both appearances.
 
@@ -78,8 +79,19 @@ only place that mapping lives.
   desktop attaches to the running server on 3773 (verified on 0.1.16:
   single listener, desktop stays up, no
   `DesktopLocalEnvironmentAuthBackendNotConfiguredError`); the earlier
-  quit-on-external-server behavior is gone. Desktop wrapped with
-  `--ozone-platform=x11`.
+  quit-on-external-server behavior is gone. Desktop ozone platform is
+  per-arch: `--ozone-platform=x11` on x86_64 (NIXPC, scale-1 panels —
+  the Vulkan/Wayland incompatibility from the wrapper header, with no
+  scaling mismatch for XWayland to expose), and
+  `--ozone-platform=wayland` plus the Vulkan-off trio
+  (`Vulkan,VulkanFromANGLE,DefaultANGLEVulkan` — load-bearing per
+  `features/nixpc-desktop`) on aarch64 (ASAHI). ASAHI's panel runs at
+  scale 1.75 (`hosts/ASAHI/_mango-settings.nix`), where an X11/XWayland
+  client renders at the wrong logical size and is compositor-upscaled
+  blurry (big and blurry, 2026-12-15); native Wayland receives the
+  fractional scale and renders crisp at it. Gated on
+  `hostPlatform.isAarch64`, not the host name (the `features/brave`
+  precedent).
 - **Never `t3 service install`.** Upstream's installer downloads a pinned
   foreign runtime into `~/.t3/runtime/versions/<ver>/t3` and verifies it by
   execution — exit 127 on NixOS — and would bypass this pin and the
@@ -131,7 +143,13 @@ only place that mapping lives.
   `nix build --no-link --print-out-paths "$(nix eval --impure --raw .#nixosConfigurations.NIXPC.config.home-manager.users.davr.programs.t3code.package.drvPath)^out"`
   must succeed, and the output's `bin/t3 --help` must run (proves the
   server bundle) while `bin/t3code-desktop` execs the 0.1.16 wrapper
-  with `--ozone-platform=x11`. The output's `bin/t3 connect --help` must
+  with `--ozone-platform=x11` (the x86_64/NIXPC path). For ASAHI,
+  `nix derivation show` on
+  `.#nixosConfigurations.ASAHI.config.home-manager.users.da.programs.t3code.package.drvPath`
+  must contain `--ozone-platform=wayland` and the Vulkan-off trio and
+  no `--ozone-platform=x11`; a live switch on ASAHI plus a launched
+  desktop at the panel's logical size, crisp, is the runtime proof.
+  The output's `bin/t3 connect --help` must
   print connect usage, not "T3 Connect is unavailable" (proves the public
   config baked in).
 - `nix eval .#nixosConfigurations.NIXPC.config.home-manager.users.davr.programs.t3code.userSettings --impure`

@@ -85,16 +85,26 @@
 #   the client home's copy themes the desktop's local environment.
 #   An explicit `T3CODE_HOME` in the environment wins over the
 #   wrapper's default.
-# - The desktop binary is wrapped with `--ozone-platform=x11`. Under
-#   Wayland the Electron/Chromium GPU process logs `'--ozone-platform=
-#   wayland' is not compatible with Vulkan. Consider switching to
+# - The desktop binary's ozone platform is per-arch. On x86_64 (NIXPC,
+#   scale-1 panels) it stays `--ozone-platform=x11`: under Wayland the
+#   Electron/Chromium GPU process logs `'--ozone-platform=wayland' is
+#   not compatible with Vulkan. Consider switching to
 #   '--ozone-platform=x11' or disabling Vulkan`
-#   (`ui/ozone/platform/wayland/gpu/wayland_surface_factory.cc`); the
-#   X11 platform (via XWayland on mango) is Chromium's own suggested
-#   switch. Upstream's wrapper is a `makeCWrapper` binary, so the
-#   system-wide `NIXOS_OZONE_WL` (`wayland-base`) is never translated
-#   into a flag for it — hence the explicit wrapper here, following
-#   the `ghostty` feature's `symlinkJoin` shape. The flag precedes
+#   (`ui/ozone/platform/wayland/gpu/wayland_surface_factory.cc`), and
+#   X11 via XWayland is Chromium's own suggested switch — at scale 1
+#   there is no scaling mismatch for it to expose. On aarch64 (ASAHI)
+#   it is `--ozone-platform=wayland` with Vulkan disabled instead
+#   (the Brave/Helium-on-NIXPC trio): ASAHI's panel runs at scale 1.75
+#   (`hosts/ASAHI/_mango-settings.nix`), and an X11/XWayland client
+#   there renders at the wrong logical size and is upscaled blurry
+#   by the compositor (big and blurry, 2026-12-15) — native Wayland
+#   is the only path that receives the fractional scale and renders
+#   crisp at it. Gate on `hostPlatform.isAarch64` like the widevine
+#   pointer in `features/brave`, not on the host name. Upstream's
+#   wrapper is a `makeCWrapper` binary, so the system-wide
+#   `NIXOS_OZONE_WL` (`wayland-base`) is never translated into a flag
+#   for it — hence the explicit wrapper here, following the
+#   `ghostty` feature's `symlinkJoin` shape. The flags precede
 #   `"$@"`, so desktop-entry `%U` and CLI args still pass through.
 # - Version is locally overridden to the newest upstream release
 #   (`_t3code.pkg.nix`): nixpkgs' `t3code` still carries 0.1.8 and a
@@ -130,15 +140,26 @@
       t3codeDesktopUserDataDir = "${config.home.homeDirectory}/.t3-desktop/userdata";
       jsonFormat = pkgs.formats.json { };
       json5 = pkgs.python3Packages.toPythonApplication pkgs.python3Packages.json5;
-      t3codeX11 = pkgs.symlinkJoin {
-        name = "t3code-x11";
+      # Per-arch ozone flags (see the header): native Wayland with
+      # Vulkan off on aarch64 (ASAHI, scale 1.75), X11 on x86_64
+      # (NIXPC, scale 1). The Vulkan-off trio is load-bearing, not
+      # cosmetic — dropping it reintroduces the mapped-but-unpainted
+      # window on the Wayland path (see `features/nixpc-desktop`).
+      desktopOzoneFlags =
+        if pkgs.stdenv.hostPlatform.isAarch64 then
+          "--ozone-platform=wayland --disable-features=Vulkan,VulkanFromANGLE,DefaultANGLEVulkan"
+        else
+          "--ozone-platform=x11";
+      isAarch64 = pkgs.stdenv.hostPlatform.isAarch64;
+      t3codeDesktop = pkgs.symlinkJoin {
+        name = if isAarch64 then "t3code-wayland" else "t3code-x11";
         paths = [ t3codePinned ];
         postBuild = ''
           rm -f "$out/bin/t3code-desktop"
           cat > "$out/bin/t3code-desktop" <<'WRAPPER'
           #!${pkgs.runtimeShell}
           export T3CODE_HOME="''${T3CODE_HOME:-${config.home.homeDirectory}/.t3-desktop}"
-          exec "${t3codePinned}/bin/t3code-desktop" --ozone-platform=x11 "$@"
+          exec "${t3codePinned}/bin/t3code-desktop" ${desktopOzoneFlags} "$@"
           WRAPPER
           chmod +x "$out/bin/t3code-desktop"
         '';
@@ -148,7 +169,7 @@
     {
       programs.t3code = {
         enable = true;
-        package = t3codeX11;
+        package = t3codeDesktop;
         # The always-on headless server that carries the T3 Connect
         # tunnel; the desktop attaches to it. See the header.
         server.enable = true;
