@@ -313,39 +313,6 @@
       "baseUrl": "http://127.0.0.1:8788/v1",
       "models": [
         {
-          "id": "beam-free",
-          "name": "Beam Free",
-          "api": "openai-completions",
-          "reasoning": true,
-          "input": [
-            "text"
-          ],
-          "cost": {
-            "input": 0,
-            "output": 0,
-            "cacheRead": 0,
-            "cacheWrite": 0
-          },
-          "contextWindow": 1048576,
-          "maxTokens": 131072,
-          "compat": {
-            "supportsStore": false,
-            "supportsDeveloperRole": false,
-            "supportsStrictMode": true,
-            "maxTokensField": "max_tokens"
-          },
-          "thinkingLevelMap": {
-            "off": null,
-            "minimal": null,
-            "low": "low",
-            "medium": "medium",
-            "high": "high",
-            "xhigh": "xhigh",
-            "max": "max"
-          },
-          "type": "chat"
-        },
-        {
           "id": "claude-haiku-5-5",
           "name": "Claude Haiku 5.5",
           "api": "anthropic-messages",
@@ -427,7 +394,7 @@
         },
         {
           "id": "deepseek-v4.1-flash",
-          "name": "DeepSeek V4.1 Flash 1017",
+          "name": "DeepSeek V4.1 Flash 1214",
           "api": "openai-completions",
           "reasoning": true,
           "input": [
@@ -741,39 +708,6 @@
           "type": "chat"
         },
         {
-          "id": "hy3",
-          "name": "Hy3",
-          "api": "openai-completions",
-          "reasoning": true,
-          "input": [
-            "text"
-          ],
-          "cost": {
-            "input": 0.14,
-            "output": 0.58,
-            "cacheRead": 0.035,
-            "cacheWrite": 0
-          },
-          "contextWindow": 256000,
-          "maxTokens": 128000,
-          "compat": {
-            "supportsStore": false,
-            "supportsDeveloperRole": false,
-            "supportsStrictMode": true,
-            "maxTokensField": "max_tokens"
-          },
-          "thinkingLevelMap": {
-            "off": "none",
-            "minimal": null,
-            "low": "low",
-            "medium": null,
-            "high": "high",
-            "xhigh": null,
-            "max": null
-          },
-          "type": "chat"
-        },
-        {
           "id": "hy4",
           "name": "Hy4",
           "api": "openai-completions",
@@ -814,39 +748,6 @@
                 "jpegQuality": 80
               }
             }
-          },
-          "type": "chat"
-        },
-        {
-          "id": "hy4-preview",
-          "name": "Hy4 preview",
-          "api": "openai-completions",
-          "reasoning": true,
-          "input": [
-            "text"
-          ],
-          "cost": {
-            "input": 0.834,
-            "output": 2.501,
-            "cacheRead": 0.042,
-            "cacheWrite": 0
-          },
-          "contextWindow": 1048576,
-          "maxTokens": 65536,
-          "compat": {
-            "supportsStore": false,
-            "supportsDeveloperRole": false,
-            "supportsStrictMode": true,
-            "maxTokensField": "max_tokens"
-          },
-          "thinkingLevelMap": {
-            "off": "none",
-            "minimal": null,
-            "low": null,
-            "medium": null,
-            "high": "high",
-            "xhigh": null,
-            "max": null
           },
           "type": "chat"
         },
@@ -970,148 +871,6 @@
             }
           },
           "type": "chat"
-        },
-        {
-          "id": "longcat-2.0",
-          "name": "LongCat-2.0",
-          "api": "openai-completions",
-          "reasoning": true,
-          "input": [
-            "text"
-          ],
-          "cost": {
-            "input": 0.3,
-            "output": 1.2,
-            "cacheRead": 0.006,
-            "cacheWrite": 0
-          },
-          "contextWindow": 1000000,
-          "maxTokens": 131072,
-          "compat": {
-            "supportsStore": false,
-            "supportsDeveloperRole": false,
-            "supportsStrictMode": true,
-            "maxTokensField": "max_tokens"
-          },
-          "type": "chat",
-          "thinkingLevelMap": {
-            "low": "low",
-            "medium": "medium",
-            "high": "high",
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "id": "longcat-2.5-free",
-          "name": "LongCat 2.5 Free",
-          "api": "openai-completions",
-          "reasoning": true,
-          "input": [
-            "text",
-            "image"
-          ],
-          "cost": {
-            "input": 0,
-            "output": 0,
-            "cacheRead": 0,
-            "cacheWrite": 0
-          },
-          "contextWindow": 1000000,
-          "maxTokens": 262144,
-          "compat": {
-            "supportsStore": false,
-            "supportsDeveloperRole": false,
-            "supportsStrictMode": true,
-            "maxTokensField": "max_tokens"
-          },
-          "inputLimits": {
-            "images": {
-              "resize": {
-                "maxWidth": 2000,
-                "maxHeight": 2000,
-                "maxBytes": 4718592,
-                "jpegQuality": 80
-              }
-            }
-          },
-          "type": "chat",
-          "thinkingLevelMap": {
-            "low": "low",
-            "medium": "medium",
-            "high": "high",
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "id": "mimo-v2.5",
-          "name": "MiMo V2.5",
-          "api": "openai-completions",
-          "reasoning": true,
-          "input": [
-            "text",
-            "image"
-          ],
-          "cost": {
-            "input": 0.14,
-            "output": 0.28,
-            "cacheRead": 0.0028,
-            "cacheWrite": 0
-          },
-          "contextWindow": 1000000,
-          "maxTokens": 128000,
-          "compat": {
-            "supportsStore": false,
-            "supportsDeveloperRole": false,
-            "supportsStrictMode": true,
-            "maxTokensField": "max_tokens"
-          },
-          "inputLimits": {
-            "images": {
-              "resize": {
-                "maxWidth": 2000,
-                "maxHeight": 2000,
-                "maxBytes": 4718592,
-                "jpegQuality": 80
-              }
-            }
-          },
-          "type": "chat",
-          "thinkingLevelMap": {
-            "low": "low",
-            "medium": "medium",
-            "high": "high",
-            "xhigh": "xhigh"
-          }
-        },
-        {
-          "id": "mimo-v2.5-pro",
-          "name": "MiMo V2.5 Pro",
-          "api": "openai-completions",
-          "reasoning": true,
-          "input": [
-            "text"
-          ],
-          "cost": {
-            "input": 0.435,
-            "output": 0.87,
-            "cacheRead": 0.003625,
-            "cacheWrite": 0
-          },
-          "contextWindow": 1048576,
-          "maxTokens": 128000,
-          "compat": {
-            "supportsStore": false,
-            "supportsDeveloperRole": false,
-            "supportsStrictMode": true,
-            "maxTokensField": "max_tokens"
-          },
-          "type": "chat",
-          "thinkingLevelMap": {
-            "low": "low",
-            "medium": "medium",
-            "high": "high",
-            "xhigh": "xhigh"
-          }
         },
         {
           "id": "mimo-v2.6-flash",
@@ -1518,50 +1277,6 @@
           }
         },
         {
-          "id": "step-5-preview",
-          "name": "Step 5 Preview",
-          "api": "openai-completions",
-          "reasoning": true,
-          "input": [
-            "text",
-            "image"
-          ],
-          "cost": {
-            "input": 1,
-            "output": 2.7,
-            "cacheRead": 0.1,
-            "cacheWrite": 0
-          },
-          "contextWindow": 1000000,
-          "maxTokens": 65536,
-          "compat": {
-            "supportsStore": false,
-            "supportsDeveloperRole": false,
-            "supportsStrictMode": true,
-            "maxTokensField": "max_tokens"
-          },
-          "thinkingLevelMap": {
-            "off": null,
-            "minimal": null,
-            "low": "low",
-            "medium": "medium",
-            "high": "high",
-            "xhigh": null,
-            "max": null
-          },
-          "inputLimits": {
-            "images": {
-              "resize": {
-                "maxWidth": 2000,
-                "maxHeight": 2000,
-                "maxBytes": 4718592,
-                "jpegQuality": 80
-              }
-            }
-          },
-          "type": "chat"
-        },
-        {
           "id": "longcat-2.5",
           "name": "LongCat-2.5",
           "api": "openai-completions",
@@ -1794,6 +1509,134 @@
             "high": "high",
             "xhigh": "xhigh",
             "max": "max"
+          },
+          "type": "chat"
+        },
+        {
+          "id": "deepseek-v4.1-flash-fast",
+          "name": "DeepSeek V4.1 Flash 1214 Fast",
+          "api": "openai-completions",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0.3,
+            "output": 1.2,
+            "cacheRead": 0.006,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1000000,
+          "maxTokens": 384000,
+          "thinkingLevelMap": {
+            "off": "none",
+            "minimal": null,
+            "low": "low",
+            "medium": null,
+            "high": "high",
+            "xhigh": null,
+            "max": "max"
+          },
+          "compat": {
+            "supportsStore": false,
+            "supportsDeveloperRole": false,
+            "supportsStrictMode": true,
+            "maxTokensField": "max_tokens",
+            "requiresReasoningContentOnAssistantMessages": true,
+            "thinkingFormat": "deepseek"
+          },
+          "inputLimits": {
+            "images": {
+              "resize": {
+                "maxWidth": 2000,
+                "maxHeight": 2000,
+                "maxBytes": 4718592,
+                "jpegQuality": 80
+              }
+            }
+          },
+          "type": "chat"
+        },
+        {
+          "id": "subq-savant-1.4-free",
+          "name": "SubQ Savant 1.4 Free",
+          "api": "openai-responses",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0,
+            "output": 0,
+            "cacheRead": 0,
+            "cacheWrite": 0
+          },
+          "contextWindow": 4194304,
+          "maxTokens": 4194304,
+          "compat": {
+            "sessionAffinityFormat": "openai-nosession"
+          },
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": null,
+            "low": "low",
+            "medium": null,
+            "high": "high",
+            "xhigh": null,
+            "max": "max"
+          },
+          "inputLimits": {
+            "images": {
+              "resize": {
+                "maxWidth": 2000,
+                "maxHeight": 2000,
+                "maxBytes": 4718592,
+                "jpegQuality": 80
+              }
+            }
+          },
+          "type": "chat"
+        },
+        {
+          "id": "muse-ember-1.1",
+          "name": "Muse Ember 1.1",
+          "api": "openai-responses",
+          "reasoning": true,
+          "input": [
+            "text",
+            "image"
+          ],
+          "cost": {
+            "input": 0.07,
+            "output": 0.35,
+            "cacheRead": 0.002,
+            "cacheWrite": 0
+          },
+          "contextWindow": 1048576,
+          "maxTokens": 270000,
+          "compat": {
+            "sessionAffinityFormat": "openai-nosession"
+          },
+          "thinkingLevelMap": {
+            "off": null,
+            "minimal": "minimal",
+            "low": "low",
+            "medium": "medium",
+            "high": "high",
+            "xhigh": "xhigh",
+            "max": "max"
+          },
+          "inputLimits": {
+            "images": {
+              "resize": {
+                "maxWidth": 2000,
+                "maxHeight": 2000,
+                "maxBytes": 4718592,
+                "jpegQuality": 80
+              }
+            }
           },
           "type": "chat"
         }
@@ -2040,6 +1883,24 @@
           }
         },
         "minimax-m4": {
+          "compat": {
+            "supportsLongCacheRetention": false,
+            "sendSessionAffinityHeaders": true
+          }
+        },
+        "deepseek-v4.1-flash-fast": {
+          "compat": {
+            "supportsLongCacheRetention": false,
+            "sendSessionAffinityHeaders": true
+          }
+        },
+        "subq-savant-1.4-free": {
+          "compat": {
+            "supportsLongCacheRetention": false,
+            "sendSessionAffinityHeaders": true
+          }
+        },
+        "muse-ember-1.1": {
           "compat": {
             "supportsLongCacheRetention": false,
             "sendSessionAffinityHeaders": true
