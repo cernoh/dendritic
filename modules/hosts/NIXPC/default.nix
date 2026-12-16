@@ -117,6 +117,12 @@ in
         # feature seeds its download dir and RPC secret instead.
         # NIXPC only (x86_64 AppImage) — see features/motrix.
         motrix
+        # PhotoCraft (pinned official Linux x86_64 release tarball): the
+        # desktop image editor and its `photocraft-cli` headless CLI/MCP
+        # server, with the release's desktop entry/icons/metainfo/mime.
+        # NIXPC only — the pinned asset is x86_64-linux; ASAHI must not
+        # import it. See features/photocraft.
+        photocraft
       ]
       ++ hardwareProfiles;
   };

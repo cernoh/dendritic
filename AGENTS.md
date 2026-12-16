@@ -210,6 +210,11 @@ relevant child AGENTS.md
       (PPD/TLP force-disabled, governor + AMD EPP/boost pinned, NVIDIA power
       limit raised to hardware max), counterpart to `system/watt` →
       `modules/features/performance/AGENTS.md`
+    - `modules/features/photocraft/` — NIXPC-only PhotoCraft image editor and
+      `photocraft-cli` from upstream's pinned Linux x86_64 release tarball
+      (patchelf, `autoAddDriverRunpath`, `makeWrapper`); Wayland
+      drag-and-drop and printing caveats →
+      `modules/features/photocraft/AGENTS.md`
     - `modules/features/pi-coding-agent/` — the `headroom-proxy` user unit on
       loopback 8788 (uv-tool interpreter repair), Pi extension set pins, the
       PATH `pi` shim, the pre-installed CodeGraph runtime Tersio would
