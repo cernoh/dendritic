@@ -107,12 +107,11 @@ in
         # as Brave. ASAHI imports it too, in place of Brave. See
         # features/helium.
         helium
-        # AriaNg Native (nixpkgs' Electron frontend) plus its backend:
-        # NixOS' `services.aria2` daemon, RPC on loopback 6800 with a
-        # provisioned secret file, downloads in /mnt/2tb-storage/downloads.
-        # `ariang-native` bundles no aria2 of its own, so the daemon is part
-        # of the feature, not an extra. NIXPC only — see features/ariang.
-        ariang
+        # Motrix (nixpkgs' AppImage repack): bundles and spawns its own
+        # aria2c engine, so there is no daemon to configure — the
+        # feature seeds its download dir and RPC secret instead.
+        # NIXPC only (x86_64 AppImage) — see features/motrix.
+        motrix
       ]
       ++ hardwareProfiles;
   };

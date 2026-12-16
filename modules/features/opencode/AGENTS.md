@@ -14,9 +14,12 @@ and the `funes` and `browse` MCP servers in `home/opencode.json` /
 ## Ownership
 
 - `default.nix` — `flake.homeManagerModules.opencode`: out-of-store symlink
-  plus the `opencode` package from nixpkgs, and an import of
+  plus the `opencode` package from nixpkgs, an import of
   `homeManagerModules.lane` so the plugin-lane strategy's bare `lane`
-  resolves from the profile (features/lane owns the binary).
+  resolves from the profile (features/lane owns the binary), and the
+  pinned `browse` binary (`packages.browse` from `_browse.pkg.nix`,
+  installed into the same profile so the MCP entry's bare `browse`
+  resolves — see the `browse` bullet below).
 - `home/` — the live config tree (agents, commands, skills, plugins, MCP,
   `opencode.json`, `oh-my-opencode-slim.json`). Runtime state
   (`node_modules/`, caches) stays untracked.
@@ -60,28 +63,51 @@ and the `funes` and `browse` MCP servers in `home/opencode.json` /
 - **Configured `deny` rules still outrank Clef.** The guard only turns
   `ask` into `allow` below its threshold and escalates above it; hard
   denies/policies in OpenCode config are final.
-- **`browse` drives the user's real Brave through its extension, and its
-  mutating tools are Clef-judged.** The `browse` MCP server entry in
-  `home/opencode.json` is the one `browse install -a opencode` wrote for
-  the user-installed binary at `/home/davr/.local/bin/browse` (0.1.5, not
-  Nix-packaged; the absolute path is load-bearing because the background
-  service's PATH has no `~/.local/bin` — `pool: true`, `cwd: /home/davr`,
-  `OPENCODE_BROWSER_RUNTIME=auto-update`). The relay on
-  `127.0.0.1:19988` starts on demand; the paired browser is Brave on
-  NIXPC. Clef `actions` therefore enumerates every mutating
-  `browse_<tool>`: `navigate`, `click`, `fill`, `type`, `press`, `select`,
-  `drag`, `eval`, `dialog`, `upload`, `emulate`, `webmcp`, `settings`,
-  `tabs`, `recording`, `network`, `console` — unlisted, they would bypass
-  the guard entirely (the MCP resource is `*`, but the classifier still
-  sees tool metadata). Deliberately unlisted: `status`, `snapshot`,
-  `screenshot`, `screenshot_diff`, `wait_for` (the inspection loop),
-  `scroll`/`hover` (inspection aids), and `handoff`/`demonstrate`
-  (in-tab user-consent flows). `browse execute` is CLI-only, so it
-  reaches the browser through the already-judged `shell` action.
-  Verified 2026-12-09: `opencode mcp list` shows `browse` connected with
-  26 tools, the extension is connected, and a
-  navigate/snapshot/close round-trip against example.com passes Clef
-  silently and leaves no tab behind.
+- **`browse` drives the user's real Helium through its extension, and its
+  mutating tools are Clef-judged.** The binary is Nix-packaged and pinned
+  (`_browse.pkg.nix`, 0.4.0; installed into the home profile by
+  `default.nix`), NOT the upstream installer copy at
+  `~/.local/bin/browse` and never installer-managed. Why: the installer
+  binary is a generic-linux ELF (PT_INTERP `/lib64/ld-linux-x86-64.so.2`)
+  that cannot exec on NixOS at all (exit 127, MCP server failed/closed —
+  it only ever ran under `steam-run`), its self-updater replaces the file
+  with a fresh generic copy, and an in-place patchelf bakes a store glibc
+  path that a rebuild + GC collects — each of which is how browse kept
+  getting knocked offline by a nix rebuild. The store derivation puts the
+  binary in the generation closure (uncollectable while live) with the
+  interpreter/rpath baked in, and the MCP entry sets
+  `OPENCODE_BROWSER_AUTO_UPDATE=off` so it never self-replaces; currency
+  is a pin bump in `_browse.pkg.nix` (recipe in that file's header:
+  manifest at `https://anoma.ly/release/browse/cli/stable.json`,
+  version + per-arch hashes together). The command is therefore the bare
+  `browse` (`pool: true`, `cwd: /home/davr`): the background service's
+  PATH includes the HM profile (`~/.nix-profile/bin`, the same channel
+  `funes` and `lane` already resolve through), so no absolute path is
+  load-bearing any more. The relay starts on demand; the paired browser
+  is Helium on NIXPC (extension "OpenCode Browse",
+  `mfnicocicmmlkpjnaffgihfjhdgjkdjg`, profile
+  `~/.config/net.imput.helium`). Clef `actions` therefore enumerates
+  every mutating `browse_<tool>`: `navigate`, `click`, `fill`, `type`,
+  `press`, `select`, `drag`, `eval`, `dialog`, `upload`, `emulate`,
+  `webmcp`, `settings`, `tabs`, `recording`, `network`, `console` —
+  unlisted, they would bypass the guard entirely (the MCP resource is
+  `*`, but the classifier still sees tool metadata). Deliberately
+  unlisted: `status`, `snapshot`, `screenshot`, `screenshot_diff`,
+  `wait_for` (the inspection loop), `scroll`/`hover` (inspection aids),
+  and `handoff`/`demonstrate` (in-tab user-consent flows). `browse
+  execute` is CLI-only, so it reaches the browser through the
+  already-judged `shell` action. Tool surface re-checked against the
+  0.4.0 binary 2026-12-14: still exactly 26 tools (`navigate`,
+  `snapshot`, `click`, `fill`, `type`, `press`, `select`, `hover`,
+  `drag`, `scroll`, `eval`, `wait_for`, `dialog`, `upload`, `emulate`,
+  `webmcp`, `screenshot`, `screenshot_diff`, `network`, `console`,
+  `recording`, `tabs`, `handoff`, `demonstrate`, `status`, `settings`) —
+  no mutating tool added or renamed, so the Clef list above is unchanged.
+  (The previous 0.1.5/Brave wiring was verified end-to-end 2026-12-09:
+  `opencode mcp list` connected with 26 tools and a
+  navigate/snapshot/close round-trip against example.com passed Clef
+  silently; the Helium pairing itself is the post-rebuild
+  `browse install` step, run with the packaged binary.)
 - **`oh-my-opencode-slim@3.0.9` is pinned in `plugins`.** The string entry
   in `home/opencode.json` loads every part (server + TUI) per the v2 plugin
   docs; Slim's own config is the separate tracked
@@ -208,8 +234,13 @@ and the `funes` and `browse` MCP servers in `home/opencode.json` /
 - `jq . modules/features/opencode/home/opencode.json` — config parses.
 - `opencode mcp list` — must show `funes` and `browse` connected (run
   `opencode reload` first if the service has not picked up the edited
-  config); `browse status` must show the extension connected (Brave on
-  NIXPC).
+  config); `browse status` must show the extension connected (Helium on
+  NIXPC, profile `~/.config/net.imput.helium`). The binary must be the
+  Nix-packaged one: `command -v browse` resolves under
+  `~/.nix-profile/bin` (a `~/.local/bin/browse` anywhere is the
+  installer-copy bug returning), `browse --version` reports the pin in
+  `_browse.pkg.nix`, and `readelf -l` on it shows the store glibc
+  interpreter — never `/lib64/ld-linux-x86-64.so.2`.
 - `opencode plugin list` — lists `opencode-tps-meter` at the resolved
   `@latest` version, and the log shows
   `loading plugin id=opencode-tps-meter@latest` after `opencode reload`

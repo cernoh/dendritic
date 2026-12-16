@@ -158,7 +158,7 @@ relevant child AGENTS.md
     `programming`) → `modules/attrs/AGENTS.md`
   - `modules/features/` — opt-in feature modules (import = enable, HM vs NixOS,
     out-of-store symlinks) → `modules/features/AGENTS.md`
-    - `modules/features/ariang/` — AriaNg Native frontend plus the `services.aria2` system daemon (provisioned `rpcSecretFile`, loopback RPC, downloads in `/mnt/2tb-storage/downloads`), NIXPC only → `modules/features/ariang/AGENTS.md`
+    - `modules/features/motrix/` — Motrix AppImage GUI (bundled aria2 engine, no system daemon; downloads in `/mnt/2tb-storage/downloads`, RPC secret seeded into `system.json`), NIXPC only → `modules/features/motrix/AGENTS.md`
     - `modules/features/bottles/` — Bottles Wineprefix manager (nixpkgs multiArch FHS wrapper) through the `gaming` bundle, NIXPC only, no Nix-owned config → `modules/features/bottles/AGENTS.md`
     - `modules/features/clight/` — `services.clight` (user client + root
       `clightd` daemon) for the DMS DankClight plugin, ASAHI only, both
@@ -201,8 +201,8 @@ relevant child AGENTS.md
     - `modules/features/omp/` — Oh My Pi overlay, HM wrapping, managed-skills,
       agent definitions, plugins, `~/.omp` → `modules/features/omp/AGENTS.md`
     - `modules/features/opencode/` — OpenCode config tree, Clef Guard on
-      `clef-flash` over all destructive actions, `browse` MCP against the
-      real Brave, plugin-lane (lane CoW worktrees) →
+      `clef-flash` over all destructive actions, Nix-packaged `browse` MCP
+      against the real Helium browser, plugin-lane (lane CoW worktrees) →
       `modules/features/opencode/AGENTS.md`
     - `modules/features/performance/` — NIXPC-only full-performance profile
       (PPD/TLP force-disabled, governor + AMD EPP/boost pinned, NVIDIA power

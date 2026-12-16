@@ -87,7 +87,12 @@ greetd. Nothing here names a colour — see `Local Contracts`.
   - `features/stylix` keeps `targets.gtk` and `targets.qt` **off**. A stylix
     `gtk.css` is a store symlink DMS's `gtk.sh` refuses to inject into, and
     stylix's NixOS-side Kvantum sets `QT_STYLE_OVERRIDE=kvantum`, which beats
-    the qt6ct config DMS writes.
+    the qt6ct config DMS writes. Its `qt.sh` also needs the `qt6ct`/`qt5ct`
+    binaries on PATH (`command -v`, else exit 1) — HM's
+    `qt.platformTheme.name = "qt6ct"` installs none (its package map is keyed
+    `qtct`), so `features/stylix` installs both via `platformTheme.package`
+    and pins the dark palette at activation; until that landed, both
+    `qt*ct.conf` files held only the icon theme and Qt apps ran light.
   - `features/mango` appends the include to the end of the rendered config —
     `source_optional = /home/<user>/.config/mango/dms/colors.conf` — rather than
     writing it into the settings attrset, because `toMango` sorts keys and a

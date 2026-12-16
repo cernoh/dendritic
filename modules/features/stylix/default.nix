@@ -27,6 +27,27 @@
 # `stylix.fonts` / `stylix.icons` options, so nothing about them is duplicated
 # here.
 #
+# Dark mode is forced on both toolkits, declaratively. GTK: the theme name is
+# `adw-gtk3-dark` and `gtk.colorScheme = "dark"`, which HM renders as
+# `gtk-application-prefer-dark-theme=true` in both `settings.ini` files (plus
+# GTK4's `gtk-interface-color-scheme`) and as dconf `color-scheme =
+# prefer-dark` / `gtk-theme = adw-gtk3-dark` — the keys the portal and
+# libadwaita apps actually read, including Flatpaks. DMS's own dark-mode
+# refresh writes the same values, so the two agree while the shell stays dark;
+# its light-mode toggle would override until the next switch re-applies these.
+# Qt: `home.activation.forceDarkQt` below pins `qt{5,6}ct.conf` to DMS's
+# `DankMatugenDark.colors` palette (the file DMS's kcolorscheme template
+# regenerates on every matugen run), preserving the `icon_theme` DMS writes.
+#
+# The Qt binaries themselves are installed explicitly (`platformTheme.package`
+# below): HM's package map is keyed `qtct`, so `platformTheme.name = "qt6ct"`
+# yields only the env var and no package — and without a `qt6ct`/`qt5ct`
+# binary on PATH, DMS's `qt.sh` exits 1 ("Neither qt5ct nor qt6ct found") and
+# never writes Qt colours at all. That was the live failure: both `qt*ct.conf`
+# files held only DMS's `icon_theme` line, so Qt apps fell back to a light
+# palette. The user-manager PATH already carries the HM profile bin, which is
+# where these land.
+#
 # Empty on purpose elsewhere: `autoEnable = false` keeps stylix off every
 # application this flake themes itself, and `homeManagerIntegration.autoImport
 # = false` makes this file the only importer of the HM module.
@@ -76,6 +97,7 @@ in
   flake.homeManagerModules.stylix =
     {
       config,
+      lib,
       pkgs,
       ...
     }:
@@ -106,8 +128,14 @@ in
         enable = true;
         theme = {
           package = pkgs.adw-gtk3;
-          name = "adw-gtk3";
+          name = "adw-gtk3-dark";
         };
+        # Forced dark: HM renders this as `gtk-application-prefer-dark-theme =
+        # true` in the GTK3 and GTK4 `settings.ini`, GTK4's
+        # `gtk-interface-color-scheme = dark`, and dconf `color-scheme =
+        # prefer-dark` (the portal value libadwaita and Flatpak apps follow).
+        # See the header.
+        colorScheme = "dark";
         gtk4.theme = null;
         font = {
           inherit (config.stylix.fonts.sansSerif) name package;
@@ -117,11 +145,62 @@ in
 
       # `qt6ct` is the platform theme DMS writes colours and style into
       # (`~/.config/qt6ct/qt6ct.conf` + `colors/matugen.conf`). HM's job here is
-      # only the session env (`QT_QPA_PLATFORMTHEME=qt6ct`) and the package; the
-      # `qt6ctSettings` option stays unset so the shell remains the only writer.
+      # the session env (`QT_QPA_PLATFORMTHEME=qt6ct`), the `qt6ct`/`qt5ct`
+      # binaries DMS's `qt.sh` looks up on PATH, and pinning both configs to
+      # the dark palette at activation; the `qt6ctSettings` option stays unset
+      # so neither file becomes a store symlink the shell cannot edit.
+      #
+      # `platformTheme.package` is explicit because `name = "qt6ct"` alone
+      # installs nothing: HM's package map is keyed `qtct`, and `qt6ct` misses
+      # it (`platformPackages.qt6ct or [ ]`), leaving DMS's `qt.sh` to exit 1
+      # with "Neither qt5ct nor qt6ct found" — see the header.
       qt = {
         enable = true;
-        platformTheme.name = "qt6ct";
+        platformTheme = {
+          name = "qt6ct";
+          package = [
+            pkgs.qt6Packages.qt6ct
+            pkgs.libsForQt5.qt5ct
+          ];
+        };
       };
+
+      # Force the dark Qt palette. Both `qt*ct.conf` files are DMS-owned
+      # (written in place by `qt.sh` and by the shell's icon-theme sync), so
+      # this only ensures the two colour keys under `[Appearance]` — creating
+      # the file in DMS's own shape when absent, preserving everything else
+      # (notably `icon_theme`). `DankMatugenDark.colors` is the palette DMS's
+      # kcolorscheme matugen template regenerates on every run beside the
+      # mode-following `DankMatugen.colors` its `qt.sh` points at; pinning the
+      # dark file keeps Qt dark even if the shell is toggled light, until the
+      # next switch. A dangling path before DMS's first run is harmless:
+      # qt6ct falls back to its default palette until the file appears.
+      home.activation.forceDarkQt = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        run mkdir -p "$HOME/.config/qt6ct" "$HOME/.config/qt5ct"
+        force_dark_qtct() {
+          local config_file="$1"
+          local scheme="$HOME/.local/share/color-schemes/DankMatugenDark.colors"
+          if [ ! -f "$config_file" ]; then
+            printf '[Appearance]\ncustom_palette=true\ncolor_scheme_path=%s\n' "$scheme" >"$config_file"
+            return
+          fi
+          if ! grep -q '^\[Appearance\]' "$config_file"; then
+            printf '\n[Appearance]\ncustom_palette=true\ncolor_scheme_path=%s\n' "$scheme" >>"$config_file"
+            return
+          fi
+          if grep -q '^custom_palette=' "$config_file"; then
+            sed -i 's/^custom_palette=.*/custom_palette=true/' "$config_file"
+          else
+            sed -i '/^\[Appearance\]/a custom_palette=true' "$config_file"
+          fi
+          if grep -q '^color_scheme_path=' "$config_file"; then
+            sed -i "s|^color_scheme_path=.*|color_scheme_path=$scheme|" "$config_file"
+          else
+            sed -i "/^\[Appearance\]/a color_scheme_path=$scheme" "$config_file"
+          fi
+        }
+        force_dark_qtct "$HOME/.config/qt6ct/qt6ct.conf"
+        force_dark_qtct "$HOME/.config/qt5ct/qt5ct.conf"
+      '';
     };
 }

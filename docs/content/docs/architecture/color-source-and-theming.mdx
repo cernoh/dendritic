@@ -113,9 +113,16 @@ of its homes on the same runs.
 
 What stylix still owns is the non-colour scaffolding: `autoEnable = false`,
 `homeManagerIntegration.autoImport = false`, `polarity = self.scheme.mode`,
-`base16Scheme = self.scheme.base16`, HM's `gtk` options with `adw-gtk3` and the
-font taken from `stylix.fonts`, and a `qt` module pointed at `qt6ct` for
-`QT_QPA_PLATFORMTHEME`.
+`base16Scheme = self.scheme.base16`, HM's `gtk` options with `adw-gtk3-dark`
+forced dark (`gtk.colorScheme = "dark"` writes `gtk-application-prefer-dark-theme`
+to both `settings.ini` files and `prefer-dark` to dconf, the value the portal
+hands libadwaita and Flatpak apps) and the font taken from `stylix.fonts`, and a
+`qt` module pointed at `qt6ct` for `QT_QPA_PLATFORMTHEME`. The `qt6ct` and
+`qt5ct` binaries are installed explicitly through `qt.platformTheme.package`:
+HM's name-only setting installs no package (its map is keyed `qtct`), and without
+the binaries DMS's `qt.sh` exits 1 and never writes Qt colours. An activation
+script then pins both `qt{5,6}ct.conf` files — still written in place by DMS,
+never replaced by HM symlinks — to the dark `DankMatugenDark.colors` palette.
 
 ### The six surfaces that follow the wallpaper
 
