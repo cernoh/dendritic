@@ -40,7 +40,7 @@
       gateParse = mkGate "parse" ''
         echo "checking nix-instantiate --parse"
         fail=0
-        for f in $(find "$FLAKE_ROOT" -name '*.nix'); do
+        for f in $(find "$FLAKE_ROOT" -type f -name '*.nix'); do
           if ! ${pkgs.nix}/bin/nix-instantiate --parse "$f" >/dev/null 2>&1; then
             echo "FAIL parse:$f"
             ${pkgs.nix}/bin/nix-instantiate --parse "$f" 2>&1 | head -n 5 || true
@@ -65,7 +65,7 @@
         echo "PASS fs:/etc/nixos (pure sandbox)"
       '';
       gateFmt = mkGate "fmt" ''
-        files=$(find "$FLAKE_ROOT" -name '*.nix')
+        files=$(find "$FLAKE_ROOT" -type f -name '*.nix')
         if ! ${pkgs.nixfmt}/bin/nixfmt --check $files 2>&1; then
           echo "FAIL fmt"
           ${pkgs.nixfmt}/bin/nixfmt --check $files || true
@@ -163,7 +163,7 @@
           echo ""
           echo "── Gate 1: parse ──"
           fail=0
-          for f in $(find "$FLAKE_ROOT" -name '*.nix'); do
+          for f in $(find "$FLAKE_ROOT" -type f -name '*.nix'); do
             if ! ${pkgs.nix}/bin/nix-instantiate --parse "$f" >/dev/null 2>&1; then echo "FAIL parse:$f"; fail=1; fi
           done
           [ "$fail" -eq 0 ] && echo "PASS parse"
@@ -226,7 +226,7 @@
           done
           echo ""
           echo "── Gate 4: fmt ──"
-          files=$(find "$FLAKE_ROOT" -name '*.nix')
+          files=$(find "$FLAKE_ROOT" -type f -name '*.nix')
           if ${pkgs.nixfmt}/bin/nixfmt --check $files 2>&1; then echo "PASS fmt"; else echo "FAIL fmt"; exit 1; fi
           echo ""
           echo "VERIFY PASSED"
