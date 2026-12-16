@@ -1,16 +1,34 @@
 ---
 title: Rebuild and deploy
-description: How a change reaches a machine — the exact nixos-rebuild invocation, why --impure is mandatory, the three helper functions (nom-switch, nh-switch, nixpc-switch), the hardware-configuration.nix boundary that keeps root and boot out of the repo, and what the ASAHI bootchain costs on every bump.
+description: How a change reaches a machine — the exact nh os switch invocation, why --impure is mandatory, the three helper functions (nom-switch, nh-switch, nixpc-switch), the hardware-configuration.nix boundary that keeps root and boot out of the repo, and what the ASAHI bootchain costs on every bump.
 ---
 
 ## The command
 
 ```sh
+nh os switch --impure --hostname NIXPC /home/davr/.config/dendritic#NIXPC   # on NIXPC
+nh os switch --impure --hostname ASAHI /home/da/.config/dendritic#ASAHI     # on ASAHI
+```
+
+Run it as the normal user, **not under `sudo`**: `nh` elevates for the activation
+step itself (auto: doas/sudo/run0) and panics when run as root unless given
+`--bypass-root-check`.
+
+`NH_FLAKE` is not set in every shell, so the flake path is passed explicitly.
+`programs.nh.flake` (`modules/system/core/nix-settings.nix`) sets `NH_FLAKE` to
+that same checkout path, and `NH_OS_FLAKE` outranks it for `nh os` commands;
+with either variable set, `--hostname <HOST>` alone selects the configuration
+(there is no `NH_HOSTNAME`). The flake path differs per host because the login
+user does — `/home/davr/.config/dendritic` on NIXPC, `/home/da/.config/dendritic`
+on ASAHI.
+
+The equivalent `nixos-rebuild` form is still supported and is what
+`nixpc-switch` runs:
+
+```sh
 sudo nixos-rebuild switch --impure --flake ~/.config/dendritic#NIXPC
 sudo nixos-rebuild switch --impure --flake ~/.config/dendritic#ASAHI
 ```
-
-`NH_FLAKE` is not set in every shell, so the flake path is passed explicitly.
 
 **`--impure` is not optional.** Every host's first module is
 `(self.lib.hardwareFromMachine "<system>")`, which imports
@@ -171,6 +189,8 @@ The x86 host has no bootchain ceremony, but two facts shape its switches:
 ## Rolling back
 
 ```sh
+nh os rollback                 # previous generation
+nh os rollback --to 42         # a specific generation number
 sudo nixos-rebuild --rollback --impure --flake ~/.config/dendritic#<HOST>
 ```
 

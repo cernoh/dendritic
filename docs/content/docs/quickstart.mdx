@@ -88,13 +88,16 @@ those need `testing/subsystem-probes.mdx`.
 ## Deploy
 
 ```sh
-sudo nixos-rebuild switch --impure --flake ~/.config/dendritic#NIXPC
-sudo nixos-rebuild switch --impure --flake ~/.config/dendritic#ASAHI
+nh os switch --impure --hostname NIXPC /home/davr/.config/dendritic#NIXPC   # on NIXPC
+nh os switch --impure --hostname ASAHI /home/da/.config/dendritic#ASAHI     # on ASAHI
 ```
 
-or `nom-switch [host]` / `nh-switch [host]` from the `fish` feature, which render
-the build through `nix-output-monitor`. On ASAHI, an `asahi` input bump builds the
-bootchain locally and only takes effect at reboot.
+Run it as the normal user — `nh` elevates for activation itself, so never wrap
+it in `sudo`. Or use `nom-switch [host]` / `nh-switch [host]` from the `fish`
+feature, which render the build through `nix-output-monitor`. The equivalent
+`sudo nixos-rebuild switch --impure --flake ~/.config/dendritic#<HOST>` still
+works. On ASAHI, an `asahi` input bump builds the bootchain locally and only
+takes effect at reboot.
 → `workflows/rebuild-and-deploy.mdx`
 
 ## Routing table

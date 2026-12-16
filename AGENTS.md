@@ -8,7 +8,9 @@ auto-registered by `import-tree`; `flake.nix` re-exports `nixosConfigurations`,
 Project-wide contracts: dendritic pattern (`modules/` auto-registration, `/_`
 exclusion, `flake.nixosModules`/`flake.homeManagerModules` as values),
 `--impure` required for deploy (`hardwareFromMachine` reads
-`/etc/nixos/hardware-configuration.nix`), dual-homed `nixConfig` caches
+`/etc/nixos/hardware-configuration.nix`), deploy is `nh os switch --impure`
+as the normal user — never `sudo nh` — with the per-host flake path and host
+name in `modules/hosts/AGENTS.md`, dual-homed `nixConfig` caches
 (`flake.nix` + `modules/system/core/nix-settings.nix` stay in sync; an input
 whose packages upstream publishes to a cache MUST NOT follow `nixpkgs`), one
 color source (`self.scheme` from `modules/features/scheme` for everything nix
