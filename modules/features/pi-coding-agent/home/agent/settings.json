@@ -58,6 +58,13 @@
   },
   "defaultProvider": "opencode-go",
   "defaultModel": "deepseek-v4.1-flash",
+  "subagents": {
+    "agentOverrides": {
+      "oracle": {
+        "model": "opencode-go/hy4-flash"
+      }
+    }
+  },
   "hideThinkingBlock": false,
   "extensionChangelogVersions": {
     "{\"source\":\"npm:pi-freeflow\",\"scope\":\"user\"}": "1.45.0",

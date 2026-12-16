@@ -19,7 +19,7 @@
       "description": "XERJ local code index: project corpus (wfa) + reference corpora (wfm-peers, duckdb-rs, axum) — def/search/code_search with file:line citations"
     },
     "browse": {
-      "command": "/home/davr/.local/bin/browse",
+      "command": "/etc/profiles/per-user/davr/bin/browse",
       "args": [
         "mcp"
       ]
