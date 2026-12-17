@@ -637,26 +637,29 @@ reports true, and `realpathSync`'s lstat throws `ENOENT`, failing the whole
 wraps the resolution in try/catch. Any npm install restores pristine
 `node_modules`, so always run `npm run patch:check` after it.
 
-Settings live at `~/.config/pi-t3/config.json` (`bashTimeoutSeconds` 300,
-`childSandbox` `"on"`, `classifierModel` unset, `mcpUrl`, `steer` `"on"`); the
-model sheet is `~/.config/pi-t3-bridge/models.md` (`session hook: off` stops the
-per-prompt `pi_t3_bridge` section); state is `~/.local/state/pi-t3/`
-(`accounts.json`, `ledger.jsonl`, `steer.jsonl`, `pstack-overlay/<hash>/`).
+Settings live at `~/.config/pi-t3/config.json` (defaults: `bashTimeoutSeconds`
+300, `childSandbox` `"on"`, `classifierModel` unset, `mcpUrl`, `steer` `"on"`).
+This machine's file sets `childSandbox: "off"` and `steer: "shadow"` (operator
+choice, 2026-12-17); the model sheet is `~/.config/pi-t3-bridge/models.md`
+(`session hook: off` stops the per-prompt `pi_t3_bridge` section); state is
+`~/.local/state/pi-t3/` (`accounts.json`, `ledger.jsonl`, `steer.jsonl`,
+`pstack-overlay/<hash>/`).
 
 - **`steer` defaults to `"on"` and costs a model call.** With no
   `typesafe/jev-latest` in the model catalog the stop-check classifier is the
   session model (observed `deepseek-v4.1-flash` / `hy4-flash` in `steer.jsonl`,
-  logging `Request was aborted` for short `-p` runs). `steer: "shadow"` logs
-  only; `"off"` disables the checks; set `classifierModel` to pin a cheaper
-  model.
+  logging `Request was aborted` for short `-p` runs). `steer: "shadow"` (this
+  machine) logs verdicts without nudging or altering the session; `"off"`
+  disables the checks and their classifier calls; set `classifierModel` to pin
+  a cheaper model.
 - **Child sandbox cannot start on stock NixOS.** `src/pstack/sandbox.ts` probes
   only `/usr/bin/bwrap` and `/usr/local/bin/bwrap`, so a delegated child whose
   first message is a complete pstack brief (`# Task:` heading + header fields +
   the required `##` sections) has every bash command blocked with `bwrap is not
   installed in …` under the default `childSandbox: "on"`. An ordinary T3
-  `delegate_task` brief without `# Task:` is not treated as a child.
-  `childSandbox: "off"` lifts the block and logs `SANDBOX: off` in the report;
-  the repo offers no `/usr/bin/bwrap` shim.
+  `delegate_task` brief without `# Task:` is not treated as a child. This
+  machine sets `childSandbox: "off"` (lifts the block and logs `SANDBOX: off`
+  in the report); the repo offers no `/usr/bin/bwrap` shim.
 - **pstack/tstack skills.** Most pstack skills (`architect`, `arena`, `tdd`,
   `teach`, `principle-*`) carry `disable-model-invocation: true`, so they stay
   out of the compact catalog and load only by name (or via `/skill:`), while
