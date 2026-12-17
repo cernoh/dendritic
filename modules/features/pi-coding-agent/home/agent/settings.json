@@ -32,6 +32,7 @@
     "npm:@bismawy/pi-decision-eye",
     "../../../../mnt/2tb-ext4/pi-lazy-extensions-clef",
     "npm:pi-plugin-manager",
+    "npm:pi-t3-bridge",
     "git:github.com/lucasamonrc/pi-auto-router"
   ],
   "lastChangelogVersion": "1.7.0",

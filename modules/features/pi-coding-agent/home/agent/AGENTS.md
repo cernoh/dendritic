@@ -613,6 +613,67 @@ break `npm install`. The script's earlier revision hard-coded
 The five auto-router analytics files are ignored runtime output; keep
 `auto-router.routes.json` tracked either way.
 
+## pi-t3-bridge — T3 Code bridge, pstack and tstack
+
+`npm/package.json` pins `pi-t3-bridge` `^0.8.3` (0.8.3) and `settings.json`
+lists `npm:pi-t3-bridge`; its manifest loads all three extensions (`bridge.ts`,
+`pstack.ts`, `tstack.ts`) on both runtimes. The bridge adds the T3 card tools
+(`tasks`, `ask`, `plan`), `transcript`, `pstack_model`, the commands
+`/t3-usage`, `/t3-transcript`, `/t3-exhausted <family>` and
+`/t3-recovered <family>`, and compacts Pi's skills catalog
+(`options.sections.skills`) unless another package registers a `skills` tool.
+Inside a T3 thread (`T3CODE_THREAD_ID`) it defers to T3's own injected MCP
+extension; outside it registers an MCP server named `t3` at
+`http://127.0.0.1:3773/mcp` and probes it every 3 s (status bar says
+"not signed in" without auth).
+
+**Local patch `npm/patches/pi-t3-bridge.mjs`** (postinstall + `patch:check`, same
+pattern as lazy-skill-tool/vision-tool). Upstream
+`pstack/skills/setup-pstack/scripts/t3-sheet.mjs` has a top-level CLI guard
+`existsSync(process.argv[1]) ? realpathSync(process.argv[1]) : null`; under
+Pi-Bolt's compiled Bun `argv[1]` is the virtual `/$bunfs/root/pi`, `existsSync`
+reports true, and `realpathSync`'s lstat throws `ENOENT`, failing the whole
+`pstack.ts` extension load (`pi-bolt doctor` lists it under Problems). The patch
+wraps the resolution in try/catch. Any npm install restores pristine
+`node_modules`, so always run `npm run patch:check` after it.
+
+Settings live at `~/.config/pi-t3/config.json` (`bashTimeoutSeconds` 300,
+`childSandbox` `"on"`, `classifierModel` unset, `mcpUrl`, `steer` `"on"`); the
+model sheet is `~/.config/pi-t3-bridge/models.md` (`session hook: off` stops the
+per-prompt `pi_t3_bridge` section); state is `~/.local/state/pi-t3/`
+(`accounts.json`, `ledger.jsonl`, `steer.jsonl`, `pstack-overlay/<hash>/`).
+
+- **`steer` defaults to `"on"` and costs a model call.** With no
+  `typesafe/jev-latest` in the model catalog the stop-check classifier is the
+  session model (observed `deepseek-v4.1-flash` / `hy4-flash` in `steer.jsonl`,
+  logging `Request was aborted` for short `-p` runs). `steer: "shadow"` logs
+  only; `"off"` disables the checks; set `classifierModel` to pin a cheaper
+  model.
+- **Child sandbox cannot start on stock NixOS.** `src/pstack/sandbox.ts` probes
+  only `/usr/bin/bwrap` and `/usr/local/bin/bwrap`, so a delegated child whose
+  first message is a complete pstack brief (`# Task:` heading + header fields +
+  the required `##` sections) has every bash command blocked with `bwrap is not
+  installed in …` under the default `childSandbox: "on"`. An ordinary T3
+  `delegate_task` brief without `# Task:` is not treated as a child.
+  `childSandbox: "off"` lifts the block and logs `SANDBOX: off` in the report;
+  the repo offers no `/usr/bin/bwrap` shim.
+- **pstack/tstack skills.** Most pstack skills (`architect`, `arena`, `tdd`,
+  `teach`, `principle-*`) carry `disable-model-invocation: true`, so they stay
+  out of the compact catalog and load only by name (or via `/skill:`), while
+  the catalog lists `poteto-mode`, `deslop`, `fix-ci`, `fix-merge-conflicts`,
+  `get-pr-comments`, `make-pr-easy-to-review`, `setup-pstack`,
+  `what-did-i-get-done`; tstack lists `babysit-pr`, `council`, `file-pr`,
+  `full-send`, `full-stop`, `leaving-pr-comments`, `modernize`, `sol-loop`,
+  `takeover`.
+
+Verify: `pi-bolt doctor` lists all three `npm:pi-t3-bridge` extensions as
+`run time` with no Problems; a `--mode json` run shows `tasks`/`ask`/`plan`/
+`pstack_model` in the tools section and the `pi_t3_bridge` section in the system
+prompt; and `pi-bolt --no-session --mode json --model
+opencode-go/deepseek-v4.1-flash -p "/skill:wayfinder reply with the first 8
+words"` expands the skill block rather than `[SKILL_UNREADABLE]` with the
+bridge's compact catalog active.
+
 ## Herdr background agents
 
 When `HERDR_ENV=1` and I ask for background subagents (research, prototype,

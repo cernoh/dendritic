@@ -2,8 +2,8 @@
   "name": "pi-extensions",
   "private": true,
   "scripts": {
-    "postinstall": "node patches/pi-lazy-skill-tool.mjs && node patches/pi-vision-tool.mjs && node patches/pi-auto-router.mjs && node patches/tersio.mjs",
-    "patch:check": "node patches/pi-lazy-skill-tool.mjs --check && node patches/pi-vision-tool.mjs --check && node patches/pi-auto-router.mjs --check && node patches/tersio.mjs --check"
+    "postinstall": "node patches/pi-lazy-skill-tool.mjs && node patches/pi-vision-tool.mjs && node patches/pi-auto-router.mjs && node patches/pi-t3-bridge.mjs && node patches/tersio.mjs",
+    "patch:check": "node patches/pi-lazy-skill-tool.mjs --check && node patches/pi-vision-tool.mjs --check && node patches/pi-auto-router.mjs --check && node patches/pi-t3-bridge.mjs --check && node patches/tersio.mjs --check"
   },
   "dependencies": {
     "@amaster.ai/pi-computer-use": "^0.1.46",
@@ -26,6 +26,7 @@
     "pi-sessions": "^0.24.0",
     "pi-slate": "^0.4.3",
     "pi-subagents": "^0.90.0",
+    "pi-t3-bridge": "^0.8.3",
     "pi-tool-discipline": "^0.2.0",
     "pi-vision-tool": "^1.3.7",
     "pi-web-access": "^0.48.0"
