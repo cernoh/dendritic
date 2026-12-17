@@ -90,7 +90,7 @@ is the enable switch: it injects the home-manager half
   `BE67 7C19 89D3 5EAB 2C5F 26C9 3516 01AD 01D6 378E`, upstream README).
   Bump `pinnedVersion` and both SRI hashes in one edit; `nix store
   prefetch-file <url>` re-derives a hash from the asset itself. The
-  x86_64 hash at 0.23.1.1 is cross-checked by two independent packagers'
+  x86_64 hash at 0.23.3.1 is cross-checked by two independent packagers'
   pins agreeing.
 
 ## Work Guidance

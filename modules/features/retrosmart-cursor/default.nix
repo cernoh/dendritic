@@ -27,7 +27,7 @@
 }:
 let
   # Upstream tag of the pinned input; keep in step with flake.nix.
-  version = "2.0.1";
+  version = "2.0.3";
 
   # Drives both the theme directory name and the scheme entry that the
   # upstream build reads.

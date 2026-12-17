@@ -19,24 +19,24 @@
   zlib,
 }:
 let
-  version = "0.36.0";
+  version = "0.45.1";
 
   sources = {
     "x86_64-linux" = {
       url = "https://github.com/vercel-labs/agent-browser/releases/download/v${version}/agent-browser-linux-x64";
-      hash = "sha256-VtFRgeUeACE/kH/POXB8/Ha/qAT/IPWpNzZhxz+W3l4=";
+      hash = "sha256-AqghKxHEWAfup3zuTdPNOU9bdXQQbTt/nSifwjuTRgM=";
     };
     "aarch64-linux" = {
       url = "https://github.com/vercel-labs/agent-browser/releases/download/v${version}/agent-browser-linux-arm64";
-      hash = "sha256-rrVWrdyjkDYBpDPeGsrTrOHJxh0XAIS/WNh1iEWZqZA=";
+      hash = "sha256-37d33Icw7STdu5+DImUwfTAnwwJmCgS9bIP2D8fceMM=";
     };
     "x86_64-darwin" = {
       url = "https://github.com/vercel-labs/agent-browser/releases/download/v${version}/agent-browser-darwin-x64";
-      hash = "sha256-RdmsBhp9cuYer/kFMm4uGTZfTa2xIULqLy122EaJxwg=";
+      hash = "sha256-i+39Ff/IIvFx6oNSctKvsFJEiey/EgTqTVLYyNzxfns=";
     };
     "aarch64-darwin" = {
       url = "https://github.com/vercel-labs/agent-browser/releases/download/v${version}/agent-browser-darwin-arm64";
-      hash = "sha256-shBqs52wg457F3L38m92BRjeVtCQUxUMVvnd3xWvmX0=";
+      hash = "sha256-LQZvGNcV736J61vUAmzSombpUyyeHc0H/gGL34cYP8c=";
     };
   };
 
@@ -46,7 +46,7 @@ let
 
   srcSkills = fetchurl {
     url = "https://github.com/vercel-labs/agent-browser/archive/refs/tags/v${version}.tar.gz";
-    hash = "sha256-1BQBWFLeAWXEalrb8EFZLd8y7nkNdJBh+u9stDwdPFk=";
+    hash = "sha256-OTPWLFzUeV5QEA7OQ7i/2Zbpeh9eAJEbK6L/e7auhy8=";
   };
 in
 stdenv.mkDerivation {

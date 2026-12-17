@@ -102,7 +102,7 @@ Runtime checks on NIXPC (the failure mode above is invisible to eval):
 
 ```sh
 patchelf --print-interpreter "$(command -v hoard)"  # a /nix/store/.../ld-linux...
-hoard --version                                     # hoard 1.3.0
+hoard --version                                     # hoard 1.3.1
 systemctl --user show hoard.service -p ActiveState -p MainPID -p NRestarts
 systemctl --user list-unit-files | rg -i hoard       # hoard-sync.service disabled
 ls -l ~/.local/bin | rg hoard                        # three symlinks to the HM profile

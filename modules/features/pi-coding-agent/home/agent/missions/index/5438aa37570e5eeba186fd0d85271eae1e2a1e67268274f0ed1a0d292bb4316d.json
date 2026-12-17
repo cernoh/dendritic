@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "missionId": "4c6f6c97-5dbc-489c-8ab8-e19820e988fd",
+  "projectRoot": "/home/davr/.config/dendritic/.lane/trees/printing",
+  "recordPath": "/home/davr/.pi/agent/missions/projects/1889f2651c054f4aabfe824a2ecc88d365a76a31e83d4df285900d2741cfc13e/4c6f6c97-5dbc-489c-8ab8-e19820e988fd.json",
+  "title": "[prompt redacted]",
+  "status": "completed",
+  "updatedAt": "2026-12-16T18:52:33.506Z",
+  "lastRunId": "53a28652-b5f3-4aa3-838f-2fbfa537c5bc"
+}

@@ -1,6 +1,6 @@
 # Retrosmart cursor theme — one scheme of the retrosmart-cursor fork.
 #
-# Upstream: https://github.laiyagushi.com/useless-anvil/retrosmart-cursor
+# Upstream: https://github.com/useless-anvil/retrosmart-cursor
 # (fork of mdomlop/retrosmart-x11-cursors, GPL-3.0). Its pipeline recolors
 # 32px XPM sources with an `outline` and a `fill` color, upscales them with
 # ImageMagick, and writes binary Xcursor files with xcursorgen. The `mac-ish`
@@ -72,7 +72,7 @@ stdenvNoCC.mkDerivation {
 
   meta = {
     description = "Retrosmart ${displayName} cursor theme, recolored with the dendritic sepia palette";
-    homepage = "https://github.laiyagushi.com/useless-anvil/retrosmart-cursor";
+    homepage = "https://github.com/useless-anvil/retrosmart-cursor";
     license = lib.licenses.gpl3Only;
     platforms = lib.platforms.all;
   };

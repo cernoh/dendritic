@@ -63,17 +63,17 @@ in
       bundles = [
         rec {
           appId = "rocks.spotifast.Spotifast";
-          sha256 = "ed14213d82da5b0e3e8b003c0186eea84ce88f8da9efe85db7a935b9398b3b31";
+          sha256 = "80c0c7673d6c5bfb3df780df8436c13d795d32c69f970591b87397468a465fe9";
           bundle = "${pkgs.fetchurl {
-            url = "https://github.com/crmne/spotifast/releases/download/v0.12.0/spotifast-v0.12.0-x86_64.flatpak";
+            url = "https://github.com/crmne/spotifast/releases/download/v0.18.0/spotifast-v0.18.0-x86_64.flatpak";
             inherit sha256;
           }}";
         }
         rec {
           appId = "com.nuvio.media.desktop";
-          sha256 = "5a017cff94c8e5edc9369df457c5dc62507384ec06f32bb390cadb6fb858498b";
+          sha256 = "38a66867879445b0cc98b6bac47449c821a7ef1da7de1dd767224a7926354b93";
           bundle = "${pkgs.fetchurl {
-            url = "https://github.com/NuvioMedia/NuvioDesktop/releases/download/0.1.30-alpha/Nuvio-Linux-x86_64-0.1.30-alpha.flatpak";
+            url = "https://github.com/NuvioMedia/NuvioDesktop/releases/download/0.1.44-beta/Nuvio-Linux-x86_64-0.1.44-beta.flatpak";
             inherit sha256;
           }}";
         }

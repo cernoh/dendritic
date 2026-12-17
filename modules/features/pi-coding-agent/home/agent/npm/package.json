@@ -23,7 +23,7 @@
     "pi-freeflow": "^1.45.0",
     "pi-lazy-loader": "^0.1.0",
     "pi-plugin-manager": "^0.2.3",
-    "pi-sessions": "^0.24.0",
+    "pi-sessions": "^0.25.0",
     "pi-slate": "^0.4.3",
     "pi-subagents": "^0.90.0",
     "pi-t3-bridge": "^0.8.3",

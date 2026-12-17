@@ -76,17 +76,17 @@
   variant ? if stdenv.hostPlatform.isx86_64 then "x64" else "arm64",
 }:
 let
-  pinnedVersion = "1.4.0";
+  pinnedVersion = "1.4.9";
 
   system = stdenv.hostPlatform.system;
 
   # SRI hashes, straight from that release's SHA256SUMS.
   hashes = {
     x86_64-linux = {
-      x64 = "sha256-cHVmi7H97tw0Lzt6VSmM+tpu2t+/oJiUDrcGySG+rSc=";
-      x64-baseline = "sha256-a/kz9CzrS5Eh/6/S68WeiZlbroiOgPxYjDIhpPYfZvQ=";
+      x64 = "sha256-g6H/A/Iz/H8eSfOhFO2rVWep6tIAsNqIl3uCO3/qBWA=";
+      x64-baseline = "sha256-urLmlsVyPUeuHloyXWHvX5aKGsyrmt3fU+NNPFBmuPc=";
     };
-    aarch64-linux.arm64 = "sha256-+sRqa1wy8JqbmQbZ62i+utEgfBsKFd4gWYTD61RyPzY=";
+    aarch64-linux.arm64 = "sha256-ylHYdGweA0TgBK3Q7VcsHHJ3Mpby9D3Qurwqv+nDV4I=";
   };
 
   perSystem =

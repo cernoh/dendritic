@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "a65fe5f5-6a83-447f-a26b-cbc060e5bd02",
+  "title": "[prompt redacted]",
+  "objective": "[prompt redacted]",
+  "status": "completed",
+  "createdAt": "2026-12-16T18:38:13.157Z",
+  "updatedAt": "2026-12-16T18:56:10.467Z",
+  "runs": [
+    {
+      "runId": "1ccb3645-cb60-4cf0-9abd-fca1d6b60407",
+      "mode": "single",
+      "asyncDir": "/tmp/pi-subagents-uid-1000/async-subagent-runs/1ccb3645-cb60-4cf0-9abd-fca1d6b60407",
+      "status": "complete",
+      "startedAt": "2026-12-16T18:38:13.192Z",
+      "completedAt": "2026-12-16T18:56:10.467Z",
+      "usage": {
+        "tokens": 236099
+      }
+    }
+  ],
+  "workflowChildren": [],
+  "decisions": [],
+  "artifacts": [
+    {
+      "kind": "status",
+      "path": "/tmp/pi-subagents-uid-1000/async-subagent-runs/1ccb3645-cb60-4cf0-9abd-fca1d6b60407/status.json"
+    },
+    {
+      "kind": "other",
+      "path": "/tmp/pi-subagents-uid-1000/async-subagent-runs/1ccb3645-cb60-4cf0-9abd-fca1d6b60407/events.jsonl",
+      "description": "Lifecycle events"
+    },
+    {
+      "kind": "output",
+      "path": "/home/davr/.pi/agent/sessions/--home-davr-.config-dendritic--/subagent-artifacts/1ccb3645-cb60-4cf0-9abd-fca1d6b60407_worker_output.md"
+    }
+  ],
+  "receipts": [],
+  "cwd": "/home/davr/.config/dendritic/.lane/trees/photocraft",
+  "ownerSessionId": "/home/davr/.pi/agent/sessions/--home-davr-.config-dendritic--/2026-12-16T18-34-24-682Z_01a28022-5a2a-744f-b7f8-2e76aca84d93.jsonl",
+  "summary": "worker:\nImplemented the `photocraft` feature on NIXPC only: a new pinned upstream release tarball derivation (`photocraft` GUI + `photocraft-cli`), a NixOS module adding it to `environment.systemPackages`, and DOX/docs/index updates. Committed as `138eb57` on `lane/photocraft`.\n\n**Machine-verified facts**\n\n- **i1 — Stable release pin:** upstream `releases/latest` is `v0.24.6` (published `2026-12-10T22:33:27Z`), matching `Cargo.toml` workspace version `0.24.6`. A newer `v0.24.6-nightly.20261216...` exists but is `prerelease: true`; the pin stays on stable.\n- **i2 — Asset and hash:** `https://github.com/storytold/photocraft/releases/download/v0.24.6/photocraft-0.24.6-linux-x86_64.tar.gz`, 208,252,657 bytes, `sha256:b4fe2594df1481a3c24348ecfaab2611e8594f757373b70975f5802635a27859`, agreeing with the release's `SHA256SUMS.txt` and GitHub asset digest; SRI `sha256-tP4llN8UgaPCQ0js+qsmEehZT3Vzc7cJdfWAJjWieFk=`.\n- **i3 — Tarball layout:** one top-level `photocraft-0.24.6-linux-x86_64/` directory containing both `bin/photocraft` (310,133,592 B) and `bin/photocraft-cli` (134,417,048 B), plus `share/applications`, `share/metainfo`, `share/icons`, `share/mime`, completions, man pages and `share/doc`.\n- **i4 — Parse:** `nix-instantiate --parse` exited 0 for `modules/features/photocraft/default.nix`, `modules/features/photocraft/_photocraft.pkg.nix`, and `modules/hosts/NIXPC/default.nix` (`parse OK`).\n- **i5 — Formatting:** `nixfmt --check` exited 0 on the same three files (`fmt OK`).\n- **i6 — Package build:** `nix build --no-link --print-out-paths '.#packages.x86_64-linux.photocraft'` exited 0 → `/nix/store/aa3pghnyzb10gvpfpwpmr75876qp4z4l-photocraft-0.24.6`. The derivation's `installCheckPhase` passed for both binaries and the share payload. Manual runs: `photocraft --version` → `photocraft 0.24.6 (3d66f4ef4, 2026-12-10)`; `photocraft-cli --version` → `photocraft-cli 0.24.6 (3d66f4ef4, 2026-12-10)`. `readelf` on `.photocraft-wrapped` shows Nix glibc interpreter and RUNPATH `/r"
+}

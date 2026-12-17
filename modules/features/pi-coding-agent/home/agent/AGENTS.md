@@ -163,8 +163,8 @@ The only interception point is PATH resolution inside that pane, so:
 
 ## Extension version pins
 
-`pkgs.pi-coding-agent` is the runtime (`pi` 1.6.1) and `pi-bolt` 1.4.0 embeds
-its own `pi` 1.7.0 over the same config tree, so **1.6.1 is the floor** for
+`pkgs.pi-coding-agent` is the runtime (`pi` 1.10.0) and `pi-bolt` 1.4.9 embeds
+its own `pi` 1.10.0 over the same config tree, so **1.10.0 is the floor** for
 anything that must work in both. Extensions may only use pi APIs that exist in
 it, so `npm/package.json` holds the install set and its ranges:
 
@@ -205,17 +205,12 @@ it, so `npm/package.json` holds the install set and its ranges:
   leftover from that install, not live state.
 - `pi-agent-browser-native` — unpin OK since 0.87.0 provides
   `ctx.sessionManager.buildSessionProjection()`; currently resolves to 0.9.60.
-- `pi-sessions` stays at 0.24.x. 0.25.0 declares **Pi 1.8.0 or later** and its
-  changelog says "Update Pi before updating pi-sessions"; the runtime above is
-  pi 1.6.1 / pi-bolt's embedded 1.7.0, so the range is `^0.24.0` until
-  `pkgs.pi-coding-agent` (or the pi-bolt pin) reaches 1.8. Do not read
-  `npm outdated` as a task list: this one row is expected to stay red.
-- **The unlock path is the Pi-Bolt release, not a bare `pkgs.pi-coding-agent`
-  bump** (operator decision, 2026-12-03). When a Pi-Bolt pin arrives that
-  embeds pi 1.8+, move `pi-sessions` to `^0.25.0` in the same commit as that
-  pin. Do not raise `pkgs.pi-coding-agent` alone to reach 1.8.0 first: that
-  widens the skew against pi-bolt's embedded build, which is the version the
-  fleet children actually run.
+- `pi-sessions` is at 0.25.x (`^0.25.0`). 0.25.0 declares **Pi 1.8.0 or
+  later** and its changelog says "Update Pi before updating pi-sessions"; the
+  runtime above is now pi 1.10.0 on both `pkgs.pi-coding-agent` and
+  `pi-bolt` (Pi-Bolt 1.4.9 embeds 1.10.0), so the gate is satisfied. The
+  earlier `^0.24.0` hold was the version-skew contract: raise the floor on
+  both sides before crossing into 0.25.x.
 - `pi-cowboy` may cross minors (0.43 → 0.49 verified 2026-12-03): no pi-version
   gate, its requirements are herdr 0.8+, and its `worktree` field became
   available outside dev mode rather than changing shape.

@@ -44,20 +44,20 @@
   dbus,
 }:
 let
-  pinnedVersion = "1.3.0";
+  pinnedVersion = "1.3.1";
 
   # SRI of the upstream release tarballs, verified against their .sha256 files.
   hashes = {
-    "x86_64-linux" = "sha256-gLO17mMqQabfMiaaKVxEzcxr9hFDv0TLeAZYGrD+7nA=";
-    "aarch64-linux" = "sha256-XHuTYsBwsAcZiL+qlw04FXi/4W3jngikArMJ/YP8WhQ=";
+    "x86_64-linux" = "sha256-Fa+PI67hAtVhMU6iyU0/YBzC7brgAOuVVHpr3vG7aCg=";
+    "aarch64-linux" = "sha256-tRU0DcwXMYx4j636ouoEalhT1E7cHKbgdZL0eeGMEQQ=";
   };
 
   # SRI of the desktop AppImages from the same release, verified against their
   # own .sha256 sidecars. Different asset, different hash — never reuse the
   # tarball hash here.
   appImageHashes = {
-    "x86_64-linux" = "sha256-Y/FqwtDTEPE204Ri+0iOrISmVUDODYu59CnHLkui1r0=";
-    "aarch64-linux" = "sha256-NU3K/LoXlQRznKqzjmdrHGbxra8qJWCiQItL43o2eSI=";
+    "x86_64-linux" = "sha256-JNAA3z8JQH1iMTrHz9/5BqhT9ID9iwRerJXLph8gI0c=";
+    "aarch64-linux" = "sha256-/eodHb+t5V9oUje2JXesqJEjKr4UVmW8Vu4yddnjbNA=";
   };
 
   system = stdenv.hostPlatform.system;

@@ -12,13 +12,14 @@
 # Three consequences worth knowing before touching anything:
 #
 # 1. **Two runtime versions, one config directory.** The pinned release embeds
-#    its own Pi build (`pi-bolt --version` reports it, 1.7.0 at the time of
-#    writing) which is NOT necessarily the `pkgs.pi-coding-agent` version
-#    (1.5.2). Extension peer ranges in ~/.pi/agent/npm were resolved against
-#    the nixpkgs Pi, and a newer embedded Pi may rewrite `settings.json` or a
-#    store file in a shape the older one does not read. So: run `pi-bolt list`
-#    (and `pi-bolt doctor`) after a bump, and if the two disagree, match the
-#    versions instead of assuming forward compatibility.
+#    its own Pi build (`pi-bolt --version` reports it, 1.10.0 for Pi-Bolt
+#    1.4.9) which is NOT necessarily the `pkgs.pi-coding-agent` version
+#    (matching 1.10.0 at the time of writing). Extension peer ranges in
+#    ~/.pi/agent/npm were resolved against the nixpkgs Pi, and a newer embedded
+#    Pi may rewrite `settings.json` or a store file in a shape the older one
+#    does not read. So: run `pi-bolt list` (and `pi-bolt doctor`) after a bump,
+#    and if the two disagree, match the versions instead of assuming forward
+#    compatibility.
 #
 # 2. **`pi-bolt update` is not the update path.** It downloads a release into
 #    `~/.pi-bolt` and points `~/.local/bin/pi-bolt` at it, which cannot affect

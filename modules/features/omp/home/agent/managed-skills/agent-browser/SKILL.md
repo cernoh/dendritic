@@ -5,7 +5,7 @@ description: Browser automation CLI for AI agents (Vercel Labs). Use when the us
 
 # agent-browser
 
-Fast native Rust CLI for browser automation via Chrome DevTools Protocol (CDP). Installed as `agent-browser` (v0.36.0) via Nix (`perSystem.packages.agent-browser`, `homeManagerModules.agent-browser`). Exposed to OMP both as a shell CLI and as an MCP stdio server (`agent-browser mcp`).
+Fast native Rust CLI for browser automation via Chrome DevTools Protocol (CDP). Installed as `agent-browser` (v0.45.1) via Nix (`perSystem.packages.agent-browser`, `homeManagerModules.agent-browser`). Exposed to OMP both as a shell CLI and as an MCP stdio server (`agent-browser mcp`).
 
 ## MCP tools (preferred in OMP)
 
@@ -74,4 +74,4 @@ Dashboard: `agent-browser dashboard start` (port 4848) for live viewport + activ
 ## Nix notes
 
 Package: `nix build .#agent-browser` or `nix run .#agent-browser -- open example.com`.
-Chrome is fetched via `agent-browser install` to `~/.cache/agent-browser`; on NixOS ensure system libs are present (`install --with-deps` attempts it, but NixOS needs them via other means — chromium package is an alternative). The binary is the prebuilt Rust release from `vercel-labs/agent-browser` v0.36.0.
+Chrome is fetched via `agent-browser install` to `~/.cache/agent-browser`; on NixOS ensure system libs are present (`install --with-deps` attempts it, but NixOS needs them via other means — chromium package is an alternative). The binary is the prebuilt Rust release from `vercel-labs/agent-browser` v0.45.1.

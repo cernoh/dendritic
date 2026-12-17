@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "id": "4c6f6c97-5dbc-489c-8ab8-e19820e988fd",
+  "title": "[prompt redacted]",
+  "objective": "[prompt redacted]",
+  "status": "completed",
+  "createdAt": "2026-12-16T18:38:13.182Z",
+  "updatedAt": "2026-12-16T18:52:33.506Z",
+  "runs": [
+    {
+      "runId": "53a28652-b5f3-4aa3-838f-2fbfa537c5bc",
+      "mode": "single",
+      "asyncDir": "/tmp/pi-subagents-uid-1000/async-subagent-runs/53a28652-b5f3-4aa3-838f-2fbfa537c5bc",
+      "status": "complete",
+      "startedAt": "2026-12-16T18:38:13.194Z",
+      "completedAt": "2026-12-16T18:52:33.493Z",
+      "usage": {
+        "tokens": 145520
+      }
+    }
+  ],
+  "workflowChildren": [],
+  "decisions": [],
+  "artifacts": [
+    {
+      "kind": "status",
+      "path": "/tmp/pi-subagents-uid-1000/async-subagent-runs/53a28652-b5f3-4aa3-838f-2fbfa537c5bc/status.json"
+    },
+    {
+      "kind": "other",
+      "path": "/tmp/pi-subagents-uid-1000/async-subagent-runs/53a28652-b5f3-4aa3-838f-2fbfa537c5bc/events.jsonl",
+      "description": "Lifecycle events"
+    },
+    {
+      "kind": "output",
+      "path": "/home/davr/.pi/agent/sessions/--home-davr-.config-dendritic--/subagent-artifacts/53a28652-b5f3-4aa3-838f-2fbfa537c5bc_worker_output.md"
+    }
+  ],
+  "receipts": [],
+  "cwd": "/home/davr/.config/dendritic/.lane/trees/printing",
+  "ownerSessionId": "/home/davr/.pi/agent/sessions/--home-davr-.config-dendritic--/2026-12-16T18-34-24-682Z_01a28022-5a2a-744f-b7f8-2e76aca84d93.jsonl",
+  "summary": "worker:\n## Machine-verified facts\n\n- **i1 (parse)** — `env -u LD_LIBRARY_PATH nix-instantiate --parse` exited 0 for `modules/features/printing/default.nix`, `modules/hosts/NIXPC/default.nix`, and `modules/hosts/ASAHI/default.nix`.\n- **i2 (option eval, both hosts, impure)** — For both `NIXPC` and `ASAHI`: `services.printing.enable=true`, `services.printing.openFirewall=false`, `services.printing.defaultShared=false`, `services.printing.browsing=false`, `services.printing.browsed.enable=true`, `services.avahi.enable=true`, `services.avahi.nssmdns4=true`, `services.avahi.nssmdns6=false`, `services.avahi.openFirewall=true`, `hardware.sane.enable=false`.\n- **i3 (packages/firewall/polkit, both hosts)** — Drivers resolved to `gutenprint-5.3.5`, `hplip-3.26.6`, `splix-svn-315`; admin packages include `system-config-printer-1.5.18`, `cups-pk-helper-0.2.6`, `cups-2.4.20`; browsed package is `cups-browsed-2.1.1`; `networking.firewall.allowedUDPPorts=[5353]`; `cups-pk-helper` polkit rule count = 1. Direct x86_64/aarch64 `drvPath` evaluations for all five packages exited 0.\n- **i4 (toplevel eval, both hosts)** — Impure eval exited 0: NIXPC `drvPath=/nix/store/nvigqswalbi9j67xpicgnspjjh3m0k7q-nixos-system-NIXPC-27.05.20261209.a349d4b.drv`; ASAHI `drvPath=/nix/store/n9n8l6yinijkzwy0d97bskndb4qr758a-nixos-system-ASAHI-27.05.20261209.a349d4b.drv` with the expected `/etc/nixos/hardware-configuration.nix` placeholder warning.\n- **i5 (pure eval, both hosts)** — `nix eval --json .#nixosConfigurations.{NIXPC,ASAHI}.config.services.printing.enable` returned `true`; ASAHI pure-eval `toplevel.drvPath` resolved to the same `n9n8l6…` path. `nix run .#verify` exited 0 (`VERIFY PASSED`; parse, pure eval both hosts, fmt, aggregate gates passed; ASAHI cross hardware gate skipped as documented), and its store source (`/nix/store/9gkn…-source`) contained `modules/features/printing/default.nix`.\n- **i6 (portal route inspection)** — Both hosts' `xdg.portal.config` has `common.default=\"*\"`, `mango.def"
+}

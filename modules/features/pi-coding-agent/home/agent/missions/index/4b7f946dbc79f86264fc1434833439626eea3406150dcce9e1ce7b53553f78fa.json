@@ -1,0 +1,10 @@
+{
+  "schemaVersion": 1,
+  "missionId": "a65fe5f5-6a83-447f-a26b-cbc060e5bd02",
+  "projectRoot": "/home/davr/.config/dendritic/.lane/trees/photocraft",
+  "recordPath": "/home/davr/.pi/agent/missions/projects/fc62a3add1c06e5cdf9abbb2ed8493382d73f64f4fafe5224e7d7cce22f1c570/a65fe5f5-6a83-447f-a26b-cbc060e5bd02.json",
+  "title": "[prompt redacted]",
+  "status": "completed",
+  "updatedAt": "2026-12-16T18:56:10.467Z",
+  "lastRunId": "1ccb3645-cb60-4cf0-9abd-fca1d6b60407"
+}

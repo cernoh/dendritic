@@ -121,6 +121,15 @@ Default section order:
 5. Run existing verification when relevant
 6. Report any docs intentionally left unchanged and why
 
+## Work Guidance
+
+- **Sweeping custom GitHub-release pins:** run
+  `node scripts/check-github-releases.mjs`; it scans release URLs and
+  `fetchFromGitHub` tags under `modules/` and `flake.nix`, compares them with
+  GitHub's latest releases, and prints pinned vs latest with the owning file.
+  Bump versions and hashes together, then update `flake.lock` if an input pin
+  moved. Details: `scripts/AGENTS.md`.
+
 ## User Preferences
 
 - **Browser tool priority (global):** `agent-browser` (and `pi-web-access`
@@ -254,6 +263,8 @@ relevant child AGENTS.md
 - `docs/` — Fumadocs documentation site (`docs/content/docs`), Next.js static
   export published to GitHub Pages by `.github/workflows/docs.yml` →
   `docs/AGENTS.md`
+- `scripts/` — repo maintenance scripts (GitHub-release pin sweeper) →
+  `scripts/AGENTS.md`
 
 > Nearest AGENTS.md controls local detail; parent docs supply repo-wide rules.
 > Walk root → target, reading every AGENTS.md on the path.
