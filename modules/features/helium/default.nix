@@ -10,20 +10,18 @@
 # for the bump recipe and why the AppImage/.deb/community flakes lose.
 #
 # Scope and shape, both deliberate:
-#   - Both hosts import it: NIXPC (alongside Brave) and ASAHI, where it
-#     replaces Brave wholesale. The tarball publishes an aarch64 build
-#     and the derivation carries both hashes, so ASAHI was an import,
-#     not a repack (verified building on ASAHI, 2026-12-14).
+#   - Both hosts import it: it is the browser on NIXPC and ASAHI. The
+#     tarball publishes an aarch64 build and the derivation carries both
+#     hashes (verified building on ASAHI, 2026-12-14).
 #   - The NixOS module is the enable switch; it injects the home-manager
 #     half through `home-manager.sharedModules` (the hoard/herdr
 #     pattern), so one import in the host list is the whole feature.
-#   - `programs.helium.commandLineArgs` mirrors brave's: generic flags
-#     live here, host GPU tuning lives in `features/nixpc-desktop`
-#     (including the load-bearing Vulkan-off for NVIDIA/Wayland — see
-#     that feature's AGENTS.md). One asymmetry vs Brave: this feature
-#     adds no ozone flag of its own, because the package wrapper expands
-#     `--ozone-platform-hint=auto` at launch when NIXOS_OZONE_WL (from
-#     wayland-base) and WAYLAND_DISPLAY are both set.
+#   - `programs.helium.commandLineArgs` carries host GPU tuning; the
+#     load-bearing Vulkan-off for NVIDIA/Wayland lives in
+#     `features/nixpc-desktop` (see that feature's AGENTS.md). This
+#     feature adds no ozone flag of its own, because the package wrapper
+#     expands `--ozone-platform-hint=auto` at launch when NIXOS_OZONE_WL
+#     (from wayland-base) and WAYLAND_DISPLAY are both set.
 #   - No extensions, dictionaries or managed profile: Helium ships its
 #     own uBlock Origin fork, and the profile dir
 #     (~/.config/net.imput.helium) is app-owned runtime state. The one
@@ -31,11 +29,10 @@
 #     below. Updates arrive by bumping the pin in `_helium.pkg.nix`;
 #     the Linux tarball has no self-update to run.
 #   - Widevine on aarch64 (ASAHI): Chromium's component updater has no
-#     ARM64/Linux Widevine payload — the same gap Brave's feature
-#     pointers around — so on aarch64 the HM module writes the
-#     `latest-component-updated-widevine-cdm` pointer at the packaged
-#     linux_arm64 CDM, exactly as `features/brave` does for Brave.
-#     x86_64 needs nothing: the updater downloads the CDM itself.
+#     ARM64/Linux Widevine payload, so on aarch64 the HM module writes
+#     the `latest-component-updated-widevine-cdm` pointer at the packaged
+#     linux_arm64 CDM. x86_64 needs nothing: the updater downloads the
+#     CDM itself.
 { self, moduleWithSystem, ... }:
 {
   flake.homeManagerModules.helium = moduleWithSystem (
@@ -74,10 +71,9 @@
 
       config = {
         # aarch64 only (see header): point Helium's component updater at
-        # the packaged linux_arm64 CDM. `force = true` for the same
-        # reason as features/brave: Chromium rewrites this pointer at
-        # runtime, so the live file always diverges from the store text
-        # and HM would otherwise fail on the backup file.
+        # the packaged linux_arm64 CDM. `force = true`: Chromium rewrites
+        # this pointer at runtime, so the live file always diverges from
+        # the store text and HM would otherwise fail on the backup file.
         home.file = lib.optionalAttrs pkgs.stdenv.hostPlatform.isAarch64 {
           ".config/net.imput.helium/WidevineCdm/latest-component-updated-widevine-cdm" = {
             text = ''{"Path":"${pkgs.widevine-cdm}/share/google/chrome/WidevineCdm"}'';

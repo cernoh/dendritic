@@ -50,14 +50,14 @@ System modules, in file order: `nixpcConfiguration`, `bootvine`,
 `herdr-web-ui` (+ `services.herdr-web-ui.tailscaleServe.enable = true`),
 `mcpContainers`, `paseo`, `wayfinder-dashboard`
 (+ `services.wayfinder-dashboard.tailscaleServe.enable = true`), `pi-titler`,
-`pi-bolt`, `ghidra`, `wheel`.
+`pi-bolt`, `ghidra`, `wheel`, `helium`.
 
 `nixpcConfiguration.nix` holds the machine facts: `boot.kernelPackages =
 pkgs.linuxPackages_latest`, `hardware.nvidia.package =
 config.boot.kernelPackages.nvidiaPackages.latest`, `boot.binfmt.emulatedSystems =
 [ "aarch64-linux" ]`, btrfs support, the SATA data-disk mounts pinned by
 `/dev/disk/by-id` WWN paths, and the host's home-manager additions (`dux`,
-`ghostty`, `nixpcDesktop`, `brave`, `prismlauncher`, `easyeffects`, `vesktop`).
+`ghostty`, `nixpcDesktop`, `prismlauncher`, `easyeffects`, `vesktop`).
 
 The NVIDIA **package** choice is here and not in `system/drivers/nvidia.nix` on
 purpose: the cross-host aspect assigns no package at all, so a host without a line
@@ -106,8 +106,7 @@ ASAHI's home-manager additions are `niri`, `dux`, `ghostty`, `posyCursors`,
 `asahi-reboot-notify` oneshot. Helium reaches the user differently: its
 NixOS module injects the home-manager half through
 `home-manager.sharedModules`, so it is imported in the system list above,
-not here — it replaced Brave as this host's browser, Widevine pointer
-included.
+not here — it is this host's browser, Widevine pointer included.
 
 ## 5. Profiles are spliced, not assigned
 

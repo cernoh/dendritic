@@ -90,7 +90,7 @@ only place that mapping lives.
   client renders at the wrong logical size and is compositor-upscaled
   blurry (big and blurry, 2026-12-15); native Wayland receives the
   fractional scale and renders crisp at it. Gated on
-  `hostPlatform.isAarch64`, not the host name (the `features/brave`
+  `hostPlatform.isAarch64`, not the host name (the `features/helium`
   precedent).
 - **Never `t3 service install`.** Upstream's installer downloads a pinned
   foreign runtime into `~/.t3/runtime/versions/<ver>/t3` and verifies it by

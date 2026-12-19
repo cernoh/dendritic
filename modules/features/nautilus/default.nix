@@ -1,9 +1,9 @@
 # Nautilus file manager, replacing Thunar (issue #164, comment 2).
 #
-# Brave opens the folder that holds a download through the
+# Helium opens the folder that holds a download through the
 # `org.freedesktop.FileManager1` D-Bus service, and falls back to `xdg-open`.
 # Nautilus implements that service, so naming it the default handler for
-# `inode/directory` makes Brave open Nautilus.
+# `inode/directory` makes Helium open Nautilus.
 #
 # A system package on purpose, not a home-manager one. The greeter spawns the
 # compositor and it never sources a shell profile (issue #86), so a package

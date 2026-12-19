@@ -180,7 +180,6 @@
             dux
             ghostty
             nixpcDesktop
-            brave
             prismlauncher
             easyeffects
             vesktop

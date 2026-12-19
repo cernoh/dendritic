@@ -4,11 +4,11 @@
 
 Installs [imputnet/helium](https://github.com/imputnet/helium) — a
 privacy-focused Chromium fork — from upstream's signed Linux binary
-tarball, repacked in-tree. Both hosts import it: NIXPC (alongside Brave,
-which keeps its NVIDIA flag contract in `nixpc-desktop`) and ASAHI,
-where it replaces Brave wholesale. Importing the NixOS module
-is the enable switch: it injects the home-manager half
-(`homeManagerModules.helium`) through `home-manager.sharedModules`.
+tarball, repacked in-tree. Both hosts import it: it is the browser on
+NIXPC (whose NVIDIA flag contract lives in `nixpc-desktop`) and on ASAHI.
+Importing the NixOS module is the enable switch: it injects the
+home-manager half (`homeManagerModules.helium`) through
+`home-manager.sharedModules`.
 
 ## Ownership
 
@@ -56,15 +56,13 @@ is the enable switch: it injects the home-manager half
   `programs.helium.commandLineArgs` (in this feature or in
   `nixpc-desktop`) silently replaces it. Repeat
   `WaylandWindowDecorations` if you ever add one. `--disable-features`
-  has no package default to repeat — unlike Brave, Helium's wrapper adds
-  none.
-- **Vulkan stays off on NIXPC, for Helium exactly as for Brave.** The
-  flags live in `features/nixpc-desktop` (`--disable-features=Vulkan,
-  VulkanFromANGLE,DefaultANGLEVulkan` plus GPU rasterization); the
-  contract and its A/B evidence are in
-  `modules/features/nixpc-desktop/AGENTS.md`. This feature adds no ozone
-  flag of its own — the wrapper's hint is the generic half, the
-  nixpc-desktop flags are the NVIDIA half.
+  has no package default to repeat — the wrapper adds none.
+- **Vulkan stays off on NIXPC.** The flags live in
+  `features/nixpc-desktop` (`--disable-features=Vulkan,VulkanFromANGLE,
+  DefaultANGLEVulkan` plus GPU rasterization); the contract and its A/B
+  evidence are in `modules/features/nixpc-desktop/AGENTS.md`. This
+  feature adds no ozone flag of its own — the wrapper's hint is the
+  generic half, the nixpc-desktop flags are the NVIDIA half.
 - **The profile is app-owned, bar one file.** Helium's user-data dir is
   `~/.config/net.imput.helium`; nothing here manages it (no declared
   preferences, no extensions — Helium ships its own uBlock Origin fork).
@@ -73,18 +71,17 @@ is the enable switch: it injects the home-manager half
   `_helium.pkg.nix` is the only update path.
 - **Widevine on aarch64 is pointed, on x86_64 it is downloaded.** The
   tarball bundles no CDM and Chromium's component updater has no
-  ARM64/Linux Widevine payload — the gap `features/brave` pointers
-  around for Brave on ASAHI. So the HM half writes
+  ARM64/Linux Widevine payload, so the HM half writes
   `.config/net.imput.helium/WidevineCdm/latest-component-updated-widevine-cdm`
   at the packaged `widevine-cdm`'s linux_arm64 CDM, gated on
-  `hostPlatform.isAarch64` (x86_64's updater fetches its own, exactly as
-  with Brave). `force = true`, same reason as Brave's: Chromium rewrites
-  the pointer at runtime, so the live file always diverges from the
-  store text. **That file MUST be built from the inner (HM) `pkgs`, not
-  the outer perSystem one:** perSystem `pkgs` carries no
-  `allowUnfree` and eval dies refusing `widevine-cdm` — found 2026-12-14
-  when the pointer first landed on ASAHI. (Firefox's Widevine on ASAHI
-  is the separate `widevine` feature and is untouched.)
+  `hostPlatform.isAarch64` (x86_64's updater fetches its own).
+  `force = true`: Chromium rewrites the pointer at runtime, so the live
+  file always diverges from the store text. **That file MUST be built
+  from the inner (HM) `pkgs`, not the outer perSystem one:** perSystem
+  `pkgs` carries no `allowUnfree` and eval dies refusing
+  `widevine-cdm` — found 2026-12-14 when the pointer first landed on
+  ASAHI. (Firefox's Widevine on ASAHI is the separate `widevine` feature
+  and is untouched.)
 - **Hashes are per-architecture and move together.** Release assets are
   `helium-<version>-{x86_64,arm64}_linux.tar.xz`, GPG-signed (key
   `BE67 7C19 89D3 5EAB 2C5F 26C9 3516 01AD 01D6 378E`, upstream README).
@@ -95,19 +92,15 @@ is the enable switch: it injects the home-manager half
 
 ## Work Guidance
 
-- Both hosts. ASAHI swapped Brave for Helium on 2026-12-14 (verified:
-  `packages.aarch64-linux.helium` builds — installCheck included — and
-  ASAHI's toplevel evals with Helium in `da`'s profile, Brave gone, the
-  Widevine pointer resolving at the packaged CDM). NIXPC keeps Brave
-  beside it; do not "deduplicate" the two hosts' browsers.
+- Both hosts. ASAHI swapped Brave for Helium on 2026-12-14 and NIXPC
+  dropped Brave for it on 2026-12-17; Helium is the browser on both.
 - If Helium lands in nixpkgs, drop `_helium.pkg.nix`, point
   `programs.helium.package`'s default at `pkgs.helium`, and re-check the
   wrapper (nixpkgs' package will have its own ozone handling).
-- Smoke-test a flag change without a rebuild the way nixpc-desktop does
-  for Brave: `nix run .#helium -- --headless=new --no-sandbox
-  --dump-dom about:blank` proves the binary renders; a Wayland-window
-  check needs a real launch and a screenshot (`grim`), because the
-  Vulkan failure is invisible in headless mode.
+- Smoke-test a flag change without a rebuild: `nix run .#helium --
+  --headless=new --no-sandbox --dump-dom about:blank` proves the binary
+  renders; a Wayland-window check needs a real launch and a screenshot
+  (`grim`), because the Vulkan failure is invisible in headless mode.
 
 ## Verification
 

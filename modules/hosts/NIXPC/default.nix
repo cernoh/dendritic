@@ -108,9 +108,8 @@ in
         wheel
         # Helium browser: upstream's signed Linux tarball repacked in-tree
         # (`features/helium`); its NixOS module injects the home-manager
-        # half, and nixpc-desktop carries the same NVIDIA Vulkan-off flags
-        # as Brave. ASAHI imports it too, in place of Brave. See
-        # features/helium.
+        # half, and nixpc-desktop carries the NVIDIA Vulkan-off flags.
+        # ASAHI imports it too. See features/helium.
         helium
         # Motrix (nixpkgs' AppImage repack): bundles and spawns its own
         # aria2c engine, so there is no daemon to configure — the

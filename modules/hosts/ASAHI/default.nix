@@ -53,9 +53,9 @@ in
         # any other route. See modules/system/AGENTS.md and ASAHI/RESCUE.md.
         flatpakAsahi
         obs
-        # Helium browser in place of Brave (upstream tarball repacked in
-        # `features/helium`); the NixOS module injects the home-manager
-        # half. The aarch64 Widevine pointer lives in the feature.
+        # Helium browser (upstream tarball repacked in `features/helium`);
+        # the NixOS module injects the home-manager half. The aarch64
+        # Widevine pointer lives in the feature.
         helium
 
         # Keyboard layout: `gb` variant `mac` — "English (UK, Macintosh)" in

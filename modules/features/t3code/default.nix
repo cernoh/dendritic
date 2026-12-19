@@ -94,13 +94,13 @@
 #   X11 via XWayland is Chromium's own suggested switch — at scale 1
 #   there is no scaling mismatch for it to expose. On aarch64 (ASAHI)
 #   it is `--ozone-platform=wayland` with Vulkan disabled instead
-#   (the Brave/Helium-on-NIXPC trio): ASAHI's panel runs at scale 1.75
+#   (the Helium-on-NIXPC trio): ASAHI's panel runs at scale 1.75
 #   (`hosts/ASAHI/_mango-settings.nix`), and an X11/XWayland client
 #   there renders at the wrong logical size and is upscaled blurry
 #   by the compositor (big and blurry, 2026-12-15) — native Wayland
 #   is the only path that receives the fractional scale and renders
 #   crisp at it. Gate on `hostPlatform.isAarch64` like the widevine
-#   pointer in `features/brave`, not on the host name. Upstream's
+#   pointer in `features/helium`, not on the host name. Upstream's
 #   wrapper is a `makeCWrapper` binary, so the system-wide
 #   `NIXOS_OZONE_WL` (`wayland-base`) is never translated into a flag
 #   for it — hence the explicit wrapper here, following the
