@@ -618,6 +618,14 @@
       "maxTokens": 65536
     },
     {
+      "id": "google/gemini-helium",
+      "name": "Gemini Helium (CC)",
+      "api": "openai-responses",
+      "reasoning": false,
+      "contextWindow": 1000000,
+      "maxTokens": 65536
+    },
+    {
       "id": "google/gemini-4-carbon",
       "name": "Gemini 4 Carbon (CC)",
       "api": "openai-responses",
@@ -880,6 +888,22 @@
       "reasoning": true,
       "contextWindow": 524288,
       "maxTokens": 262144
+    },
+    {
+      "id": "mistral/mistral-5-flash",
+      "name": "Mistral 5 Flash (CC)",
+      "api": "openai-completions",
+      "reasoning": false,
+      "contextWindow": 1048576,
+      "maxTokens": 65536
+    },
+    {
+      "id": "mistral/mistral-5-nano",
+      "name": "Mistral 5 Nano (CC)",
+      "api": "openai-completions",
+      "reasoning": false,
+      "contextWindow": 1048576,
+      "maxTokens": 65536
     },
     {
       "id": "amazon/ergo-1.0",
