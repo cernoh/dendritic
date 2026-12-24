@@ -33,12 +33,7 @@ There is no other register of what is runtime state. Three files do the work:
 - `modules/features/pi-coding-agent/home/.gitignore` — `tasks/`, the
   background-task job json and its captured output.
 
-Two entries in the agent tree's list are easy to delete by accident:
-
-**`extensions/auto-router.routes.json` is configuration** and must stay tracked.
-The router's `decisions`, `events`, `stats`, `latency` and `ratings` files are
-runtime state and are ignored **individually** rather than with a wildcard —
-never replace them with a pattern that swallows the routes file.
+One entry in the agent tree's list is easy to delete by accident:
 
 **`themes/` is generated, not authored.** `home.activation.piTheme` writes
 `themes/sepia.json` on every switch from `self.scheme.pi`, and pi-slate keeps its
@@ -94,20 +89,20 @@ them constantly. **Resolve by content, never by "ours" or "theirs" as a side.**
 
 | File | Rule |
 | --- | --- |
-| `agent/commandcode-models.json`, `agent/pi-freeflow-opencode-version.json`, `agent/pi-freeflow-update.json`, `home/cc-my-pi-update-check.json` | generated caches — a `checkedAt` stamp plus a provider catalog. The newer `checkedAt` wins (read the stamp, not the branch label), and a catalog is **never hand-merged**: a union resurrects models the provider has dropped, which fails at call time rather than eval time. Re-check the resolved file is valid JSON; a broken cache hides models silently. |
 | `home/settings.json` | cc-my-pi's preferences. Its first load on a config directory without one copies back exactly `{"ccMyPiSetupDone": true}` — a strict subset of a real file, so keep the superset or the live TUI silently loses every rendering setting. |
-| `home/tasks/**` | background-task scratch, ignored by `home/.gitignore`. A task pair in a merge diff is upstream noise and never gets committed back. |
+
+The removed extension caches (`agent/commandcode-models.json`, `pi-freeflow-*` stamps,
+`home/tasks/**`) are no longer live state.
 
 ## Credentials: ignored, never read, never described
 
 Two files under `~/.pi/agent` are credentials and must stay in `.gitignore`:
 
 - `auth.json` — pi provider credentials.
-- `pi-freeflow-relay-state.json` — `relays[].auth` is a 256-bit token the
-  `pi-freeflow` provider presents to its deployed Cloudflare worker. It is
-  written the moment a relay is added and rotates only when the relay is
-  re-added, so a commit leaks a working credential for the relay's whole life.
-  `*.bak` is ignored for the same reason.
+- `pi-freeflow-relay-state.json` — leftover from the removed `pi-freeflow`
+  package, but still carrying a LIVE 256-bit `relays[].auth` token for its old
+  Cloudflare worker. A commit leaks a working credential for the relay's whole
+  life. `*.bak` is ignored for the same reason.
 
 `mcp-auth.json`, `.env`/`.env.*` and `pi-decision-eye/auth.json` (plus the retired
 `pi-jev-eye/` directory, kept only as the pre-migration copy of that credential)

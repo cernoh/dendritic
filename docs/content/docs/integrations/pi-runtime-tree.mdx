@@ -38,8 +38,8 @@ on every run, growing duplicate `../../../.config/dendritic/…` package-lock ke
 What must also never happen is a bare `pi install npm:<pkg>`, which writes an
 unversioned entry into `settings.json` and silently un-pins the package.
 
-The set is broad and each entry earns its place, but three patterns matter for
-reading it:
+The set is the small kept core (an absent package is deliberately not
+installed), but three patterns matter for reading it:
 
 - **Replacements carry state with them.** `pi-slate` replaced
   `@bismawy/pi-arnative` along with that extension's `arnative/` state directory;
@@ -49,28 +49,25 @@ reading it:
 - **A bundle may forbid a standalone install.** `cc-my-pi` bundles `pi-tasks` and
   `pi-paster`, so a standalone `npm:@tintinweb/pi-tasks` must never be added. It
   is not in today's install set.
-- **A package may need an extension filter.** `@krtclcdy/tersio` ships an
-  OpenCode plugin at `extensions/server.ts`, and pi's conventional discovery loads
-  every top-level `extensions/*.ts`, so a plain install aborts startup with
-  "Extension does not export a valid factory function". `settings.json` therefore
-  uses the object form with `extensions: ["!extensions/server.ts"]`.
+- **One package lives outside the tree.** `@krtclcdy/tersio` is installed in the
+  user npm prefix and listed in `settings.json` by absolute path; `npm/patches/tersio.mjs`
+  patches the global install and teaches doctor about the path-sourced host.
 
 `settings.json` also carries the model-facing configuration: `"theme": "system"`,
 the `packages` list, the `npm` version ledger, and per-extension blocks such as
 `herdrTitleSync`.
 
-## npm/patches: four local fixes re-applied on every install
+## npm/patches: three local fixes re-applied on every install
 
 `node_modules` is untracked, so every `npm install` restores pristine packages and
-would erase the local edits. `npm/package.json` wires four scripts as
+would erase the local edits. `npm/package.json` wires three scripts as
 `postinstall` and mirrors them as `patch:check`:
 
 | Script | What it re-applies |
 | --- | --- |
-| `pi-lazy-skill-tool.mjs` | the pi-1.4 slash-command fixes in `index.ts` and `slash-command.ts` |
 | `pi-vision-tool.mjs` | the `x-opencode-session` header and the `off → none` reasoning-effort mapping |
-| `pi-auto-router.mjs` | the `exclude-target` policy rule the stock engine cannot express; **skips with a printed reason** when the checkout is the git flavour that has no `src/policy-engine.ts`, so it never breaks an install |
-| `tersio.mjs` | the CodeGraph worker choice (compiled `worker.js`, never `worker.ts`) and the package-mode content check |
+| `pi-t3-bridge.mjs` | wraps the `t3-sheet.mjs` CLI guard in try/catch so Pi-Bolt's virtual `argv[1]` does not throw `ENOENT` at `pstack.ts` load, and resolves NixOS bubblewrap/bash/true paths for the delegated-child sandbox |
+| `tersio.mjs` | the CodeGraph worker choice (compiled `worker.js`, never `worker.ts`), the package-mode content check, and the path-sourced host resolution |
 
 `npm run patch:check` exits nonzero when a patch is missing. Run it after **any**
 `npm install`: a dependency-adding run has been observed to finish without the
@@ -148,9 +145,9 @@ The shim has one gate and four outcomes:
 | Condition | Result |
 | --- | --- |
 | `PI_HERDR_PLAIN_PI` set | `exec` the real `/run/current-system/sw/bin/pi` |
-| `PI_HERDR_SESSION` set (pi-herdr's own spawn) | `exec` `/run/current-system/sw/bin/pi-bolt` |
+| `PI_HERDR_SESSION` set (legacy pi-herdr child marker) | `exec` `/run/current-system/sw/bin/pi-bolt` |
 | `PI_HERDR_PI_BOLT=1` (hand-driven pane opt-in) | `exec` Pi-Bolt |
-| `HERDR_PANE_ID` set and cwd is a `cow-*` directory under `*/.wt/*` or `*/worktrees/*` | `exec` Pi-Bolt — a pi-cowboy child |
+| `HERDR_PANE_ID` set and cwd is a `cow-*` directory under `*/.wt/*` or `*/worktrees/*` | `exec` Pi-Bolt — legacy pi-cowboy worktree |
 | none of the above | `exec` the real pi, byte for byte |
 
 Because it uses `exec`, `process.execPath`, `pi update`, `pi doctor` and every
@@ -158,10 +155,8 @@ self-locating code path see the real binary unchanged in the passthrough branch.
 
 Children get Pi-Bolt for the reason Pi-Bolt exists: the compiled-in
 `builtin:codemode`, `builtin:tool-search`, `builtin:mcp`, `builtin:usage` and
-`builtin:llama.cpp`. The cowboy case exists because cowboy's own
-`harness_type: "pi-bolt"` prepares the pane with a bash shell function, and herdr
-panes run `$SHELL` — fish here — which rejects it, so the spawn dies with "the pi
-launcher never landed".
+`builtin:llama.cpp`. The `PI_HERDR_SESSION` and `cow-*` branches are legacy from
+removed packages and stay covered by `--self-check`.
 
 `~/.pi/agent/bin/pi --self-check` prints the resolved paths and asserts each branch,
 including that `cow-` routing does **not** leak into an ordinary pane.

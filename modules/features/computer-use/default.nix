@@ -13,6 +13,8 @@
 #   wlr-randr     output geometry and EDID ground truth
 #   wlrctl        pointer injection plus foreign-toplevel control
 #   wtype         keyboard injection via zwp_virtual_keyboard_manager_v1
+#   cua-driver    Cua Driver CLI/MCP server, pinned Nix package from the
+#                 upstream release tarball (see _cua-driver.pkg.nix)
 #
 # Deliberately absent:
 #   - wl-clipboard: NIXPC gets wl-clipboard-rs through `mango`, ASAHI gets the
@@ -24,9 +26,13 @@
 # `mango` also installs grim and slurp for its screenshot bindings. The
 # duplicate is the same derivation, so buildEnv de-duplicates by store path.
 #
-# Also owns the pi-computer-use runtime: the npm extension ships a
-# generic-glibc `cua-driver` ELF that NixOS cannot exec (no loader). See
-# home.activation.cuaDriver below and computer-use/AGENTS.md.
+# The cua-driver is Nix-packaged, not patched at activation: the old
+# home.activation.cuaDriver copied the npm `@amaster.ai/pi-computer-use` ELF
+# into ~/.local/share/cua-driver, which broke when that npm dependency was
+# removed and named a store glibc a rebuild could collect. `packages.cua-driver`
+# pins the upstream release asset, patches its interpreter/rpath in the store,
+# and puts `cua-driver` on PATH for every agent/client (OpenCode's MCP entry
+# in features/opencode resolves it by name).
 #
 # Also turns on the AT-SPI2 accessibility bus (org.a11y.Bus). The cua-driver
 # inspects the desktop through it; with the bus unowned the driver reports
@@ -37,14 +43,19 @@
 #
 # Opt in from a host: imports = [ self.nixosModules.computerUse ];
 # attrs/desktop imports it, so both hosts get it.
-{ inputs, ... }:
+{ ... }:
 {
-  flake.nixosModules.computerUse =
+  perSystem =
+    { pkgs, ... }:
     {
-      pkgs,
-      config,
-      ...
-    }:
+      packages.cua-driver = pkgs.callPackage ./_cua-driver.pkg.nix { };
+    };
+
+  flake.nixosModules.computerUse =
+    { pkgs, ... }:
+    let
+      cuaDriver = pkgs.callPackage ./_cua-driver.pkg.nix { };
+    in
     {
       environment.systemPackages = with pkgs; [
         grim
@@ -53,9 +64,7 @@
         wlr-randr
         wlrctl
         wtype
-        # Only needed by home.activation.cuaDriver below, which patchelfs the
-        # npm cua-driver at activation.
-        patchelf
+        cuaDriver
       ];
 
       # The cua-driver sees the desktop through AT-SPI2 (org.a11y.Bus). With the
@@ -76,80 +85,5 @@
           settings."org/gnome/desktop/interface".toolkit-accessibility = true;
         }
       ];
-
-      # pi-computer-use (npm:@amaster.ai/pi-computer-use) needs a runnable
-      # cua-driver. The npm binary is a generic-glibc ELF, so on NixOS it dies
-      # with "could not start dynamically linked executable". Activation copies
-      # its bin dir to ~/.local/share/cua-driver and rewrites INTERP + RPATH to
-      # the nixpkgs glibc loader and the X11 libs it links (libX11, libXi,
-      # libxkbcommon). Copy-and-patchelf, not a bare wrapper script: the driver
-      # re-executes /proc/self/exe for `status`/`stop`, which a loader-based
-      # wrapper breaks (the child would exec ld.so with the subcommand as a
-      # library name). Siblings stay next to it because it resolves
-      # cua-cursor-theme and wayland-helper relative to its own path.
-      #
-      # ~/.pi/agent/settings.json (tracked in features/pi-coding-agent/home)
-      # points pi at the patched copy:
-      #   "pi-computer-use": { "mode": "path",
-      #     "binaryPath": "${HOME}/.local/share/cuda-driver/cua-driver" }
-      home-manager.users.${config.dendritic.userName} =
-        {
-          config,
-          pkgs,
-          lib,
-          ...
-        }:
-        let
-          hmDag = inputs.home-manager.lib.hm.dag;
-          home = config.home.homeDirectory;
-          src = "${home}/.pi/agent/npm/node_modules/@amaster.ai/pi-computer-use-cua-driver-linux-x64/bin";
-          dst = "${home}/.local/share/cua-driver";
-          patchelf = "${pkgs.patchelf}/bin/patchelf";
-          interp = "${pkgs.glibc}/lib/ld-linux-x86-64.so.2";
-          rpath = lib.makeSearchPath "lib" [
-            pkgs.glibc
-            pkgs.gcc.cc.lib
-            pkgs.libX11
-            pkgs.libXi
-            pkgs.libxkbcommon
-            pkgs.libXext
-            pkgs.libXfixes
-            pkgs.libXrender
-            pkgs.libxcb
-            pkgs.libXau
-            pkgs.libXdmcp
-            pkgs.libbsd
-            pkgs.zlib
-          ];
-        in
-        {
-          # Plain shell: Home Manager writes activation entries verbatim, so
-          # `then`/`else`/`fi` must sit on their own lines (a `run ` prefix per
-          # line would break the `bash -n` syntax check).
-          home.activation.cuaDriver = hmDag.entryAfter [ "writeBoundary" ] ''
-            src='${src}'
-            dst='${dst}'
-            # npm has no aarch64 driver package; hosts without it skip quietly
-            # instead of failing activation.
-            if [ ! -x "$src/cua-driver" ]; then
-              echo "computer-use: no npm cua-driver under $src, skipping" >&2
-            # Re-patch when the copy is missing or its INTERP is the stock
-            # /lib64/ld-linux-x86-64.so.2 (fresh npm install, or
-            # `cua-driver update --apply` replacing the patched copy).
-            elif [ ! -x "$dst/cua-driver" ] ||
-              [ "$(${patchelf} --print-interpreter "$dst/cua-driver" 2>/dev/null)" != '${interp}' ]
-            then
-              rm -rf "$dst"
-              mkdir -p "$dst"
-              cp -r "$src/." "$dst/"
-              chmod -R u+w "$dst"
-              for f in "$dst"/*; do
-                [ -f "$f" ] || continue
-                ${patchelf} --set-interpreter '${interp}' \
-                  --force-rpath --set-rpath '${rpath}' "$f" 2>/dev/null || true
-              done
-            fi
-          '';
-        };
     };
 }

@@ -281,6 +281,42 @@ static void tmff2_set_gain(struct input_dev *dev, uint16_t value)
 		hid_warn(tmff2->hdev, "unable to set gain\n");
 }
 
+static ssize_t autocenter_store(struct device *dev,
+		struct device_attribute *attr, const char *buf, size_t count)
+{
+	struct tmff2_device_entry *tmff2 = tmff2_from_hdev(to_hid_device(dev));
+	u16 value;
+	int ret;
+
+	if (!tmff2)
+		return -ENODEV;
+
+	ret = kstrtou16(buf, 0, &value);
+	if (ret) {
+		dev_err(dev, "failed to parse autocenter: %d\n", ret);
+		return ret;
+	}
+
+	tmff2->autocenter = value;
+	if (tmff2->set_autocenter &&
+	    (ret = tmff2->set_autocenter(tmff2->data, value)))
+		return ret;
+
+	return count;
+}
+
+static ssize_t autocenter_show(struct device *dev,
+		struct device_attribute *attr, char *buf)
+{
+	struct tmff2_device_entry *tmff2 = tmff2_from_hdev(to_hid_device(dev));
+
+	if (!tmff2)
+		return -ENODEV;
+
+	return scnprintf(buf, PAGE_SIZE, "%u\n", tmff2->autocenter);
+}
+static DEVICE_ATTR_RW(autocenter);
+
 static void tmff2_set_autocenter(struct input_dev *dev, uint16_t value)
 {
 	struct tmff2_device_entry *tmff2 = tmff2_from_input(dev);
@@ -293,6 +329,15 @@ static void tmff2_set_autocenter(struct input_dev *dev, uint16_t value)
 		return;
 	}
 
+	/* ETS2 writes FF_AUTOCENTER=2 when it opens the device and 0 once the
+	 * driving session starts, both of which wipe the user's Oversteer
+	 * autocenter setting. On the T248 hardware centering is owned by the
+	 * autocenter sysfs attribute (Oversteer writes it, including 0 to turn
+	 * it off), so ignore FF_AUTOCENTER events from games entirely. */
+	if (tmff2->hdev->product == TMT248_PC_ID)
+		return;
+
+	tmff2->autocenter = value;
 	if (tmff2->set_autocenter(tmff2->data, value))
 		hid_warn(tmff2->hdev, "unable to set autocenter\n");
 }
@@ -579,8 +624,17 @@ static int tmff2_create_files(struct tmff2_device_entry *tmff2)
 		}
 	}
 
+	if (tmff2->params & PARAM_AUTOCENTER) {
+		if ((ret = device_create_file(dev, &dev_attr_autocenter))) {
+			hid_warn(tmff2->hdev, "unable to create sysfs for autocenter\n");
+			goto autocenter_err;
+		}
+	}
+
 	return 0;
 
+autocenter_err:
+	device_remove_file(dev, &dev_attr_friction_level);
 friction_err:
 	device_remove_file(dev, &dev_attr_damper_level);
 damper_err:
@@ -656,8 +710,14 @@ static int tmff2_wheel_init(struct tmff2_device_entry *tmff2)
 		tmff2->set_gain(tmff2->data, gain);
 	}
 
-	if (tmff2->set_autocenter)
+	if (tmff2->set_autocenter) {
 		ff->set_autocenter = tmff2_set_autocenter;
+		if (tmff2->hdev->product == TMT248_PC_ID) {
+			tmff2->autocenter = 0xffff;
+			if (tmff2->set_autocenter(tmff2->data, tmff2->autocenter))
+				hid_warn(tmff2->hdev, "unable to set default autocenter\n");
+		}
+	}
 
 	if (tmff2->set_range)
 		tmff2->set_range(tmff2->data, range);
@@ -803,6 +863,9 @@ static void tmff2_remove(struct hid_device *hdev)
 
 	if (tmff2->params & PARAM_GAIN)
 		device_remove_file(dev, &dev_attr_gain);
+
+	if (tmff2->params & PARAM_AUTOCENTER)
+		device_remove_file(dev, &dev_attr_autocenter);
 
 	hid_hw_stop(hdev);
 	tmff2->wheel_destroy(tmff2->data);

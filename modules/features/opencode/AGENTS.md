@@ -8,7 +8,9 @@ Owns the OpenCode CLI config tree (`home/`), exposed out-of-store at
 `oh-my-opencode-slim` multi-agent plugin (with its Herdr multiplexer
 adapter), the `opencode-tps-meter` throughput meter, the
 `opencode-plugin-lane` worktree strategy (lane copy-on-write worktrees),
-and the `funes` and `browse` MCP servers in `home/opencode.json` /
+the globally installed Tersio plugin, the `funes`, `browse`, `cua-driver`
+and `roblox-studio` MCP servers in `home/opencode.json`, the vendored
+`cua-driver` agent skill pack in `home/skills/cua-driver/`, and
 `home/oh-my-opencode-slim.json`.
 
 ## Ownership
@@ -22,9 +24,23 @@ and the `funes` and `browse` MCP servers in `home/opencode.json` /
   resolves — see the `browse` bullet below).
 - `home/` — the live config tree (agents, commands, skills, plugins, MCP,
   `opencode.json`, `oh-my-opencode-slim.json`). Runtime state
-  (`node_modules/`, caches) stays untracked.
+  (`node_modules/`, caches) stays untracked. `home/skills/cua-driver/` is the
+  pinned upstream skill pack for the computer-use MCP server (features/
+  computer-use owns the pinned driver binary; this feature owns the config and
+  skill that name it — bump both with the same `cua-driver-rs-v<version>` tag).
+- `home/AGENTS.md` — the global OpenCode instruction file, loaded for every
+  session at `~/.config/opencode/AGENTS.md`; bans Python unless the user
+  explicitly asks for it and directs agents to Nix tooling first.
 
 ## Local Contracts
+
+- **Global instructions ban Python and prefer Nix tooling.**
+  `home/AGENTS.md` is the global OpenCode contract loaded into every session.
+  It forbids `python`/`python3`/`pip`/`uv`/`pytest` and `.py` scripts unless
+  the user explicitly asks for Python in that session, and directs agents to
+  `nix eval`/`nix run`/`nix shell`/`nix develop`/`nix-instantiate`/`nix fmt`,
+  shell CLI tools, or Nix expressions instead. Keep the rule session-wide
+  rather than duplicating it in per-project or per-agent prompts.
 
 - **Clef Guard judges every destructive action on `clef-flash`.** Options in
   `home/opencode.json`: `model: "clef-flash"`, `askThreshold: 0.53`,
@@ -54,6 +70,23 @@ and the `funes` and `browse` MCP servers in `home/opencode.json` /
   tools (`get`, `recall`, `scan`, `sessions`, `sketch`, `status`) are all
   read-only recall verbs — verified via `tools/list`, 2026-12-08 — so no
   `funes_*` action is listed.
+- **Tersio is a path plugin at the global npm install, shared with Pi.**
+  `home/opencode.json` registers
+  `/home/davr/.npm-global/lib/node_modules/@krtclcdy/tersio` in `plugins`
+  instead of the npm package spec, so OpenCode loads
+  `dist/extensions/server.js` straight from the global install while Pi's
+  `settings.json` points at the same directory; no per-harness plugin
+  cache copy is kept. The CLI is linked as `~/.local/bin/tersio` →
+  `~/.npm-global/bin/tersio`, and the shared `~/.tersio/settings.json`
+  has `pstackDefault: "on"` and `codegraphDefault: "on"` (inherited by
+  both hosts). The CodeGraph runtime is the Nix bundle provisioned by
+  `features/pi-coding-agent/_codegraph-bundle.pkg.nix` under
+  `~/.tersio/codegraph/bundles/`. `npm/patches/tersio.mjs` patches the
+  global install's `dist/cli/hosts.js` so `detectHosts()` resolves a
+  path-sourced `@krtclcdy/tersio` package for OpenCode and Pi (checking
+  `package.json` `name`) and reports both as installed; the doctor also
+  skips the copied-tree comparisons for that package mode. Verify with
+  `opencode plugin list` and the reload log too.
 - **Credentials come from the environment, never the tracked config.**
   `CLOUDFLARE_ACCOUNT_ID` / `CLOUDFLARE_API_TOKEN` must be set in the
   environment the OpenCode background service starts from (today: the user
@@ -108,6 +141,34 @@ and the `funes` and `browse` MCP servers in `home/opencode.json` /
   navigate/snapshot/close round-trip against example.com passed Clef
   silently; the Helium pairing itself is the post-rebuild
   `browse install` step, run with the packaged binary.)
+- **`cua-driver` is the computer-use MCP server + vendored skill pack.**
+  `home/opencode.json` registers `cua-driver` under `mcp.servers` as the bare
+  `cua-driver mcp` command: features/computer-use's Nix package puts the
+  pinned 0.85.0 binary on PATH (`/run/current-system/sw/bin`, which the
+  background service's PATH includes, the same channel `funes` resolves
+  through) — never an absolute `~/.local/share/cua-driver` path, and never the
+  old npm/activation copy. The entry sets `DISPLAY=:0` and
+  `WAYLAND_DISPLAY=wayland-0` because the background service can be started
+  without the graphical session environment; update that block if a host's
+  compositor socket name differs. On Linux `cua-driver mcp` owns its runtime
+  embedded (no separate daemon) and 0.85.0 exposes the packed MCP surface
+  (`apps`, `computer`, `browser`, `recording`). The skill pack is vendored
+  verbatim from `cua-driver-rs-v0.85.0-skills.tar.gz` (MIT) into
+  `home/skills/cua-driver/` instead of running `cua-driver skills install`
+  (which writes through the out-of-store symlink and fetches at runtime);
+  `cua-driver skills status` still reports OpenCode unlinked because the
+  vendored copy is not a skills-installer symlink — OpenCode's own rescan
+  lists `cua-driver` in its skills. Bump the skill pack together with
+  `features/computer-use/_cua-driver.pkg.nix`.
+- **`roblox-studio` is Roblox Studio's built-in MCP server through the Vinegar feature.**
+  `home/opencode.json` registers `roblox-studio` under `mcp.servers` as the
+  bare `vinegar exec StudioMCP.exe --stdio` command. `features/vinegar` installs
+  nixpkgs' Vinegar 1.9.4 with upstream commit `35ba034`'s `exec` patch on NIXPC
+  only, so the command fails on ASAHI, where the shared config ships but no
+  Vinegar exists. Studio must be open with Assistant > Manage MCP Servers >
+  Enable Studio as MCP server switched on. The entry is owned here because this
+  feature owns the config tree; the binary and patch are owned by
+  `features/vinegar` (`features/vinegar/AGENTS.md`).
 - **`oh-my-opencode-slim@3.0.9` is pinned in `plugins`.** The string entry
   in `home/opencode.json` loads every part (server + TUI) per the v2 plugin
   docs; Slim's own config is the separate tracked
@@ -232,10 +293,15 @@ and the `funes` and `browse` MCP servers in `home/opencode.json` /
 ## Verification
 
 - `jq . modules/features/opencode/home/opencode.json` — config parses.
-- `opencode mcp list` — must show `funes` and `browse` connected (run
-  `opencode reload` first if the service has not picked up the edited
-  config); `browse status` must show the extension connected (Helium on
-  NIXPC, profile `~/.config/net.imput.helium`). The binary must be the
+- `opencode mcp list` — must show `funes`, `browse` and `cua-driver` connected
+  (run `opencode reload` first if the service has not picked up the edited
+  config); `roblox-studio` connects when Studio is open with its MCP server
+  enabled on NIXPC (see `features/vinegar/AGENTS.md`). `command -v cua-driver` resolves under `/run/current-system/sw/bin`
+  after the computer-use switch lands, and the reload log shows
+  `mcp connected server=cua-driver tools=4` (the packed `apps`, `computer`,
+  `browser`, `recording` surface) with no error naming it; the skill list
+  includes `cua-driver`. `browse status` must show the extension connected
+  (Helium on NIXPC, profile `~/.config/net.imput.helium`). The binary must be the
   Nix-packaged one: `command -v browse` resolves under
   `~/.nix-profile/bin` (a `~/.local/bin/browse` anywhere is the
   installer-copy bug returning), `browse --version` reports the pin in
@@ -244,7 +310,9 @@ and the `funes` and `browse` MCP servers in `home/opencode.json` /
 - `opencode plugin list` — lists `opencode-tps-meter` at the resolved
   `@latest` version, and the log shows
   `loading plugin id=opencode-tps-meter@latest` after `opencode reload`
-  with no error line naming it.
+  with no error line naming it. It also lists `@krtclcdy/tersio` from the
+  global path, with the reload log showing `entrypoint=file:///home/davr/.npm-global/lib/node_modules/@krtclcdy/tersio/dist/extensions/server.js`
+  and no error naming it.
 - `opencode plugin list` after `opencode reload` also lists the lane
   plugin at the pinned commit (`161c20b…`), with a
   `loading plugin id=…opencode-plugin-lane…` log line and no error

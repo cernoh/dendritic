@@ -5,17 +5,35 @@ description: The NIXPC-only gaming surface — nix-crab as the sole owner of pro
 
 The whole gaming surface is NIXPC-only. `attrs/gaming` is imported by
 `hosts/NIXPC` and by nothing on ASAHI, so importing the bundle is the enable
-switch for all three features below.
+switch for every feature below.
 
 ## The bundle
 
-`attrs/gaming/default.nix` imports `assella`, `hoard` and `nix-crab` by name and
-sets `programs.gamemode.enable = true`, which lets a game request the
-`performance` governor, a renice and an I/O priority while it runs.
+`attrs/gaming/default.nix` imports `assella`, `hoard`, `nix-crab`, `sober` and
+`vinegar` by name and sets `programs.gamemode.enable = true`, which lets a game
+request the `performance` governor, a renice and an I/O priority while it runs.
 
 The three things the retired `features/steam` used to carry now live in
 `attrs/gaming`, which is why that feature was deleted: a package option can have
 only one owner, and nix-crab is Steam's.
+
+## Roblox: Sober for Player, Vinegar for Studio
+
+`features/sober` adds `org.vinegarhq.Sober` through `flatpakCommon` behind the
+x86_64 guard. Flathub publishes it x86_64-only and upstream has no ARM64 build;
+Sober runs Roblox Player, not Studio, and keeps its APK under
+`~/.var/app/org.vinegarhq.Sober`.
+
+`features/vinegar` installs nixpkgs' Vinegar for Roblox Studio on NIXPC and
+overrides it with upstream commit `35ba034` to add `vinegar exec <program>`.
+Nixpkgs' Vinegar 1.9.4 has no `exec` subcommand. MCP clients run
+`vinegar exec StudioMCP.exe --stdio`; `home/opencode.json` and
+`home/agent/mcp.json` register it as `roblox-studio`. The native package is
+required: Flatpak Vinegar's sandbox hangs Studio's WebSocket upgrade when an
+MCP client connects (`vinegarhq/vinegar#1013`). Launch Studio once through
+Vinegar and enable Studio as MCP server in Studio's Assistant menu. Neither
+feature owns Nix config; `flatpakCommon` still owns the Flatpak service and
+weekly updates.
 
 ## nix-crab owns `programs.steam`
 
@@ -132,22 +150,18 @@ splits it in three:
 | Module | Content |
 | --- | --- |
 | `flatpakCommon` | `services.flatpak.enable`, weekly `update.auto`, and `imports` of `portals`. **No application list** |
-| `flatpakNixpc` | `com.obsproject.Studio`, `org.vinegarhq.Sober`, plus two pinned bundle records |
+| `flatpakNixpc` | `com.obsproject.Studio`, plus two pinned bundle records |
 | `flatpakAsahi` | `com.stremio.Stremio` |
 
 The admission test is the **remote's own arch matrix**, not a local flag: a
 Flatpak the remote does not carry for the host arch makes
 `flatpak-managed-install.service` exit 1 on every activation, and
-`switch-to-configuration` then aborts with status 4. Two facts set the current
-lists:
-
-- `com.obsproject.Studio` is Flathub **x86_64-only** (`arches: ["x86_64"]`,
-  runtime `org.freedesktop.Platform/x86_64/*`), so it must never sit in a shared
-  list.
-- **Sober cannot come to ASAHI at all.** Flathub publishes
-  `org.vinegarhq.Sober` for `x86_64` only, stable and beta, and upstream has no
-  ARM64 build; `flatpak install … org.vinegarhq.Sober` on the Mac fails with
-  "Nothing matches … in remote flathub".
+`switch-to-configuration` then aborts with status 4. `com.obsproject.Studio`
+is Flathub **x86_64-only** (`arches: ["x86_64"]`, runtime
+`org.freedesktop.Platform/x86_64/*`), so it must never sit in a shared list.
+Sober also fits only on x86_64, but `features/sober` owns that id and imports
+`flatpakCommon` itself; Flathub publishes `org.vinegarhq.Sober` for `x86_64`
+only, stable and beta, and upstream has no ARM64 build.
 
 The `lib.optionals pkgs.stdenv.hostPlatform.isx86_64` / `isAarch64` guards are
 belt-and-braces, not the installability rule. They keep a list inert if its

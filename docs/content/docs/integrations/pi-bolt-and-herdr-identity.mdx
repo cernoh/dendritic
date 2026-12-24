@@ -147,8 +147,7 @@ the extension's own header all state that `settings.json` carries
 The tracked `settings.json` does not contain that entry. Its top-level `extensions`
 array holds a single item,
 `"/home/davr/.local/share/opencode-console/cli/pi-extension.js"`, and `herdr`
-appears there only as the `npm:@andrewjacop/pi-herdr` package and the
-`herdrTitleSync` block. So the documented opt-out is not in the file as committed,
+appears there only as the `herdrTitleSync` block. So the documented opt-out is not in the file as committed,
 and on a fresh checkout both reporters would be loaded — the exact arrangement the
 contract says must not exist. Verify with `pi-bolt doctor` (it should name the
 builtin as `turned off` and `herdr-agent-state.ts` as `skipped`) before trusting a

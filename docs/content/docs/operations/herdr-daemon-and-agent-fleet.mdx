@@ -108,15 +108,13 @@ The gate, and why each marker exists:
 | Condition | Result |
 | --- | --- |
 | `PI_HERDR_PLAIN_PI` | real `/run/current-system/sw/bin/pi` |
-| `PI_HERDR_SESSION` — stamped into every pi child pane by pi-herdr's `pane split --env`, and set by nothing else | Pi-Bolt |
+| `PI_HERDR_SESSION` — legacy marker from the removed `pi-herdr`; nothing sets it now | Pi-Bolt |
 | `PI_HERDR_PI_BOLT=1` — explicit opt-in for a hand-driven agent pane | Pi-Bolt |
-| `HERDR_PANE_ID` set and cwd is a `cow-*` directory under `*/.wt/*` or `*/worktrees/*` | Pi-Bolt (pi-cowboy child) |
+| `HERDR_PANE_ID` set and cwd is a `cow-*` directory under `*/.wt/*` or `*/worktrees/*` | Pi-Bolt (legacy pi-cowboy worktree) |
 | none | real pi, byte for byte |
 
-The cowboy branch exists because pi-cowboy's own `harness_type: "pi-bolt"` preps
-the pane with a bash shell function and a `typeset -f` proof, while herdr panes run
-`$SHELL` — fish here — which rejects it and the spawn dies with "the pi launcher
-never landed".
+The `PI_HERDR_SESSION` and `cow-*` branches are legacy from removed packages and
+stay covered by `~/.pi/agent/bin/pi --self-check`.
 
 Every branch uses `exec`, so `process.execPath`, `pi update`, `pi doctor` and
 every self-locating code path see the real binary unchanged on the passthrough

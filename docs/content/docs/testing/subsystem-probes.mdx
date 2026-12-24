@@ -196,12 +196,10 @@ cd modules/features/pi-coding-agent/home/agent/npm
 npm run patch:check
 ```
 
-It exits nonzero when any of the four local patches
-(`pi-lazy-skill-tool`, `pi-vision-tool`, `pi-auto-router`, `tersio`) is missing.
-Run it after **any** `npm install`: a dependency-adding run has been observed to
-finish without the root `postinstall`, leaving every patch unapplied — and
-`pi-auto-router`'s script skips with a printed reason on the git flavour rather
-than failing, so read the output rather than the exit code alone for that one.
+It exits nonzero when any of the three local patches
+(`pi-vision-tool`, `pi-t3-bridge`, `tersio`) is missing. Run it after **any**
+`npm install`: a dependency-adding run has been observed to finish without the
+root `postinstall`, leaving every patch unapplied.
 
 The CodeGraph worker entries are part of this check: without the compiled
 `worker.js` preference, every CodeGraph call is `CodeGraph worker exited (1)` with

@@ -12,9 +12,15 @@
       ...
     }:
     {
+      # pi-t3-bridge runs delegated children inside bubblewrap. NixOS puts the
+      # binary in the system profile, not /usr/bin, so the local patch in
+      # `home/agent/npm/patches/pi-t3-bridge.mjs` adds
+      # `/run/current-system/sw/bin/bwrap` to its probe paths and resolves
+      # bash/true from the system profile too.
       environment.systemPackages = [
         pkgs.pi-coding-agent
         pkgs.nodejs
+        pkgs.bubblewrap
       ];
 
       home-manager.users.${config.dendritic.userName} =
@@ -33,11 +39,10 @@
           codegraphBundle = pkgs.callPackage ./_codegraph-bundle.pkg.nix { };
         in
         {
-          # Owns the local Headroom proxy every Pi request is routed through
-          # (`models.json` → 127.0.0.1:8788): repairs the uv tool's GC'd
-          # interpreter link and keeps the proxy as a user unit. See the file
-          # header and `modules/features/pi-coding-agent/AGENTS.md`.
-          imports = [ ./_headroom-proxy.nix ];
+          # Headroom proxy stays disabled: `_headroom-proxy.nix` is not imported
+          # and `models.json` routes `opencode-go` directly to the upstream
+          # gateway. The module is retained only as the old re-enable path.
+          # See `modules/features/pi-coding-agent/AGENTS.md`.
 
           # Out-of-store symlink into this checkout
           home.file.".pi".source =

@@ -30,6 +30,7 @@ static const unsigned long t248_params =
 	| PARAM_FRICTION_LEVEL
 	| PARAM_RANGE
 	| PARAM_GAIN
+	| PARAM_AUTOCENTER
 	;
 
 static const signed short t248_effects[] = {

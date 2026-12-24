@@ -13,9 +13,14 @@
 #     ABS_HAT0X 0x10).
 #   * Those pedals are inverted on the wire (a released pedal reads 0x3ff), so
 #     `raw_event` flips report 7, bytes 3..8, before hid-input parses it.
-#   * The T248's force direction is inverted -- a positive level turns it LEFT.
-#     Gated by product id through `ffb_direction_sign`, so the T300RS, TX,
-#     TS-XW and TS-PC on the shared tmt300rs path keep their old behaviour.
+#   * The T248's force direction is inverted against the Linux FF convention
+#     (a positive level turns it left). `ffb_direction_sign = -1` is set on the
+#     T248 only; the other wheels on the shared t300rs path keep +1.
+#   * ETS2 writes FF_AUTOCENTER=2 on device open and 0 when the driving session
+#     starts; both wipe the Oversteer autocenter setting. On the T248 hardware
+#     centering is owned by the `autocenter` sysfs attribute (default 100%) and
+#     FF_AUTOCENTER events from games are ignored; Oversteer reads and writes
+#     the sysfs value, including 0 to disable centering.
 #
 # `deps/hid-tminit` is a submodule and is deliberately not vendored: Kbuild only
 # builds hid-tmff-new, so the tminit drivers nixpkgs' package also installs

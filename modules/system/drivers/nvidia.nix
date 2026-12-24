@@ -93,10 +93,10 @@
           # Caveat carried from the wiki: when enabled, the driver saves video
           # memory to `nvidia.NVreg_TemporaryFilePath`, which defaults to
           # /tmp. A tmpfs /tmp smaller than the VRAM in use fails to resume.
-          # NIXPC's /tmp is on the root btrfs volume (237 GiB free), so no
+          # NIXPC's /tmp is a bind mount of /mnt/2tb-storage/tmp (btrfs on the
+          # 2 TB SATA disk, ~1.5 TiB free), so no
           # `boot.kernelParams = [ "nvidia.NVreg_TemporaryFilePath=/var/tmp" ]`
-          # is needed. Re-check that before enabling this on a host whose
-          # /tmp is tmpfs.
+          # is needed. Re-check that if /tmp is ever made tmpfs.
           #
           # The wiki also warns the option is itself unstable and can cause
           # suspend issues. Revert this single line if that happens.

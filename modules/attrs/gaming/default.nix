@@ -17,6 +17,11 @@
         # single owner of programs.steam. It replaced `features/steam`, which
         # was deleted for exactly that reason.
         nix-crab
+        # Roblox Player: x86_64-only Flathub app. See features/sober.
+        sober
+        # Roblox Studio: native Vinegar with the `exec` command its MCP
+        # server launcher uses. See features/vinegar.
+        vinegar
         # Warframe companion: pinned AppImage plus the host-wide ptrace sysctl
         # its in-game inventory/overlay features need. NIXPC-only by virtue of
         # this bundle; see features/wfhelper.

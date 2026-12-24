@@ -3,14 +3,6 @@
     "3dtexel": {
       "url": "https://3dtexel.com/wp-json/3dtexel-api/v1/mcp"
     },
-    "tersio": {
-      "command": "node",
-      "args": [
-        "~/.pi/agent/npm/node_modules/@krtclcdy/tersio/dist/tersio.js",
-        "mcp"
-      ],
-      "description": "Tersio agent usage: stats, sessions, activity, host wiring, session modes, Headroom savings"
-    },
     "xerj": {
       "command": "/home/davr/.local/bin/xerj",
       "args": [
@@ -31,6 +23,22 @@
         "/home/davr/.npm/_npx/af752b90495482d7/node_modules/.bin/rea",
         "mcp"
       ]
+    },
+    "tersio": {
+      "command": "/home/davr/.local/bin/tersio",
+      "args": [
+        "mcp"
+      ],
+      "description": "Tersio agent usage: stats, sessions, activity, host wiring, session modes, Headroom savings"
+    },
+    "roblox-studio": {
+      "command": "/run/current-system/sw/bin/vinegar",
+      "args": [
+        "exec",
+        "StudioMCP.exe",
+        "--stdio"
+      ],
+      "description": "Roblox Studio built-in MCP server through Vinegar"
     }
   }
 }

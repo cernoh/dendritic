@@ -11,6 +11,27 @@
       pkgs,
       ...
     }:
+    let
+      userName = config.dendritic.userName;
+      storageRoot = "/mnt/2tb-storage";
+      steamRoot = "/mnt/2tb-ext4/Steam";
+
+      # Large disposable/re-obtainable home state kept off the NVMe root.
+      # The paths stay visible at their usual locations through out-of-store
+      # symlinks; an absent data disk dangles loudly instead of silently
+      # refilling `/`.
+      homeRelocations = {
+        ".local/share/Steam" = steamRoot;
+        ".cache/dendritic-verify" = "${storageRoot}/cache/dendritic-verify";
+        ".cache/appimage-run" = "${storageRoot}/cache/appimage-run";
+        ".cache/mbx" = "${storageRoot}/cache/mbx";
+        ".cache/huggingface" = "${storageRoot}/cache/huggingface";
+        ".cache/ms-playwright" = "${storageRoot}/cache/ms-playwright";
+        ".android/avd" = "${storageRoot}/android/avd";
+        ".npm" = "${storageRoot}/npm";
+        ".bun" = "${storageRoot}/bun";
+      };
+    in
     {
       networking.hostName = "NIXPC";
 
@@ -145,6 +166,31 @@
             "nofail"
           ];
         };
+        # Keep the temp directories off the NVMe root. Bind-mounting the
+        # pre-created data-disk directories leaves /tmp and /var/tmp usable
+        # paths for every process; `depends` emits x-systemd.requires-mounts-for
+        # so the data disk mounts first, while `nofail` falls back to the
+        # root-volume directories if the disk is absent. A fresh mkfs loses
+        # the source directories: systemd-tmpfiles-setup recreates them after
+        # the storage mount, and the first boot until then falls back safely.
+        "/tmp" = {
+          device = "${storageRoot}/tmp";
+          fsType = "none";
+          options = [
+            "bind"
+            "nofail"
+          ];
+          depends = [ storageRoot ];
+        };
+        "/var/tmp" = {
+          device = "${storageRoot}/var-tmp";
+          fsType = "none";
+          options = [
+            "bind"
+            "nofail"
+          ];
+          depends = [ storageRoot ];
+        };
       };
       # The data disk is re-creatable — its top level is not tracked anywhere,
       # so declare the two directories the home symlink and Steam expect.
@@ -156,20 +202,41 @@
         # the volume is un-writable for the user home symlink and Steam
         # after any re-format (hit on 2026-12-03: `mv` -> Permission
         # denied creating /mnt/2tb-ext4/accel).
-        "d /mnt/2tb-ext4 0755 ${config.dendritic.userName} users -"
-        "d /mnt/2tb-ext4/Downloads 0755 ${config.dendritic.userName} users -"
-        "d /mnt/2tb-ext4/SteamLibrary 0755 ${config.dendritic.userName} users -"
+        "d /mnt/2tb-ext4 0755 ${userName} users -"
+        "d /mnt/2tb-ext4/Downloads 0755 ${userName} users -"
+        "d /mnt/2tb-ext4/SteamLibrary 0755 ${userName} users -"
+        "d ${steamRoot} 0755 ${userName} users -"
+        # /tmp and /var/tmp bind-mount these; /tmp keeps the sticky bit.
+        "d ${storageRoot} 0755 ${userName} users -"
+        "d ${storageRoot}/tmp 1777 root root -"
+        "d ${storageRoot}/var-tmp 1777 root root -"
+        # Relocated home data, recreated after a re-format of either disk.
+        "d ${storageRoot}/cache 0755 ${userName} users -"
+        "d ${storageRoot}/cache/dendritic-verify 0755 ${userName} users -"
+        "d ${storageRoot}/cache/appimage-run 0755 ${userName} users -"
+        "d ${storageRoot}/cache/mbx 0755 ${userName} users -"
+        "d ${storageRoot}/cache/huggingface 0755 ${userName} users -"
+        "d ${storageRoot}/cache/ms-playwright 0755 ${userName} users -"
+        "d ${storageRoot}/android/avd 0755 ${userName} users -"
+        "d ${storageRoot}/npm 0755 ${userName} users -"
+        "d ${storageRoot}/bun 0755 ${userName} users -"
       ];
-      # Those rules only reach the data disk if the mount exists first. On the
-      # 2026-12-03 08:43 boot systemd-tmpfiles-setup ran before
+      # Those rules only reach the data disks if the mounts exist first. On
+      # the 2026-12-03 08:43 boot systemd-tmpfiles-setup ran before
       # mnt-2tb\x2dext4.mount, so both directories were created on the root
       # filesystem under the empty mount point and the mount then hid them.
       # Wants+After rather than RequiresMountsFor keeps nofail semantics: an
       # absent disk must not fail systemd-tmpfiles-setup, it just writes them
       # to / again.
       systemd.services.systemd-tmpfiles-setup = {
-        wants = [ "mnt-2tb\\x2dext4.mount" ];
-        after = [ "mnt-2tb\\x2dext4.mount" ];
+        wants = [
+          "mnt-2tb\\x2dext4.mount"
+          "mnt-2tb\\x2dstorage.mount"
+        ];
+        after = [
+          "mnt-2tb\\x2dext4.mount"
+          "mnt-2tb\\x2dstorage.mount"
+        ];
       };
       # Host-specific HM features; the shared homeManager module contributes
       # nvf + omp, and `imports` concatenates across modules.
@@ -198,7 +265,13 @@
             # refilling the root filesystem. The real directory must be removed
             # before the first switch — home-manager will not clobber it.
             "Downloads".source = config.lib.file.mkOutOfStoreSymlink "/mnt/2tb-ext4/Downloads";
-          };
+          }
+          // lib.mapAttrs' (
+            relPath: target:
+            lib.nameValuePair relPath {
+              source = config.lib.file.mkOutOfStoreSymlink target;
+            }
+          ) homeRelocations;
           xdg.configFile."gtk-3.0/bookmarks".text = ''
             file:///mnt/2tb-storage 2tb-storage
             file:///mnt/2tb-ext4 2tb-ext4

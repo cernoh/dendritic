@@ -38,6 +38,13 @@
       # and modprobe resolves by file name.
       boot.kernelModules = [ "hid-tmff-new" ];
 
+      # Oversteer writes range/gain/spring_level/damper_level/friction_level
+      # in the HID device's sysfs directory; the driver exposes them root-only
+      # unless the wheel vendor's udev rule chmods them to 0666. The rule file
+      # is the one shipped in Oversteer's data/udev, moved into this feature so
+      # it is installed by the NixOS generation instead of a mutable /etc tree.
+      services.udev.extraRules = builtins.readFile ./99-thrustmaster-wheel-perms.rules;
+
       environment.systemPackages = [
         self.packages.${pkgs.stdenv.hostPlatform.system}.wheel
       ];

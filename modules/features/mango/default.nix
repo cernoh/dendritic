@@ -220,9 +220,13 @@
           # Keep the cursor inside Warframe's window (it runs under Proton and
           # does not drive the Wayland pointer-constraint protocol itself), so
           # the mouse cannot escape to the other monitor mid-game.
-          "confine_pointer:1,title:.*[Ww]arframe.*"
-          "confine_pointer:1,app_id:steam_app_230410"
-          "confine_pointer:1,app_id:.*[Ww]arframe.*"
+          # is_tag_silent:1 stops Wine's exclusive-fullscreen activation
+          # request (sent when the hidden game loses focus on a tag switch)
+          # from pulling the view straight back to Warframe's tag; keep
+          # focus_on_activate global so other apps still activate normally.
+          "confine_pointer:1,is_tag_silent:1,title:.*[Ww]arframe.*"
+          "confine_pointer:1,is_tag_silent:1,app_id:steam_app_230410"
+          "confine_pointer:1,is_tag_silent:1,app_id:.*[Ww]arframe.*"
           # Stremio (Flatpak Electron, ASAHI) asks for idle inhibition over
           # D-Bus (org.freedesktop.ScreenSaver), which DMS never sees: DMS
           # provides only org.gnome.ScreenSaver, clight owns the freedesktop

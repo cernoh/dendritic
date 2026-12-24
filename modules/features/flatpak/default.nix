@@ -13,7 +13,6 @@ let
   # "Nothing matches com.obsproject.Studio in remote flathub".
   nixpcAppIds = [
     "com.obsproject.Studio"
-    "org.vinegarhq.Sober"
   ];
 
   # Every id here must be carried for aarch64 by the remote — that is the whole
@@ -21,10 +20,7 @@ let
   # what aborts activation. Stremio passes: Flathub serves
   # `com.stremio.Stremio` for both aarch64 and x86_64 (`arches` in
   # https://flathub.org/api/v2/summary/com.stremio.Stremio), and
-  # `flatpak remote-ls flathub --arch=aarch64` lists it. Sober is absent on
-  # purpose, not by oversight: Flathub publishes it x86_64-only and upstream has
-  # no ARM64 build yet (vinegarhq/sober#1221, and the FAQ says so outright), so
-  # adding it here would fail every ASAHI activation.
+  # `flatpak remote-ls flathub --arch=aarch64` lists it.
   asahiAppIds = [
     "com.stremio.Stremio"
   ];

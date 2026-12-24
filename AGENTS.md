@@ -134,7 +134,7 @@ Default section order:
 
 - **Browser tool priority (global):** `agent-browser` (and `pi-web-access`
   browser) is the first port of call for any web/browser automation.
-  `computer-use` (`@amaster.ai/pi-computer-use` / Cua Driver) is fallback only
+  `computer-use` (Cua Driver via the `cua-driver` CLI/MCP server) is fallback only
   and must be used sparingly — when `agent-browser` cannot do the job (native
   desktop apps, OS-level interaction, or explicit user request). Prefer
   `agent-browser` for all web tasks.
@@ -171,6 +171,10 @@ relevant child AGENTS.md
     out-of-store symlinks) → `modules/features/AGENTS.md`
     - `modules/features/motrix/` — Motrix AppImage GUI (bundled aria2 engine, no system daemon; downloads in `/mnt/2tb-storage/downloads`, RPC secret seeded into `system.json`), NIXPC only → `modules/features/motrix/AGENTS.md`
     - `modules/features/bottles/` — Bottles Wineprefix manager (nixpkgs multiArch FHS wrapper) through the `gaming` bundle, NIXPC only, no Nix-owned config → `modules/features/bottles/AGENTS.md`
+    - `modules/features/btrfs/` — btrfs system support and monthly
+      `services.btrfs.autoScrub` across every btrfs filesystem (one mount
+      point per unique device from nixpkgs' default `fileSystems` list),
+      imported by NIXPC → `modules/features/btrfs/AGENTS.md`
     - `modules/features/clight/` — `services.clight` (user client + root
       `clightd` daemon) for the DMS DankClight plugin, ASAHI only, both
       binaries in-tree-patched (clightd wlr-screencopy cleanup NULL deref;
@@ -178,7 +182,7 @@ relevant child AGENTS.md
       via `KbdBacklight`) →
       `modules/features/clight/AGENTS.md`
     - `modules/features/computer-use/` — wlroots capture/injection tools,
-      patched `cua-driver`, AT-SPI2 a11y bus →
+      Nix-packaged pinned `cua-driver` CLI/MCP, AT-SPI2 a11y bus →
       `modules/features/computer-use/AGENTS.md`
     - `modules/features/determinate/` — Determinate Nix as the system Nix on
       both hosts (via `core`): `nix.package` owner, no-`nixpkgs`-follow
@@ -213,7 +217,8 @@ relevant child AGENTS.md
       agent definitions, plugins, `~/.omp` → `modules/features/omp/AGENTS.md`
     - `modules/features/opencode/` — OpenCode config tree, Clef Guard on
       `clef-flash` over all destructive actions, Nix-packaged `browse` MCP
-      against the real Helium browser, plugin-lane (lane CoW worktrees) →
+      against the real Helium browser, `cua-driver` MCP + vendored skill pack,
+      plugin-lane (lane CoW worktrees) →
       `modules/features/opencode/AGENTS.md`
     - `modules/features/performance/` — NIXPC-only full-performance profile
       (PPD/TLP force-disabled, governor + AMD EPP/boost pinned, NVIDIA power
@@ -224,11 +229,11 @@ relevant child AGENTS.md
       (patchelf, `autoAddDriverRunpath`, `makeWrapper`); Wayland
       drag-and-drop and printing caveats →
       `modules/features/photocraft/AGENTS.md`
-    - `modules/features/pi-coding-agent/` — the `headroom-proxy` user unit on
-      loopback 8788 (uv-tool interpreter repair), Pi extension set pins, the
-      PATH `pi` shim, the pre-installed CodeGraph runtime Tersio would
-      otherwise download, tracked runtime state under `~/.pi/agent`,
-      `npm/patches/` re-apply hook →
+    - `modules/features/pi-coding-agent/` — Pi extension set pins, the PATH
+      `pi` shim, the pre-installed CodeGraph runtime Tersio would otherwise
+      download, tracked runtime state under `~/.pi/agent`, `npm/patches/`
+      re-apply hook; the old `headroom-proxy` module is retained unimported
+      while Headroom is disabled →
       `modules/features/pi-coding-agent/AGENTS.md` (config tree:
       `home/agent/AGENTS.md`)
     - `modules/features/pi-bolt/` — Pi-Bolt release pin, the Bun ELF patch rules
@@ -239,6 +244,13 @@ relevant child AGENTS.md
       driverless, gutenprint/hplip/splix, `nssmdns4`), no queue or SANE, portal
       Print via `xdg-desktop-portal-gtk` →
       `modules/features/printing/AGENTS.md`
+    - `modules/features/sober/` — NIXPC-only Roblox Player via Flathub
+      `org.vinegarhq.Sober`, x86_64-only and importing `flatpakCommon` itself →
+      `modules/features/sober/AGENTS.md`
+    - `modules/features/vinegar/` — NIXPC-only Roblox Studio via nixpkgs
+      Vinegar patched with upstream `exec` so Studio's MCP server runs as
+      `vinegar exec StudioMCP.exe --stdio`; native not Flatpak →
+      `modules/features/vinegar/AGENTS.md`
     - `modules/features/t3code/` — T3 Code desktop + always-on HM server
       unit (the T3 Connect host; the desktop attaches to it), the
       per-arch ozone wrapper (X11 on x86_64, Wayland on aarch64), and

@@ -34,6 +34,12 @@ in
         # the noctalia drive-health plugin's root collector as a declared
         # service/timer pair; see system/disk-health.
         diskHealth
+        # btrfs support plus a monthly `services.btrfs.autoScrub` timer for
+        # every btrfs volume (nixpkgs defaults `fileSystems` to one mount
+        # point per unique device: `/` covers the `/home` and `/nix`
+        # subvolumes, the two SATA data disks each get their own timer).
+        # See features/btrfs/AGENTS.md.
+        btrfs
         gaming
         flatpakNixpc
         programming

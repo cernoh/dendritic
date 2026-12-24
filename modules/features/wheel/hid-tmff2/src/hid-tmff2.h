@@ -44,6 +44,7 @@ extern int ffb_direction_sign;
 #define PARAM_RANGE		(1 << 3)
 #define PARAM_ALT_MODE		(1 << 4)
 #define PARAM_GAIN		(1 << 5)
+#define PARAM_AUTOCENTER	(1 << 6)
 
 #undef fixp_sin16
 #define fixp_sin16(v) (((v % 360) > 180) ?\
@@ -78,6 +79,7 @@ struct tmff2_device_entry {
 	void *data;
 	unsigned long params;
 	unsigned long max_effects;
+	u16 autocenter;
 	signed short supported_effects[FF_CNT];
 
 	/* obligatory callbacks */
