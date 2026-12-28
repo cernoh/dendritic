@@ -29,7 +29,7 @@ If a machine does not have the feature yet, fetch on demand: `nix shell nixpkgs#
 ## Observe: screenshot, then vision
 
 ```bash
-grim /tmp/screen.png                  # whole layout (3840x1080 = both monitors)
+grim /tmp/screen.png                  # whole layout (5760x1080 = two monitors + projector)
 grim -o DP-2 /tmp/screen.png          # one output
 grim -s 0.5 /tmp/screen.png           # half scale: cheaper to read, less detail
 grim -g "100,200 800x600" /tmp/r.png  # region in layout coordinates, no mouse
@@ -43,7 +43,7 @@ grim -c /tmp/screen.png               # include the cursor
 
 Delete the PNG when done. It shows the user's live desktop.
 
-Outputs, EDID-verified 2026-09-07 with `wlr-randr`: `DP-2` is a HUAWEI AD80HW and `DP-1` is an AOC 24G2W1G3-. Re-check with `wlr-randr` before trusting a comment.
+Outputs, EDID-verified 2026-12-27 with `wlr-randr`: `DP-1`/`DP-2` can swap between sessions (currently `DP-1` = HUAWEI AD80HW, `DP-2` = AOC 24G2W1G3-), and `DP-3` is the Emotn projector at `x=3840` (1920x1080@60). Re-check with `wlr-randr` before trusting a comment.
 
 ## Act
 
@@ -113,6 +113,6 @@ wayland-info | grep -c virtual_keyboard      # 1 = protocol advertised
 ## Pitfalls
 
 - `grim` writes to `$GRIM_DEFAULT_DIR`, then `$XDG_PICTURES_DIR`, then the current directory when no file argument is given. Always pass an explicit path.
-- The whole-layout capture is 3840x1080, so a full read is expensive. Capture the region you need, or add `-s 0.5`.
+- The whole-layout capture is 5760x1080, so a full read is expensive. Capture the region you need, or add `-s 0.5`.
 - `slurp` blocks until the user picks a region. Use `grim -g "x,y WxH"` when the agent knows the geometry.
 - A null-cursor capture is normal. Add `-c` only when the cursor position matters.

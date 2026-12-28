@@ -294,13 +294,24 @@ it, so `npm/package.json` holds the install set and its ranges:
   `/reload` (or a restart) to pick it up. This is also what clears doctor's
   `Pi MCP` warning — `tersio doctor` reads the same `mcpServers` map.
 
-- **`roblox-studio` is the Roblox Studio MCP server through features/vinegar.**
+- **`roblox-studio` is the Roblox Studio MCP server through features/tuxblox.**
   `agent/mcp.json` names the absolute command
-  `/run/current-system/sw/bin/vinegar` with `exec StudioMCP.exe --stdio`, which
-  uses the NIXPC-only patched Vinegar binary and Studio's built-in MCP proxy.
-  The config is shared with ASAHI, where Vinegar is not installed by design.
-  Launch Studio once through Vinegar and enable Studio as MCP server in its
-  Assistant menu before connecting.
+  `/run/current-system/sw/bin/tuxblox-studio-mcp`, which runs TuxBlox's
+  `/app/tuxblox/studio-mcp` gateway inside the Flatpak sandbox and exposes
+  Studio's built-in MCP proxy. The config is shared with ASAHI, where TuxBlox
+  and its wrapper are not installed by design. Install Roblox's Studio MCP
+  server in Studio under TuxBlox, launch Studio with a place loaded, and enable
+  Studio as MCP server before connecting.
+
+- **`photocraft` is PhotoCraft's headless MCP server through features/photocraft.**
+  `agent/mcp.json` names the absolute command
+  `/run/current-system/sw/bin/photocraft-cli` with args `mcp --headless
+  --automation-read-root /home/davr --automation-write-root /home/davr`,
+  written with `pi mcp add`. `--headless` avoids depending on an open desktop
+  window; the shared home root lets agents open, edit and save images in place
+  under `/home/davr`. The package is NIXPC-only, so ASAHI reports it failed.
+  Verified 2026-12-28: `pi mcp list` prints `photocraft: connected, 20 tools
+  (codemode, global)`.
 
 - **REA is registered by its own `setup`, which is the one exception to the
   `pi mcp add` rule above.** `npx rea-agents@latest setup --client pi --yes`

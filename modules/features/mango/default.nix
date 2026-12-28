@@ -4,7 +4,7 @@
 # Every fact about a machine lives in that machine's
 # modules/hosts/<HOST>/_mango-settings.nix and arrives through the
 # `dendritic.mango` options below:
-#   monitorRule — the host's outputs (NIXPC's two monitors, ASAHI's panel)
+#   monitorRule — the host's outputs (NIXPC's monitors and DP-3 projector, ASAHI's panel)
 #   extraEnv    — the NVIDIA/Wayland GPU vars (NIXPC)
 #   extraBinds  — the two-monitor tagmon binds (NIXPC)
 #   gaps, borderWidth — the tuned layout values, which differ per host
@@ -255,8 +255,8 @@
           "SUPER,DOWN,viewtoright_have_client"
         ];
 
-        # The two-monitor binds tagmon to DP-1/DP-2 and belong to NIXPC
-        # (issue #114); they arrive through dendritic.mango.extraBinds.
+        # The two-monitor binds tagmon to the AOC and HUAWEI models and belong
+        # to NIXPC (issue #114); they arrive through dendritic.mango.extraBinds.
         bind = [
           "SUPER,T,spawn_shell,$TERMINAL"
           "SUPER+ALT+SHIFT,L,spawn_shell,${swaylockSh}/bin/mango-swaylock"
@@ -445,12 +445,12 @@
             Bindings appended to the shared `bind` list, in mango's
             `MODIFIERS,key,action,argument` form. Two kinds of fact arrive
             here, and neither is a compositor fact, which is why neither is
-            written above: the host's output names (NIXPC's two-monitor
-            `tagmon` pair), and the binds a shell feature owns — a shell pipes
-            into its own IPC API, so it advertises those keys itself instead of
-            being named in a compositor file. `features/dux` is the second
-            case. Keys are exclusive: a duplicate fails `mango -c -p` and
-            therefore the build.
+            written above: the host's monitors (NIXPC's two-monitor `tagmon`
+            pair, matched by EDID model), and the binds a shell feature owns —
+            a shell pipes into its own IPC API, so it advertises those keys
+            itself instead of being named in a compositor file. `features/dux`
+            is the second case. Keys are exclusive: a duplicate fails
+            `mango -c -p` and therefore the build.
           '';
         };
 

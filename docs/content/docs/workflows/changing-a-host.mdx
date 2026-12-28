@@ -57,11 +57,17 @@ and nothing else. A key the feature does not declare is an **unknown-option eval
 error**, not a warning — which is the point: the settings file cannot drift into
 inventing configuration the feature will silently ignore.
 
-NIXPC's file carries its two EDID-verified outputs (including the rule that
-`refresh` is only read when `width` and `height` are set too), the NVIDIA/Wayland
-`extraEnv` list, the two `tagmon` binds, `gaps = 10`, `borderWidth = 5` and
-`xkbRulesLayout = "gb"`. ASAHI's carries one output with `scale:1.75`, `gaps = 16`,
-`borderWidth = 4` and `xkbRulesLayout = "gb(mac)"`.
+NIXPC's file matches its two monitors by EDID model rather than `DP-1`/`DP-2`
+names (connector assignment can swap; it is currently DP-2 = AOC, DP-1 = HUAWEI):
+AOC left at 165 Hz with VRR and X11 primary, HUAWEI middle, with the rule that
+`refresh` is only read when `width` and `height` are set too. The Emotn
+projector on DP-3 is the rightmost output at 1920x1080@60, matched by connector
+name (wlroots can report null make/model when its EDID is unreadable at probe)
+and forced to the fixed EDID mode rather than `custom:1`, whose generated CVT
+timing the projector rejects. The file also carries the NVIDIA/Wayland
+`extraEnv` list, the matching `tagmon` binds, `gaps = 10`, `borderWidth = 5` and
+`xkbRulesLayout = "gb"`. ASAHI's carries one output with `scale:1.75`,
+`gaps = 16`, `borderWidth = 4` and `xkbRulesLayout = "gb(mac)"`.
 
 ## Adding a nixos-hardware profile: three edits
 

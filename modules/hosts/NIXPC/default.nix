@@ -42,6 +42,10 @@ in
         btrfs
         gaming
         flatpakNixpc
+        # Spotifast: pinned Flatpak bundle (no Flathub listing) plus its
+        # Dux-matugen theme in the Flatpak's themes folder. See
+        # features/spotifast/AGENTS.md.
+        spotifast
         programming
         mango
         # Wayland + XWayland toolkit, portals, and the polkit/keyring pair that

@@ -32,13 +32,24 @@
       "description": "Tersio agent usage: stats, sessions, activity, host wiring, session modes, Headroom savings"
     },
     "roblox-studio": {
-      "command": "/run/current-system/sw/bin/vinegar",
+      "command": "/run/current-system/sw/bin/tuxblox-studio-mcp",
+      "args": [],
+      "description": "Roblox Studio built-in MCP server through TuxBlox"
+    },
+    "cloudflare": {
+      "url": "https://mcp.cloudflare.com/mcp"
+    },
+    "photocraft": {
+      "command": "/run/current-system/sw/bin/photocraft-cli",
       "args": [
-        "exec",
-        "StudioMCP.exe",
-        "--stdio"
+        "mcp",
+        "--headless",
+        "--automation-read-root",
+        "/home/davr",
+        "--automation-write-root",
+        "/home/davr"
       ],
-      "description": "Roblox Studio built-in MCP server through Vinegar"
+      "description": "Headless PhotoCraft image editor: open, edit, preview and save images under /home/davr"
     }
   }
 }

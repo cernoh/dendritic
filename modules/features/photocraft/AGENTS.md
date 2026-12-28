@@ -94,6 +94,17 @@ man pages and docs.
   defaults and deliberate user changes stay in the app's hands. The tarball's
   `share/doc` and licenses are installed intact; the package embeds its fonts,
   icons, dictionaries, translations and ICC profiles at build time upstream.
+- **Agents reach the engine through the headless MCP server, not the desktop
+  bridge.** OpenCode (`home/opencode.json`), Pi (`home/agent/mcp.json`) and OMP
+  (`home.activation.ompMcp`) each register `photocraft-cli mcp --headless
+  --automation-read-root <home> --automation-write-root <home>`. `--headless`
+  is deliberate: agent harnesses and T3's service run without a guaranteed GUI
+  session, and plain `mcp` can try to bridge an open window whose roots differ.
+  The shared home read/write root lets agents open, edit and save images in
+  place anywhere under the user's home; it is not a security boundary against
+  agents that already have shell access. Codex also gets the same entry in its
+  own `~/.codex/config.toml`; T3's own MCP server list stays unused for
+  PhotoCraft so T3's OpenCode and Pi sessions do not see duplicate tools.
 - **The desktop entry needs no rewrite.** Upstream's
   `share/applications/ai.storyteller.photocraft.desktop` already says
   `Exec=photocraft %F` and `TryExec=photocraft` with
@@ -125,6 +136,9 @@ man pages and docs.
 - If PhotoCraft lands in nixpkgs, drop `_photocraft.pkg.nix`, point the module
   at `pkgs.photocraft`, and re-check whether nixpkgs' wrapper already supplies
   the dlopen libraries and desktop payload.
+- When adding an agent harness, register the same headless MCP command with
+  read and write roots at its user's home; do not add a T3 `mcpServers` entry
+  for PhotoCraft while the harness configs already carry it (duplicate tools).
 - Smoke-test a bump without rebuilding the host:
   `nix build --no-link --print-out-paths .#packages.x86_64-linux.photocraft`,
   then run the result's `bin/photocraft --version` and
@@ -144,6 +158,13 @@ nix eval --impure --raw .#nixosConfigurations.NIXPC.config.system.build.toplevel
 nix eval --impure --raw .#nixosConfigurations.ASAHI.config.system.build.toplevel.drvPath
 nix flake check --impure
 ```
+
+Agent MCP smoke checks: `pi mcp list` must show
+`photocraft: connected, 20 tools (codemode, global)`, and `opencode mcp list`
+(per project) or the service log must show `photocraft` connected with 20
+tools. A direct JSON-RPC `doc_new` → `doc_save` under a temporary path below
+`$HOME`, then `doc_open`, proves filesystem roots and export work; delete the
+temporary image after.
 
 The build proves the pinned tarball unpacks, both binaries report the pinned
 version, the interpreter/rpath rewrite resolves, and the desktop payload is

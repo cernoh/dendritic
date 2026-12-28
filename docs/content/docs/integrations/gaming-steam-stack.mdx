@@ -1,6 +1,6 @@
 ---
 title: The gaming and Steam stack
-description: The NIXPC-only gaming surface — nix-crab as the sole owner of programs.steam with SLSsteam injected through LD_AUDIT, the gaming bundle's proton extras, hoard's pinned client and its one sync unit, and per-host Flatpak lists whose admission test is the remote's arch matrix.
+description: The NIXPC-only gaming surface — nix-crab as the sole owner of programs.steam with headcrab owning SLSsteam, the gaming bundle's proton extras, hoard's pinned client and its one sync unit, and per-host Flatpak lists whose admission test is the remote's arch matrix.
 ---
 
 The whole gaming surface is NIXPC-only. `attrs/gaming` is imported by
@@ -9,30 +9,40 @@ switch for every feature below.
 
 ## The bundle
 
-`attrs/gaming/default.nix` imports `assella`, `hoard`, `nix-crab`, `sober` and
-`vinegar` by name and sets `programs.gamemode.enable = true`, which lets a game
+`attrs/gaming/default.nix` imports `assella`, `hoard`, `nix-crab`, `tuxblox` and
+`wfhelper` by name and sets `programs.gamemode.enable = true`, which lets a game
 request the `performance` governor, a renice and an I/O priority while it runs.
 
 The three things the retired `features/steam` used to carry now live in
 `attrs/gaming`, which is why that feature was deleted: a package option can have
 only one owner, and nix-crab is Steam's.
 
-## Roblox: Sober for Player, Vinegar for Studio
+## Roblox: TuxBlox for Player and Studio
 
-`features/sober` adds `org.vinegarhq.Sober` through `flatpakCommon` behind the
-x86_64 guard. Flathub publishes it x86_64-only and upstream has no ARM64 build;
-Sober runs Roblox Player, not Studio, and keeps its APK under
-`~/.var/app/org.vinegarhq.Sober`.
+`features/tuxblox` installs [TuxBlox](https://tuxblox.net/) from its pinned
+4.0.16.1 experimental Flatpak bundle on NIXPC. Release 4.0 is the first with
+Roblox Player support, and upstream's stable branch (3.12.15.4) runs Studio
+only, so the feature pins the bundle record and imports `flatpakCommon` itself.
+TuxBlox is x86_64-only; `lib.optionals pkgs.stdenv.hostPlatform.isx86_64` keeps
+the bundle and wrapper off ASAHI.
 
-`features/vinegar` installs nixpkgs' Vinegar for Roblox Studio on NIXPC and
-overrides it with upstream commit `35ba034` to add `vinegar exec <program>`.
-Nixpkgs' Vinegar 1.9.4 has no `exec` subcommand. MCP clients run
-`vinegar exec StudioMCP.exe --stdio`; `home/opencode.json` and
-`home/agent/mcp.json` register it as `roblox-studio`. The native package is
-required: Flatpak Vinegar's sandbox hangs Studio's WebSocket upgrade when an
-MCP client connects (`vinegarhq/vinegar#1013`). Launch Studio once through
-Vinegar and enable Studio as MCP server in Studio's Assistant menu. Neither
-feature owns Nix config; `flatpakCommon` still owns the Flatpak service and
+The module also declares `org.freedesktop.Platform.Compat.i386/x86_64/26.08`
+from Flathub: the bundle needs the 32-bit extension for its compatibility
+layer and Roblox's `StudioMCP.exe`, and Flatpak does not auto-install an
+extension from another remote for a pinned bundle.
+
+The launcher installs Roblox Studio and Player on first launch and keeps all
+state under `~/.var/app/net.tuxblox.TuxBlox/data/tuxblox`; no Nix-owned config
+exists. `home/opencode.json` and `home/agent/mcp.json` register
+`tuxblox-studio-mcp` as `roblox-studio`. That wrapper runs TuxBlox's
+`/app/tuxblox/studio-mcp` inside `flatpak run` with `TUXBLOX_ROOT` pointing at
+the Flatpak data directory. The binary upstream exports to
+`~/.var/app/net.tuxblox.TuxBlox/data/tuxblox/studio-mcp` cannot run on NixOS
+outside the sandbox: it uses the generic PT_INTERP, and its `compat` symlink
+targets `/app`, which exists only in the Flatpak mount namespace. Install
+Roblox's Studio MCP server through Studio's guide, keep Studio open with a
+place loaded, and enable Studio as an MCP server before connecting. The
+feature owns no Nix config; `flatpakCommon` still owns the Flatpak service and
 weekly updates.
 
 ## nix-crab owns `programs.steam`
@@ -46,23 +56,27 @@ user-scoped files are written by `system.activationScripts."nix-crab-*"` during
 what needs `pkgs` and `config`.
 
 The old local `patch` helper (`builtins.toFile` + `replaceStrings`) is gone. Its
-four corrections all belonged to the previous upstream's module files, and the
-current `modules/slssteam.nix` injects
-`LD_AUDIT=<sls>/library-inject.so:<sls>/SLSsteam.so` from upstream's own flake
-build of the pinned rev.
+four corrections all belonged to the previous upstream's module files, and
+headcrab owns SLSsteam itself: its updater installs
+`~/.local/share/SLSsteam/SLSsteam.so` and its patched `steam.sh` exports
+`LD_AUDIT` from there. Upstream's `slssteam.enable` is therefore `false`: when it
+was `true`, the `nix-crab-slssteam-share` activation snippet replaced headcrab's
+`SLSsteam.so` and `library-inject.so` with symlinks to the pinned store build on
+every switch, reverting headcrab until its install script ran again.
 
 ### What is enabled
 
 | Option | Value |
 | --- | --- |
-| `slssteam.enable` | `true` — the `LD_AUDIT` injection plus the `~/.local/share/SLSsteam` links |
+| `steam.enable` | `true` — explicit because `slssteam.enable = false` disables upstream's `steamNeeded` gate, while nix-crab still owns `programs.steam` |
+| `slssteam.enable` | `false` — headcrab owns the SLSsteam library and injection |
 | `tools.enable` | `true` — installs `nix-crab-update` (`nix-crab-status` installs with the first enabled feature and needs no switch) |
 | `steam.extraCompatPackages` | `[ pkgs.proton-ge-bin ]` |
 | `steam.protontricks.enable` | `true` |
 | `programs.nix-crab.user` | `config.dendritic.userName` — this repo declares the login name centrally rather than letting upstream auto-detect among `users.users` |
 
-`protonup-qt` ships in `environment.systemPackages`, carried over with the other
-two Steam extras.
+`protonup-qt` and `psmisc` (`killall`, used by headcrab's updater to stop Steam
+before swapping its library) ship in `environment.systemPackages`.
 
 ### What stays deliberately off
 
@@ -79,23 +93,9 @@ feature's core rule:
 
 Turning any of those on is an option, not a default: read the upstream
 `programs.nix-crab.*` docs before flipping one. The `nix-crab` input is the pin
-carrier for every upstream artefact — SLSsteam's flake build, the
-Millennium/slsteam-moon/Lumen release binaries, ACCELA's AppImage, netsock and
-SteaMidra's tag list — so bumping it moves all of them at once and is the one
-review step.
-
-### One upstream quirk to leave alone
-
-The pinned SLSsteam rev ships `library-inject.so` as a **0-byte file** (its
-`Makefile` only hard-links the object when `-test -f` passes, so a failing
-sub-build leaves the copied stub empty), and upstream's `LD_AUDIT` names it first.
-glibc ignores an unloadable audit entry —
-`ld.so: object … cannot be loaded as audit interface: file too short; ignored.`,
-exit 0, next entry loads — so injection works and the cost is one harmless stderr
-line per audited 32-bit process. Do **not** "fix" it by overriding
-`slssteam.extraEnv.LD_AUDIT` to `SLSsteam.so` alone: SLSsteam's `main.cpp` strips
-child-process `LD_AUDIT` entries matching `library-inject.so`, so dropping it
-changes what games inherit.
+carrier for every upstream artefact — the Millennium/slsteam-moon/Lumen release
+binaries, ACCELA's AppImage, netsock and SteaMidra's tag list — so bumping it
+moves all of them at once and is the one review step.
 
 ## hoard: a client, and its service is not upstream's
 
@@ -150,7 +150,7 @@ splits it in three:
 | Module | Content |
 | --- | --- |
 | `flatpakCommon` | `services.flatpak.enable`, weekly `update.auto`, and `imports` of `portals`. **No application list** |
-| `flatpakNixpc` | `com.obsproject.Studio`, plus two pinned bundle records |
+| `flatpakNixpc` | `com.obsproject.Studio`, plus one pinned bundle record (Nuvio) |
 | `flatpakAsahi` | `com.stremio.Stremio` |
 
 The admission test is the **remote's own arch matrix**, not a local flag: a
@@ -159,22 +159,26 @@ Flatpak the remote does not carry for the host arch makes
 `switch-to-configuration` then aborts with status 4. `com.obsproject.Studio`
 is Flathub **x86_64-only** (`arches: ["x86_64"]`, runtime
 `org.freedesktop.Platform/x86_64/*`), so it must never sit in a shared list.
-Sober also fits only on x86_64, but `features/sober` owns that id and imports
-`flatpakCommon` itself; Flathub publishes `org.vinegarhq.Sober` for `x86_64`
-only, stable and beta, and upstream has no ARM64 build.
+TuxBlox also fits only on x86_64, but `features/tuxblox` owns its pinned bundle
+record and imports `flatpakCommon` itself; upstream publishes the Flatpak for
+x86_64 only.
 
 The `lib.optionals pkgs.stdenv.hostPlatform.isx86_64` / `isAarch64` guards are
 belt-and-braces, not the installability rule. They keep a list inert if its
 module is ever imported on the wrong host.
 
 Some apps have a release asset but no Flathub listing, so `flatpakNixpc` holds a
-local `bundles` list of `{ appId, sha256, bundle }` records —
-`rocks.spotifast.Spotifast` and `com.nuvio.media.desktop`, whose Flathub page is a
-404. A bundle record **replaces** its appId string in the install list, so the
-same id must never also appear as a bare id. A bundle's runtime comes from its own
-release metadata rather than the remote's arch matrix, so a pinned bundle cannot
-fail the way a missing remote app does — but the runtime it names
-(`org.gnome.Platform//50` for Nuvio) still has to be installable from Flathub.
+local `bundles` list of `{ appId, sha256, bundle }` records — `com.nuvio.media.desktop`
+today, whose Flathub page is a 404. A bundle record **replaces** its appId string
+in the install list, so the same id must never also appear as a bare id. A
+bundle's runtime comes from its own release metadata rather than the remote's
+arch matrix, so a pinned bundle cannot fail the way a missing remote app does —
+but the runtime it names (`org.gnome.Platform//50` for Nuvio) still has to be
+installable from Flathub. Spotifast and TuxBlox are the same shape, but their
+pinned bundle records live in `features/spotifast` and `features/tuxblox`;
+both import `flatpakCommon` and add the x86_64-gated record themselves, so
+`flatpak` no longer owns them. The TuxBlox bundle names
+`org.gnome.Platform//51`.
 
 `flake.flatpakPackages.nixpc` / `.asahi` are published bare-id lists. The declared
 option type is `listOf str`, so bundle records cannot live there; they are

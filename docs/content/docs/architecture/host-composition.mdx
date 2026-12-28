@@ -6,7 +6,7 @@ description: How each host preset assembles one concrete nixosSystem — the har
 `modules/hosts/<HOST>/default.nix` produces exactly one
 `flake.nixosConfigurations.<HOST>` by calling `inputs.nixpkgs.lib.nixosSystem`
 with a `system` and a `modules` list. There are two hosts: `NIXPC`
-(`x86_64-linux`, NVIDIA, two monitors) and `ASAHI` (`aarch64-linux`, Apple
+(`x86_64-linux`, NVIDIA, two monitors plus a DP-3 projector) and `ASAHI` (`aarch64-linux`, Apple
 Silicon, one HiDPI panel).
 
 The shape of both files is identical, and the order matters:
@@ -45,7 +45,8 @@ and `nautilus` live in the bundle because neither is host-specific.
 
 System modules, in file order: `nixpcConfiguration`, `bootvine`,
 `nixpcDesktop`, `nvidiaDrivers`, `diskHealth`, `btrfs`, `gaming`, `flatpakNixpc`,
-`programming`, `mango`, `wayland`, `dux`, `ghostty`, `tailscale`, `remoteBuilder`,
+`spotifast`, `programming`, `mango`, `wayland`, `dux`, `ghostty`, `tailscale`,
+`remoteBuilder`,
 `herdr`, `herdr-web` (+ `services.herdr-web.tailscaleServe.enable = true`),
 `herdr-web-ui` (+ `services.herdr-web-ui.tailscaleServe.enable = true`),
 `mcpContainers`, `paseo`, `wayfinder-dashboard`

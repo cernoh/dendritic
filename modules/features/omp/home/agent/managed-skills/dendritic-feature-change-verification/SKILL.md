@@ -12,8 +12,8 @@ drafting the linked GitHub issue/PR. Verified against cernoh/dendritic, 2026-09.
 
 1. **Untracked files are invisible to flake source copies.** `nix eval .#…` /
    `nix flake check` copy only *tracked* files (working-tree contents). A new
-   `modules/features/sober/default.nix` that is not `git add`-ed produces
-   `error: undefined variable 'sober'` at the `with self.nixosModules; [ … ]`
+   `modules/features/tuxblox/default.nix` that is not `git add`-ed produces
+   `error: undefined variable 'tuxblox'` at the `with self.nixosModules; [ … ]`
    import site of the *tracked* bundle file — the tracked edit IS in the copy,
    the new file is NOT. Fix: `git add` (or commit) the new file, then re-eval.
    Symptom asymmetry (`getFlake` path probe returning `true` while `.#` fails)

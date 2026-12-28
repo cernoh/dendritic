@@ -8,8 +8,8 @@ Owns the OpenCode CLI config tree (`home/`), exposed out-of-store at
 `oh-my-opencode-slim` multi-agent plugin (with its Herdr multiplexer
 adapter), the `opencode-tps-meter` throughput meter, the
 `opencode-plugin-lane` worktree strategy (lane copy-on-write worktrees),
-the globally installed Tersio plugin, the `funes`, `browse`, `cua-driver`
-and `roblox-studio` MCP servers in `home/opencode.json`, the vendored
+the globally installed Tersio plugin, the `funes`, `browse`, `cua-driver`,
+`photocraft` and `roblox-studio` MCP servers in `home/opencode.json`, the vendored
 `cua-driver` agent skill pack in `home/skills/cua-driver/`, and
 `home/oh-my-opencode-slim.json`.
 
@@ -160,15 +160,28 @@ and `roblox-studio` MCP servers in `home/opencode.json`, the vendored
   vendored copy is not a skills-installer symlink — OpenCode's own rescan
   lists `cua-driver` in its skills. Bump the skill pack together with
   `features/computer-use/_cua-driver.pkg.nix`.
-- **`roblox-studio` is Roblox Studio's built-in MCP server through the Vinegar feature.**
+- **`photocraft` is PhotoCraft's headless MCP server through features/photocraft.**
+  `home/opencode.json` registers `photocraft` under `mcp.servers` as the bare
+  `photocraft-cli mcp --headless --automation-read-root /home/davr
+  --automation-write-root /home/davr` command. `--headless` is explicit because
+  agent services and T3 run without a GUI session, and equal read/write roots
+  at the user's home let agents open, edit and save images in place anywhere
+  under home. `features/photocraft` owns the binary and is NIXPC-only, so ASAHI
+  reports this entry failed like `roblox-studio`. Verified 2026-12-28: after
+  `opencode reload`, `opencode mcp list` prints `photocraft connected` and the
+  log shows `mcp connected server=photocraft tools=20`.
+- **`roblox-studio` is Roblox Studio's built-in MCP server through the TuxBlox feature.**
   `home/opencode.json` registers `roblox-studio` under `mcp.servers` as the
-  bare `vinegar exec StudioMCP.exe --stdio` command. `features/vinegar` installs
-  nixpkgs' Vinegar 1.9.4 with upstream commit `35ba034`'s `exec` patch on NIXPC
-  only, so the command fails on ASAHI, where the shared config ships but no
-  Vinegar exists. Studio must be open with Assistant > Manage MCP Servers >
-  Enable Studio as MCP server switched on. The entry is owned here because this
-  feature owns the config tree; the binary and patch are owned by
-  `features/vinegar` (`features/vinegar/AGENTS.md`).
+  bare `tuxblox-studio-mcp` command. `features/tuxblox` installs that wrapper on
+  NIXPC only, so the command fails on ASAHI, where the shared config ships but
+  no TuxBlox wrapper exists. The wrapper runs `/app/tuxblox/studio-mcp` inside
+  the TuxBlox Flatpak sandbox; the exported
+  `~/.var/app/net.tuxblox.TuxBlox/data/tuxblox/studio-mcp` is not usable on
+  NixOS. TuxBlox must have Roblox Studio installed, Studio must be open with a
+  place loaded, and Studio as MCP server must be enabled there. The entry is
+  owned here because this feature owns the config tree; the wrapper and
+  Flatpak pin are owned by `features/tuxblox`
+  (`features/tuxblox/AGENTS.md`).
 - **`oh-my-opencode-slim@3.0.9` is pinned in `plugins`.** The string entry
   in `home/opencode.json` loads every part (server + TUI) per the v2 plugin
   docs; Slim's own config is the separate tracked
@@ -295,8 +308,8 @@ and `roblox-studio` MCP servers in `home/opencode.json`, the vendored
 - `jq . modules/features/opencode/home/opencode.json` — config parses.
 - `opencode mcp list` — must show `funes`, `browse` and `cua-driver` connected
   (run `opencode reload` first if the service has not picked up the edited
-  config); `roblox-studio` connects when Studio is open with its MCP server
-  enabled on NIXPC (see `features/vinegar/AGENTS.md`). `command -v cua-driver` resolves under `/run/current-system/sw/bin`
+  config); `roblox-studio` connects when Studio is open under TuxBlox with its MCP server
+  enabled on NIXPC (see `features/tuxblox/AGENTS.md`). `command -v cua-driver` resolves under `/run/current-system/sw/bin`
   after the computer-use switch lands, and the reload log shows
   `mcp connected server=cua-driver tools=4` (the packed `apps`, `computer`,
   `browser`, `recording` surface) with no error naming it; the skill list

@@ -438,6 +438,18 @@
                       command = "agent-browser";
                       args = [ "mcp" ];
                     };
+                    photocraft = {
+                      type = "stdio";
+                      command = "photocraft-cli";
+                      args = [
+                        "mcp"
+                        "--headless"
+                        "--automation-read-root"
+                        config.home.homeDirectory
+                        "--automation-write-root"
+                        config.home.homeDirectory
+                      ];
+                    };
                   };
                 }}
                 MCP_EOF

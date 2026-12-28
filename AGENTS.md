@@ -209,10 +209,10 @@ relevant child AGENTS.md
     - `modules/features/noctalia/` — Noctalia shell, the `cernoh/terminal`
       plugin, `ghostty-term` helper → `modules/features/noctalia/AGENTS.md`
     - `modules/features/nix-crab/` — NIXPC-only Steam stack: upstream
-      `DarkReaperBoy/steamlauncher`'s one `programs.nix-crab.*` module (SLSsteam
-      through `LD_AUDIT`), nix-crab as the sole owner of `programs.steam`, and
-      every config-owning option left off (see the `nix-crab` bullet in
-      `modules/features/AGENTS.md`)
+      `DarkReaperBoy/steamlauncher`'s one `programs.nix-crab.*` module, nix-crab
+      as the sole owner of `programs.steam`, headcrab owning SLSsteam (upstream
+      `slssteam.enable` off), and every config-owning option left off (see the
+      `nix-crab` bullet in `modules/features/AGENTS.md`)
     - `modules/features/omp/` — Oh My Pi overlay, HM wrapping, managed-skills,
       agent definitions, plugins, `~/.omp` → `modules/features/omp/AGENTS.md`
     - `modules/features/opencode/` — OpenCode config tree, Clef Guard on
@@ -226,9 +226,9 @@ relevant child AGENTS.md
       `modules/features/performance/AGENTS.md`
     - `modules/features/photocraft/` — NIXPC-only PhotoCraft image editor and
       `photocraft-cli` from upstream's pinned Linux x86_64 release tarball
-      (patchelf, `autoAddDriverRunpath`, `makeWrapper`); Wayland
-      drag-and-drop and printing caveats →
-      `modules/features/photocraft/AGENTS.md`
+      (patchelf, `autoAddDriverRunpath`, `makeWrapper`); headless MCP wired
+      into OpenCode/Pi/OMP with home read/write roots; Wayland drag-and-drop
+      and printing caveats → `modules/features/photocraft/AGENTS.md`
     - `modules/features/pi-coding-agent/` — Pi extension set pins, the PATH
       `pi` shim, the pre-installed CodeGraph runtime Tersio would otherwise
       download, tracked runtime state under `~/.pi/agent`, `npm/patches/`
@@ -244,13 +244,10 @@ relevant child AGENTS.md
       driverless, gutenprint/hplip/splix, `nssmdns4`), no queue or SANE, portal
       Print via `xdg-desktop-portal-gtk` →
       `modules/features/printing/AGENTS.md`
-    - `modules/features/sober/` — NIXPC-only Roblox Player via Flathub
-      `org.vinegarhq.Sober`, x86_64-only and importing `flatpakCommon` itself →
-      `modules/features/sober/AGENTS.md`
-    - `modules/features/vinegar/` — NIXPC-only Roblox Studio via nixpkgs
-      Vinegar patched with upstream `exec` so Studio's MCP server runs as
-      `vinegar exec StudioMCP.exe --stdio`; native not Flatpak →
-      `modules/features/vinegar/AGENTS.md`
+    - `modules/features/tuxblox/` — NIXPC-only Roblox Player and Studio via
+      the pinned x86_64 TuxBlox Flatpak bundle, plus the
+      `tuxblox-studio-mcp` wrapper for Studio's built-in MCP server →
+      `modules/features/tuxblox/AGENTS.md`
     - `modules/features/t3code/` — T3 Code desktop + always-on HM server
       unit (the T3 Connect host; the desktop attaches to it), the
       per-arch ozone wrapper (X11 on x86_64, Wayland on aarch64), and

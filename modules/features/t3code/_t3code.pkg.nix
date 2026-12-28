@@ -61,12 +61,12 @@
   pkgs,
 }:
 let
-  version = "0.1.16";
+  version = "0.1.18";
   src = pkgs.fetchFromGitHub {
     owner = "pingdotgg";
     repo = "t3code";
     tag = "v${version}";
-    hash = "sha256-g7iwYrCBnxcIZ/oOC7JmHyY3Z32dVq6R5j0+1MJtw8M=";
+    hash = "sha256-XZCFcfX3hXEYxmWjqo+18tLf/pGuvkUye1K8WXK9L04=";
   };
   # See the header: align the one catalog specifier pnpm 12.9 cannot
   # reconcile with the lockfile. Keep `8.12.4` in sync with
@@ -106,7 +106,7 @@ let
       inherit version src;
       fetcherVersion = 5;
       postPatch = undiciPatch;
-      hash = "sha256-BOXiyB77KQ1Yp7/v5T50ptvXt66pxukpJD49RAS7X/k=";
+      hash = "sha256-17nEz52MVS4lZkP5sPaOuLJAxJvj8AUhn0M5lm3eUZA=";
     };
     meta = old.meta // {
       changelog = "https://github.com/pingdotgg/t3code/releases/tag/v${version}";

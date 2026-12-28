@@ -37,14 +37,40 @@
           "WAYLAND_DISPLAY": "wayland-0"
         }
       },
+      "photocraft": {
+        "type": "local",
+        "command": [
+          "photocraft-cli",
+          "mcp",
+          "--headless",
+          "--automation-read-root",
+          "/home/davr",
+          "--automation-write-root",
+          "/home/davr"
+        ]
+      },
       "roblox-studio": {
         "type": "local",
         "command": [
-          "vinegar",
-          "exec",
-          "StudioMCP.exe",
-          "--stdio"
+          "tuxblox-studio-mcp"
         ]
+      },
+      "rea": {
+        "type": "local",
+        "command": [
+          "/run/current-system/sw/bin/node",
+          "/home/davr/.npm/_npx/9b9809298fe40d2c/node_modules/.bin/rea",
+          "mcp"
+        ],
+        "disabled": false,
+        "environment": {
+          "GHIDRA_INSTALL_DIR": "/nix/store/9qkjmr77xzjb2sd2l1inij0b3k2y5ia8-ghidra-12.2/lib/ghidra",
+          "JAVA_HOME": "/nix/store/cdbj4c00cd82cg5sysnzb38z6b0cqpcn-openjdk-25.0.5.1+2"
+        }
+      },
+      "cloudflare": {
+        "type": "remote",
+        "url": "https://mcp.cloudflare.com/mcp"
       }
     }
   },

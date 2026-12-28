@@ -25,7 +25,7 @@ only place that mapping lives.
   still carries 0.1.8, so `_t3code.pkg.nix` reuses nixpkgs' derivation and
   wrapper unchanged and replaces only version/src plus the `pnpmDeps` and
   resource-monitor `cargoHash` lockfile hashes (currently upstream
-  0.1.16), with the old `postPatch` dropped (upstream now defaults the
+  0.1.18), with the old `postPatch` dropped (upstream now defaults the
   Vite host to `127.0.0.1` and commits its SPDX templates) and one
   `undici` catalog-specifier alignment patch applied in both postPatches
   (the pinned pnpm 12.9 cannot reconcile it frozen against the lockfile
@@ -142,7 +142,7 @@ only place that mapping lives.
   path is realised as itself and builds nothing):
   `nix build --no-link --print-out-paths "$(nix eval --impure --raw .#nixosConfigurations.NIXPC.config.home-manager.users.davr.programs.t3code.package.drvPath)^out"`
   must succeed, and the output's `bin/t3 --help` must run (proves the
-  server bundle) while `bin/t3code-desktop` execs the 0.1.16 wrapper
+  server bundle) while `bin/t3code-desktop` execs the 0.1.18 wrapper
   with `--ozone-platform=x11` (the x86_64/NIXPC path). For ASAHI,
   `nix derivation show` on
   `.#nixosConfigurations.ASAHI.config.home-manager.users.da.programs.t3code.package.drvPath`

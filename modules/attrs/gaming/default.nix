@@ -12,16 +12,14 @@
         # Game save backup: the pinned client and its user daemon. NIXPC-only
         # by virtue of this bundle; see features/hoard.
         hoard
-        # The Steam stack: nix-crab owns the Steam package (SLSsteam injection
-        # through LD_AUDIT, proton-ge, protontricks, protonup-qt) and is the
-        # single owner of programs.steam. It replaced `features/steam`, which
-        # was deleted for exactly that reason.
+        # The Steam stack: nix-crab owns the Steam package (proton-ge,
+        # protontricks, protonup-qt, psmisc) and is the single owner of
+        # programs.steam; headcrab owns SLSsteam injection. It replaced
+        # `features/steam`, which was deleted for exactly that reason.
         nix-crab
-        # Roblox Player: x86_64-only Flathub app. See features/sober.
-        sober
-        # Roblox Studio: native Vinegar with the `exec` command its MCP
-        # server launcher uses. See features/vinegar.
-        vinegar
+        # Roblox Player and Studio via the pinned TuxBlox Flatpak bundle.
+        # See features/tuxblox.
+        tuxblox
         # Warframe companion: pinned AppImage plus the host-wide ptrace sysctl
         # its in-game inventory/overlay features need. NIXPC-only by virtue of
         # this bundle; see features/wfhelper.

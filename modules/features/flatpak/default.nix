@@ -58,14 +58,6 @@ in
       # must not also appear as a bare id above.
       bundles = [
         rec {
-          appId = "rocks.spotifast.Spotifast";
-          sha256 = "80c0c7673d6c5bfb3df780df8436c13d795d32c69f970591b87397468a465fe9";
-          bundle = "${pkgs.fetchurl {
-            url = "https://github.com/crmne/spotifast/releases/download/v0.18.0/spotifast-v0.18.0-x86_64.flatpak";
-            inherit sha256;
-          }}";
-        }
-        rec {
           appId = "com.nuvio.media.desktop";
           sha256 = "38a66867879445b0cc98b6bac47449c821a7ef1da7de1dd767224a7926354b93";
           bundle = "${pkgs.fetchurl {
