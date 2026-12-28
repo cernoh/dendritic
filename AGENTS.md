@@ -206,6 +206,10 @@ relevant child AGENTS.md
     - `modules/features/lane/` — pinned lukeed/lane copy-on-write worktree
       CLI, `.lane/` memory protocol, all worktree work lands via
       `lane merge` → `modules/features/lane/AGENTS.md`
+    - `modules/features/maccel/` — NIXPC-only mouse acceleration driver +
+      CLI/TUI: upstream module imported whole with in-tree kbuild
+      `modules_install` package override, `enableCli` + `maccel` group for
+      non-sudo live tuning → `modules/features/maccel/AGENTS.md`
     - `modules/features/noctalia/` — Noctalia shell, the `cernoh/terminal`
       plugin, `ghostty-term` helper → `modules/features/noctalia/AGENTS.md`
     - `modules/features/nix-crab/` — NIXPC-only Steam stack: upstream

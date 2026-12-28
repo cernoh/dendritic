@@ -116,6 +116,10 @@ in
         # reports `not_configured` and analyses nothing.
         ghidra
         wheel
+        # Mouse acceleration driver plus the maccel CLI/TUI for live curve
+        # tuning (NIXPC only; upstream module builds against the host kernel).
+        # See features/maccel.
+        maccel
         # Helium browser: upstream's signed Linux tarball repacked in-tree
         # (`features/helium`); its NixOS module injects the home-manager
         # half, and nixpc-desktop carries the NVIDIA Vulkan-off flags.

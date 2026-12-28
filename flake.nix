@@ -153,6 +153,14 @@
       url = "github:UltimatePlayer97/ASSella-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Mouse acceleration driver + CLI/TUI (modules/features/maccel, NIXPC
+    # only). Follows nixpkgs: the module builds its out-of-tree kernel module
+    # from the host's boot.kernelPackages and the CLI from the host pkgs, and
+    # upstream publishes no binary cache whose store paths a follow would break.
+    maccel = {
+      url = "github:Gnarus-G/maccel";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # Determinate Nix (modules/features/determinate): the system
     # Nix implementation on both hosts. Must NOT follow nixpkgs —
     # upstream builds Determinate Nix and determinate-nixd against
