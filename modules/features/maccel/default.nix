@@ -28,6 +28,11 @@
 {
   flake.nixosModules.maccel =
     { config, lib, ... }:
+    let
+      maccelKernelModule = config.boot.kernelPackages.callPackage ./_maccel-kernel.pkg.nix {
+        src = inputs.maccel;
+      };
+    in
     {
       imports = [ inputs.maccel.nixosModules.default ];
 
@@ -43,15 +48,23 @@
 
       # Upstream's module.nix installs a raw `maccel.ko`, which fails the
       # NixOS module aggregation (`cat: .../maccel.ko.cer: No such file or
-      # directory`) because kbuild never compressed/signed it. Replace only
-      # `boot.extraModulePackages` with `_maccel-kernel.pkg.nix`, which runs
-      # kbuild's modules_install; upstream still owns every parameter option
-      # and all other driver wiring.
-      boot.extraModulePackages = lib.mkForce [
-        (config.boot.kernelPackages.callPackage ./_maccel-kernel.pkg.nix {
-          src = inputs.maccel;
-        })
-      ];
+      # directory`) because kbuild never compressed/signed it.
+      # `_maccel-kernel.pkg.nix` runs kbuild's modules_install instead.
+      #
+      # Do not mkForce `boot.extraModulePackages`: that list is shared with
+      # nvidia-open and hid-tmff2, and forcing it drops every other
+      # out-of-tree module from the booted system. Append the patched module
+      # normally, then rebuild only the module tree with upstream's broken
+      # `maccel-dkms` entry filtered out.
+      boot.extraModulePackages = [ maccelKernelModule ];
+
+      system.modulesTree = lib.mkForce (
+        let
+          kernelModules = lib.getOutput "modules" config.boot.kernelPackages.kernel;
+          otherPackages = lib.filter (p: (p.pname or "") != "maccel-dkms") config.boot.extraModulePackages;
+        in
+        [ kernelModules ] ++ otherPackages ++ [ maccelKernelModule ]
+      );
 
       users.groups.maccel.members = [ config.dendritic.userName ];
     };

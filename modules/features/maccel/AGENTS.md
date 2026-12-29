@@ -10,7 +10,8 @@ consumer.
 - `default.nix` — imports upstream's `nixosModules.default` and sets this
   machine's switches (`enable`, `enableCli`, group membership).
 - `_maccel-kernel.pkg.nix` — patched out-of-tree kernel module derivation
-  (kbuild build/install) forced into `boot.extraModulePackages`.
+  (kbuild build/install), appended to `boot.extraModulePackages`; the module
+  tree filters out upstream's raw package instead of forcing the shared list.
 - `flake.nix` — the `maccel` input (follows `nixpkgs`).
 
 ## Local Contracts
@@ -27,9 +28,12 @@ consumer.
   aggregator aborts with `cat: kernel/drivers/usb/maccel.ko.cer: No such
   file or directory`. `_maccel-kernel.pkg.nix` installs through
   `modules_install` (`INSTALL_MOD_DIR=kernel/drivers/usb`), producing the
-  `.ko.xz` + `.ko.cer` pair the aggregator expects; `default.nix` pins it
-  with `boot.extraModulePackages = lib.mkForce [ … ]`. Re-check this when
-  bumping the `maccel` input.
+  `.ko.xz` + `.ko.cer` pair the aggregator expects. `default.nix` appends it
+  to `boot.extraModulePackages` and overrides `system.modulesTree` to drop
+  upstream's raw `maccel-dkms` entry; never `mkForce` the shared
+  `boot.extraModulePackages` list because that removes nvidia-open and
+  hid-tmff2 from the booted system. Re-check this when bumping the `maccel`
+  input.
 - **`enableCli = true` is what makes live tuning possible.** It installs the
   `maccel` binary (CLI, `maccel tui`), the `/var/opt/maccel/resets` tmpfiles
   directory, and the udev rules that `chgrp -R maccel`
