@@ -30,9 +30,6 @@
   "scroll": {
     "acceleration": true
   },
-  "plugins": [
-    "./herdr-opencode"
-  ],
   "debug": {
     "devtools": false
   }

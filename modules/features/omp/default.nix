@@ -438,6 +438,11 @@
                       command = "agent-browser";
                       args = [ "mcp" ];
                     };
+                    nushell = {
+                      type = "stdio";
+                      command = "nu";
+                      args = [ "--mcp" ];
+                    };
                     photocraft = {
                       type = "stdio";
                       command = "photocraft-cli";

@@ -20,12 +20,6 @@
 # home profile, so the bare `browse` command in home/opencode.json
 # resolves from the server's PATH — never a `~/.local/bin` copy, which a
 # rebuild/GC or a self-update silently knocks offline.
-#
-# `homeManagerModules.lane` rides along (imports below): the
-# plugin-lane entry in home/opencode.json shells out to a bare `lane`
-# on the server's PATH, so importing this module must be the whole
-# enable switch for the worktree strategy — see features/opencode/
-# AGENTS.md ("plugin-lane") and features/lane/AGENTS.md.
 { self, moduleWithSystem, ... }:
 {
   perSystem =
@@ -42,8 +36,6 @@
       ...
     }:
     {
-      imports = [ self.homeManagerModules.lane ];
-
       home.file.".config/opencode".source =
         config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.config/dendritic/modules/features/opencode/home";
 

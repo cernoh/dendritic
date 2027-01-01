@@ -1,12 +1,7 @@
-// The SDK smoke test Tersio runs on a CodeGraph bundle before it accepts it
-// (`extensions/codegraph/install.ts`, `verifyBundle`), reproduced so
-// `_codegraph-bundle.pkg.nix` asserts the same thing at build time.
+// SDK smoke for the codegraph bundle: verifies the bundled Node can load the
+// native kernel addon and index a tiny TypeScript project.
 //
 // Usage: node --liftoff-only _codegraph-smoke.cjs <bundle>/lib/dist/index.js <empty-project-dir>
-//
-// It is deliberately not narrowed: `indexAll()` exercises the native kernel
-// addon (`lib/kernel/codegraph-kernel.node`) and its SQLite write path, which
-// is exactly what a broken patchelf rewrite or a moved store path breaks.
 const fs = require('node:fs');
 const path = require('node:path');
 

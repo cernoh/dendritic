@@ -132,8 +132,8 @@ Default section order:
 
 ## User Preferences
 
-- **Browser tool priority (global):** `agent-browser` (and `pi-web-access`
-  browser) is the first port of call for any web/browser automation.
+- **Browser tool priority (global):** `agent-browser` is the first port of
+  call for any web/browser automation.
   `computer-use` (Cua Driver via the `cua-driver` CLI/MCP server) is fallback only
   and must be used sparingly — when `agent-browser` cannot do the job (native
   desktop apps, OS-level interaction, or explicit user request). Prefer
@@ -181,6 +181,10 @@ relevant child AGENTS.md
       clight keyboard backlight kept lit briefly after idle-dim, ALS-driven
       via `KbdBacklight`) →
       `modules/features/clight/AGENTS.md`
+    - `modules/features/codegraph/` — local code knowledge graph CLI/MCP
+      server from colbymchenry/codegraph, pinned npm platform bundles patched
+      for NixOS and registered in OpenCode and Pi →
+      `modules/features/codegraph/AGENTS.md`
     - `modules/features/computer-use/` — wlroots capture/injection tools,
       Nix-packaged pinned `cua-driver` CLI/MCP, AT-SPI2 a11y bus →
       `modules/features/computer-use/AGENTS.md`
@@ -212,6 +216,9 @@ relevant child AGENTS.md
       non-sudo live tuning → `modules/features/maccel/AGENTS.md`
     - `modules/features/noctalia/` — Noctalia shell, the `cernoh/terminal`
       plugin, `ghostty-term` helper → `modules/features/noctalia/AGENTS.md`
+    - `modules/features/nushell/` — secondary interactive shell with
+      live-editable config and `nu --mcp` registered in OpenCode/Pi/OMP →
+      `modules/features/nushell/AGENTS.md`
     - `modules/features/nix-crab/` — NIXPC-only Steam stack: upstream
       `DarkReaperBoy/steamlauncher`'s one `programs.nix-crab.*` module, nix-crab
       as the sole owner of `programs.steam`, headcrab owning SLSsteam (upstream
@@ -219,10 +226,9 @@ relevant child AGENTS.md
       `nix-crab` bullet in `modules/features/AGENTS.md`)
     - `modules/features/omp/` — Oh My Pi overlay, HM wrapping, managed-skills,
       agent definitions, plugins, `~/.omp` → `modules/features/omp/AGENTS.md`
-    - `modules/features/opencode/` — OpenCode config tree, Clef Guard on
-      `clef-flash` over all destructive actions, Nix-packaged `browse` MCP
-      against the real Helium browser, `cua-driver` MCP + vendored skill pack,
-      plugin-lane (lane CoW worktrees) →
+    - `modules/features/opencode/` — OpenCode config tree, no plugins or local
+      extensions, Nix-packaged `browse` MCP against the real Helium browser,
+      `cua-driver` MCP + vendored skill pack →
       `modules/features/opencode/AGENTS.md`
     - `modules/features/performance/` — NIXPC-only full-performance profile
       (PPD/TLP force-disabled, governor + AMD EPP/boost pinned, NVIDIA power
@@ -233,11 +239,11 @@ relevant child AGENTS.md
       (patchelf, `autoAddDriverRunpath`, `makeWrapper`); headless MCP wired
       into OpenCode/Pi/OMP with home read/write roots; Wayland drag-and-drop
       and printing caveats → `modules/features/photocraft/AGENTS.md`
-    - `modules/features/pi-coding-agent/` — Pi extension set pins, the PATH
-      `pi` shim, the pre-installed CodeGraph runtime Tersio would otherwise
-      download, tracked runtime state under `~/.pi/agent`, `npm/patches/`
-      re-apply hook; the old `headroom-proxy` module is retained unimported
-      while Headroom is disabled →
+    - `modules/features/pi-coding-agent/` — Pi with only the to-do
+      (`@juicesharp/rpiv-todo`) and subagent (`pi-subagents`) plugins, no local
+      extensions or package patches, the PATH `pi` shim, tracked runtime state
+      under `~/.pi/agent`; the old `headroom-proxy` module is retained
+      unimported while Headroom is disabled →
       `modules/features/pi-coding-agent/AGENTS.md` (config tree:
       `home/agent/AGENTS.md`)
     - `modules/features/pi-bolt/` — Pi-Bolt release pin, the Bun ELF patch rules
@@ -254,10 +260,11 @@ relevant child AGENTS.md
       `modules/features/tuxblox/AGENTS.md`
     - `modules/features/t3code/` — T3 Code desktop + always-on HM server
       unit (the T3 Connect host; the desktop attaches to it), the
-      per-arch ozone wrapper (X11 on x86_64, Wayland on aarch64), and
-      its matugen template (one theme covering both appearances,
-      written at wallpaper-change time, never by HM activation) →
-      `modules/features/t3code/AGENTS.md`
+      per-arch ozone wrapper (X11 on x86_64, Wayland on aarch64), its
+      matugen template (one theme covering both appearances, written at
+      wallpaper-change time, never by HM activation), and the Ascend
+      custom frontend built in-tree and copied to
+      `~/.local/share/t3code-custom-frontend` → `modules/features/t3code/AGENTS.md`
     - `modules/features/wayfinder-dashboard/` — mobile Wayfinder queue, project
       spaces, Herdr/Pi launches, per-ticket terminal →
       `modules/features/wayfinder-dashboard/AGENTS.md`

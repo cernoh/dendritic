@@ -7,10 +7,9 @@ copy-on-write Git worktrees under `.lane/trees/<name>/` that reflink-clone
 ignored build caches (`target/`, `node_modules/`, `.env`, …) instead of
 leaving them behind, plus durable per-anchor notes in `.lane/memory/`.
 Ships the pinned prebuilt binary (`packages.lane` / `apps.lane`) and the
-home-manager module that puts it on the user profile. Imported by
-`features/opencode` (which registers the OpenCode plugin-lane strategy)
-and packaged again by `features/fish` for its startup shellenv hook —
-importing `homeManagerModules.opencode` is enough to enable both halves.
+home-manager module that puts it on the user profile. Packaged by
+`features/fish` for its startup shellenv hook; OpenCode has no plugin
+using it.
 
 ## Ownership
 
@@ -57,26 +56,11 @@ importing `homeManagerModules.opencode` is enough to enable both halves.
   demand by `lane note …` and are committed when notes land. The fuller
   skill the protocol mentions (`.agents/skills/lane/SKILL.md`) is
   optional: `lane install skill` is a user-run step, never activation.
-- **Bare `lane` on PATH is the contract with OpenCode and fish.** The
-  plugin-lane strategy invokes `lane` by name (it rejects relative
-  paths), resolved from the OpenCode server's PATH — which includes the
-  HM profile (`~/.nix-profile/bin`, verified in the running service's
-  environ) once this feature lands via a switch. Interactive fish puts
+- **Bare `lane` on PATH is the contract with fish.** Interactive fish puts
   `~/.local/bin` first, so a stray upstream-installer copy at
-  `~/.local/bin/lane` would shadow the pinned Nix binary in terminals
-  while the server uses the profile. Keep exactly one lane: the Nix
-  one. (The session bootstrap copy under `/tmp/opencode/` is on no
-  PATH and is not a substitute.)
-- **Bump lane and plugin-lane together.** The pin in
-  `features/opencode/home/opencode.json` (full git commit of
-  anomalyco/opencode-plugin-lane) was tested against lane 0.2.0: the
-  plugin's bun suite (13 integration tests, real CLI via `LANE_BIN`)
-  passes, and 0.2.0 accepts the plugin's exact arg surface
-  (`new --base <ref> [--dirty] -- <name>`, `ls --json` rows with
-  `path`/`branch`, `rm [--force] -- <branch>`, refusal text
-  ``kept lane <branch>: `` mapped to `forceRequired`). A lane bump that
-  changes any of those is a plugin-compatibility change, not a binary
-  swap — re-run the suite before committing the pair.
+  `~/.local/bin/lane` would shadow the pinned Nix binary in terminals.
+  Keep exactly one lane: the Nix one. (The session bootstrap copy under
+  `/tmp/opencode/` is on no PATH and is not a substitute.)
 
 ## Work Guidance
 
@@ -106,17 +90,8 @@ nix eval --impure --json .#nixosConfigurations.NIXPC.config.home-manager.users.d
 ```
 
 A green build proves the pinned asset for this arch fetches, installs,
-and execs; the eval proves the binary is in both hosts' HM closures. It
-does not prove the OpenCode strategy fires — that proof (plugin loaded,
-worktree created under `.lane/trees/` with shared caches) lives in
-`features/opencode/AGENTS.md` Verification. Plugin compatibility proof:
-
-```sh
-git clone https://github.com/anomalyco/opencode-plugin-lane /tmp/plugin-lane
-cd /tmp/plugin-lane && git checkout <pinned commit from opencode.json>
-nix shell nixpkgs#bun --command bash -c 'bun install --frozen-lockfile && LANE_BIN=<built lane> bun test'
-# 13 pass, 0 fail at lane 0.2.0 (2026-12-09)
-```
+and execs; the eval proves the binary is in both hosts' HM closures (via
+`features/fish` packaging).
 
 ## Child DOX Index
 

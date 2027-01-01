@@ -1,6 +1,6 @@
 ---
 title: Runtime state and repository hygiene
-description: Because ~/.pi and ~/.pi/agent are out-of-store symlinks into this checkout, agent runtime state writes into a git-owned tree — the nested .gitignore rules that keep it out of commits, why a live broker.sock breaks every nix eval, how to resolve conflicts on generated caches, and which files are credentials that are never read.
+description: Because ~/.pi and ~/.pi/agent are out-of-store symlinks into this checkout, agent runtime state writes into a git-owned tree — the nested .gitignore rules that keep it out of commits, why a live unix socket breaks every nix eval, how to resolve conflicts on generated files, and which files are credentials that are never read.
 ---
 
 Several config trees in this flake are **out-of-store symlinks** back into the
@@ -25,9 +25,7 @@ There is no other register of what is runtime state. Three files do the work:
   `*.core`, `node_modules/`, and an unanchored `.pi/` so that a feature's own
   `.pi/` (background-task logs, captured output) is covered at every level. It
   also names the pi-specific generated state explicitly: the
-  `pi-sessions/index.sqlite` index and its `.lock.sqlite`, `cache/`, and
-  `toolcall-audit.jsonl`. The SQLite index is called out because committing a
-  25 MB binary once put a binary diff into unrelated commits.
+  `cache/` and `toolcall-audit.jsonl`.
 - `modules/features/pi-coding-agent/home/agent/.gitignore` — the `~/.pi/agent`
   tree's own list.
 - `modules/features/pi-coding-agent/home/.gitignore` — `tasks/`, the
@@ -36,8 +34,7 @@ There is no other register of what is runtime state. Three files do the work:
 One entry in the agent tree's list is easy to delete by accident:
 
 **`themes/` is generated, not authored.** `home.activation.piTheme` writes
-`themes/sepia.json` on every switch from `self.scheme.pi`, and pi-slate keeps its
-own fallback copies beside it.
+`themes/sepia.json` on every switch from `self.scheme.pi`.
 
 Two patterns encode a past mistake each:
 
@@ -46,17 +43,12 @@ Two patterns encode a past mistake each:
 - `*.bak`, because backup copies of the relay state file carry the same live
   tokens; one such `.bak` was nearly committed through a squash-merge.
 
-## Why a live `broker.sock` breaks the flake
+## Why a live unix socket breaks the flake
 
-`pi-sessions/messaging/` is ephemeral IPC — `broker.sock`, `broker.pid`,
-`broker.log`, all recreated by the running session. It is ignored for a Nix
-reason, not a secrecy reason: **a flake source copy is a git tree copy, and that
-copy cannot hash a unix socket.** While the messaging broker is running, every
-`nix eval .#…`, `nix flake check` and `nixos-rebuild` on this checkout fails with
-
-```
-error: file '…/pi-sessions/messaging/broker.sock' has an unsupported type
-```
+**A flake source copy is a git tree copy, and that copy cannot hash a unix
+socket.** A live socket anywhere under the checkout — including runtime IPC from
+an agent or plugin — makes every `nix eval .#…`, `nix flake check` and
+`nixos-rebuild` on this checkout fail with `has an unsupported type`.
 
 Two practical consequences:
 
@@ -65,7 +57,7 @@ Two practical consequences:
   files only, for any check that needs to evaluate the flake from outside a
   normal `nix` invocation.
 - A live socket is not a correctness problem for the running system — only for an
-  evaluation of the checkout. Stop the broker (or evaluate with the
+  evaluation of the checkout. Stop the owner process (or evaluate with the
   `git+file://` form) rather than deleting the socket under a live session.
 
 ## A flake source copy carries tracked files only
@@ -74,8 +66,7 @@ The same mechanism has a second face: a brand-new file that has not been
 `git add`ed does not exist as far as the flake is concerned. The symptoms are
 already documented per feature — `attribute '<name>' missing` for a new module,
 `undefined variable` for an untracked package file, and a failed build for a
-missing `_codegraph-smoke.cjs` or a missing `bin/pi` shim. `git add -N` is enough
-to make the file visible.
+missing `bin/pi` shim. `git add -N` is enough to make the file visible.
 
 One shim is a **store copy** rather than an out-of-store link precisely because a
 forgotten `git add` should fail the build instead of dangling: `~/.local/bin/pi`
@@ -89,10 +80,10 @@ them constantly. **Resolve by content, never by "ours" or "theirs" as a side.**
 
 | File | Rule |
 | --- | --- |
-| `home/settings.json` | cc-my-pi's preferences. Its first load on a config directory without one copies back exactly `{"ccMyPiSetupDone": true}` — a strict subset of a real file, so keep the superset or the live TUI silently loses every rendering setting. |
+| `home/settings.json` | Pi's live preferences, including the two-plugin `packages` list and model defaults. Keep every unrelated setting when resolving a conflict. |
 
-The removed extension caches (`agent/commandcode-models.json`, `pi-freeflow-*` stamps,
-`home/tasks/**`) are no longer live state.
+`settings.json` is rewritten by Pi sessions, so resolve conflicts by content and
+keep the live settings.
 
 ## Credentials: ignored, never read, never described
 
@@ -104,9 +95,7 @@ Two files under `~/.pi/agent` are credentials and must stay in `.gitignore`:
   Cloudflare worker. A commit leaks a working credential for the relay's whole
   life. `*.bak` is ignored for the same reason.
 
-`mcp-auth.json`, `.env`/`.env.*` and `pi-decision-eye/auth.json` (plus the retired
-`pi-jev-eye/` directory, kept only as the pre-migration copy of that credential)
-are in the same class.
+`mcp-auth.json` and `.env`/`.env.*` are in the same class.
 
 None of these is ever read into a prompt, a commit, or an artifact.
 

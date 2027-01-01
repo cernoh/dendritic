@@ -102,9 +102,7 @@
       # interactive shell: the shell owns the binary it runs at startup, so
       # the hook survives a GC of another feature's closure. `lane` is
       # here for the same reason (its shellenv hook, same guarded
-      # pattern): features/lane's pinned derivation, also imported by
-      # features/opencode for plugin-lane — the duplicate store path
-      # collapses to one symlink in the profile.
+      # pattern): features/lane's pinned derivation.
       home.packages = with pkgs; [
         fastfetch
         eza

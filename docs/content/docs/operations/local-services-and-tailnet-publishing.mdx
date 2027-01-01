@@ -9,16 +9,14 @@ keeps them from colliding.
 
 | Unit | Loopback | Tailnet HTTPS | Purpose |
 | --- | --- | --- | --- |
-| `headroom-proxy` | 8788 | — | the model gateway every pi request is routed through |
-| `pi-titler` | 8080 | — | the local llama.cpp router for session titles |
+| `headroom-proxy` | 8788 | — | disabled; retained as a re-enable reference |
 | `herdr` | socket (`~/.config/herdr/herdr.sock`) | — | the multiplexer daemon |
 | `herdr-web` | 7930 | 17930 | mobile web bridge for herdr |
 | `herdr-web-ui` | 7317 | 17317 | richer herdr client (chat view, files, push) |
 | `wayfinder-dashboard` | 8787 | 18787 | the mobile Wayfinder queue |
 
 `herdr` and its two bridges are covered in
-`herdr-daemon-and-agent-fleet.mdx`; `pi-titler` in
-`../integrations/pi-titler.mdx`; the dashboard in
+`herdr-daemon-and-agent-fleet.mdx`; the dashboard in
 `../integrations/wayfinder-dashboard.mdx`. This page owns the shape and the
 gateway.
 
@@ -113,10 +111,8 @@ Three details are load-bearing:
 `~/.local/bin` link, so a missing launcher is repaired rather than gating the
 service off. A host without the uv install simply never starts the unit.
 
-`extensions/headroom-proxy-port.ts` sets `TERSIO_HEADROOM_PROXY_URL` and
-`HEADROOM_PORT` inside Pi, so Pi subagents and herdr children inherit the routing.
-It is an extension rather than a fish config on purpose: a shell-level variable
-would also route omp, which is deliberately left on Tersio's default.
+No Pi extension sets `TERSIO_HEADROOM_PROXY_URL` or `HEADROOM_PORT`; Headroom is
+disabled and the shared Pi config loads only the to-do and subagent plugins.
 
 ### A dead proxy looks like a dead agent
 

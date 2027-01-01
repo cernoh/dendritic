@@ -7,9 +7,9 @@
   ];
 
   # Expose the flake-parts option trees (`debug.options`, `currentSystem.options`)
-  # so nixd can complete `flake.*` and per-system option paths in this repo's
-  # modules. See flake.parts/debug and the flake-parts entries in nixd's
-  # configuration.md. The outputs are pure eval results: they add no build step.
+  # so the Nix LSP can complete `flake.*` and per-system option paths in this
+  # repo's modules. See flake.parts/debug. The outputs are pure eval results and
+  # add no build step.
   config.debug = true;
 
   # flake-parts predeclares mergeable options for NixOS-flavored outputs

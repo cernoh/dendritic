@@ -118,12 +118,27 @@
 #   as in official builds) into the bundles; without it the nix build
 #   reports Connect unavailable. Linking a T3 account stays a user action
 #   outside Nix (`t3 connect`, or the desktop's Connect settings).
+# - Ascend custom frontend: `_ascend-frontend.pkg.nix` builds the T3 Swap
+#   overlay from the pinned commit's apps/web diff (patched onto upstream
+#   v0.1.18) as `packages.<system>.t3code-ascend-frontend`; activation
+#   copies a changed build into the author's stable
+#   `~/.local/share/t3code-custom-frontend` folder. Pick it once via
+#   View → Use Custom Frontend…; the setting stays in desktop-settings so
+#   View → Restore Bundled Frontend remains available. See AGENTS.md.
 {
+  moduleWithSystem,
   ...
 }:
 {
+  perSystem =
+    { pkgs, ... }:
+    {
+      packages.t3code-ascend-frontend = pkgs.callPackage ./_ascend-frontend.pkg.nix { };
+    };
+
   # Home-manager feature module. Import IS enabling.
-  flake.homeManagerModules.t3code =
+  flake.homeManagerModules.t3code = moduleWithSystem (
+    { self', ... }:
     {
       config,
       lib,
@@ -205,6 +220,29 @@
         fi
       '';
 
+      # Ascend custom frontend: keep a stable, writable directory for T3's
+      # folder picker and watcher (View -> Use Custom Frontend...). The
+      # author's installer uses the same ~/.local/share path; activation
+      # replaces it only when the pinned store build changes, so Restore
+      # Bundled Frontend stays a manual choice rather than a Nix setting.
+      home.activation.t3codeAscendFrontend = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+        if [[ ! -v DRY_RUN ]]; then
+          ascendStore=${lib.escapeShellArg self'.packages.t3code-ascend-frontend};
+          ascendTarget=${lib.escapeShellArg "${config.home.homeDirectory}/.local/share/t3code-custom-frontend"};
+          ascendMarker=${lib.escapeShellArg "${config.home.homeDirectory}/.local/share/.t3code-custom-frontend.store"};
+          ascendCurrent=""
+          if [[ -f "$ascendMarker" ]]; then
+            ascendCurrent="$(<"$ascendMarker")"
+          fi
+          if [[ "$ascendCurrent" != "$ascendStore" ]]; then
+            ${lib.getExe' pkgs.coreutils "rm"} -rf "$ascendTarget"
+            ${lib.getExe' pkgs.coreutils "mkdir"} -p "$ascendTarget"
+            ${lib.getExe' pkgs.coreutils "cp"} -r --no-preserve=mode,ownership "$ascendStore"/. "$ascendTarget"/
+            ${lib.getExe' pkgs.coreutils "printf"} '%s\n' "$ascendStore" > "$ascendMarker"
+          fi
+        fi
+      '';
+
       # DMS matugen user templates: registered in the plugin-config dir
       # DMS appends to its merged matugen config on every
       # wallpaper/theme run (`~/.config/matugen/dms/configs/*.toml`),
@@ -224,5 +262,6 @@
         input_path = '${config.xdg.configFile."matugen/templates/t3code-theme.json".source}'
         output_path = '${config.home.homeDirectory}/.t3-desktop/userdata/themes/matugen.json'
       '';
-    };
+    }
+  );
 }

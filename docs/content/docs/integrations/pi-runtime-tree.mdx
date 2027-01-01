@@ -1,6 +1,6 @@
 ---
 title: The Pi runtime tree
-description: modules/features/pi-coding-agent/home/agent is symlinked to ~/.pi/agent, so this checkout IS pi's configuration — the installed extension set and its version floor, the npm/patches postinstall re-apply hooks, the pre-patched CodeGraph runtime, the PATH pi shim, and the theme activation that survives as an override.
+description: modules/features/pi-coding-agent/home/agent is symlinked to ~/.pi/agent, so this checkout IS pi's configuration — its two plugins, the PATH pi shim, and the theme activation that survives as an override.
 ---
 
 `features/pi-coding-agent` installs `pkgs.pi-coding-agent` as `pi` and — more
@@ -14,8 +14,8 @@ home.file.".pi".source =
 ```
 
 So `~/.pi/agent` is this checkout. Edits are live without a rebuild; the price is
-that every runtime file an extension writes lands in a git-owned directory, which
-is why the tree carries its own nested `.gitignore` (see
+that every runtime file a plugin writes lands in a git-owned directory, which is
+why the tree carries its own nested `.gitignore` (see
 `../operations/runtime-state-and-repo-hygiene.mdx`).
 
 The module is a **NixOS** module. `flake.homeManagerModules.pi-coding-agent` is
@@ -23,105 +23,25 @@ exported and imported nowhere; the module reaches this user's Home Manager confi
 through `home-manager.users.<name>`. A NixOS module's `lib` has no `hm`, so the
 activation dag comes from `inputs.home-manager.lib.hm.dag`.
 
-## The extension set and its version floor
+## The plugin set
 
-`pkgs.pi-coding-agent` is the runtime and its version — not the packages' declared
-peer ranges — decides what an extension may use. `pi-bolt` bundles an older pi
-over the same tree, so **the older version is the floor** for anything that must
-work in both, and `npm/package.json` holds the install set with ranges.
+Pi loads exactly two plugins:
 
-`npm/package.json` is the install manifest (its `postinstall` and `patch:check`
-scripts are what re-apply the local patches below). Install or update from this
-directory, never with `pi update --extensions`: that calls npm with
-`--prefix ~/.pi/agent/npm`, and npm resolves that symlinked path one level deeper
-on every run, growing duplicate `../../../.config/dendritic/…` package-lock keys.
-What must also never happen is a bare `pi install npm:<pkg>`, which writes an
-unversioned entry into `settings.json` and silently un-pins the package.
+- `@juicesharp/rpiv-todo` — the `todo` tool.
+- `pi-subagents` — the `subagent` tool and builtin subagents.
 
-The set is the small kept core (an absent package is deliberately not
-installed), but three patterns matter for reading it:
-
-- **Replacements carry state with them.** `pi-slate` replaced
-  `@bismawy/pi-arnative` along with that extension's `arnative/` state directory;
-  `@bismawy/pi-decision-eye` replaced `@bismawy/pi-jev-eye`, which was
-  **unpublished from npm**, so nothing can resolve the old range and the command
-  is now `/decision` with an inline `/eye` trigger.
-- **A bundle may forbid a standalone install.** `cc-my-pi` bundles `pi-tasks` and
-  `pi-paster`, so a standalone `npm:@tintinweb/pi-tasks` must never be added. It
-  is not in today's install set.
-- **One package lives outside the tree.** `@krtclcdy/tersio` is installed in the
-  user npm prefix and listed in `settings.json` by absolute path; `npm/patches/tersio.mjs`
-  patches the global install and teaches doctor about the path-sourced host.
-
-`settings.json` also carries the model-facing configuration: `"theme": "system"`,
-the `packages` list, the `npm` version ledger, and per-extension blocks such as
-`herdrTitleSync`.
-
-## npm/patches: three local fixes re-applied on every install
-
-`node_modules` is untracked, so every `npm install` restores pristine packages and
-would erase the local edits. `npm/package.json` wires three scripts as
-`postinstall` and mirrors them as `patch:check`:
-
-| Script | What it re-applies |
-| --- | --- |
-| `pi-vision-tool.mjs` | the `x-opencode-session` header and the `off → none` reasoning-effort mapping |
-| `pi-t3-bridge.mjs` | wraps the `t3-sheet.mjs` CLI guard in try/catch so Pi-Bolt's virtual `argv[1]` does not throw `ENOENT` at `pstack.ts` load, and resolves NixOS bubblewrap/bash/true paths for the delegated-child sandbox |
-| `tersio.mjs` | the CodeGraph worker choice (compiled `worker.js`, never `worker.ts`), the package-mode content check, and the path-sourced host resolution |
-
-`npm run patch:check` exits nonzero when a patch is missing. Run it after **any**
-`npm install`: a dependency-adding run has been observed to finish without the
-root `postinstall`, leaving the patches unapplied. A missing upstream anchor warns
-rather than silently half-patching, so read the failure instead of ignoring it.
-
-## CodeGraph: provisioned and patched here, not downloaded
-
-Tersio installs its CodeGraph add-on at runtime into
-`~/.tersio/codegraph/bundles/`, and that install **cannot succeed on NixOS**:
-
-- the package ships its own `node`, a plain glibc ELF whose interpreter is
-  `/lib64/ld-linux-x86-64.so.2` — `stub-ld` here — and whose `libstdc++.so.6` is
-  missing, so nothing execs;
-- npm install, smoke check and `fs.rename` happen inside one function call, so
-  there is no hook to patch between them.
-
-The symptom is a warning on every session:
-`Warning: CodeGraph installation failed: Command failed: …/node --liftoff-only …`.
-
-`_codegraph-bundle.pkg.nix` provisions the same bundle instead: a pinned npm
-tarball with `patchelf` applied to two ELFs.
-
-| File | Rewrite |
-| --- | --- |
-| `node` | interpreter + rpath over glibc, `libstdc++`, `libgcc_s` |
-| `lib/kernel/codegraph-kernel.node` | rpath only — a shared object has no interpreter, and `dlopen` resolution does not inherit the program's rpath, so it must supply `libgcc_s` itself |
-
-`installCheckPhase` runs **Tersio's own SDK smoke** (`_codegraph-smoke.cjs`), so a
-wrong tarball or a bad rewrite fails the build instead of a session. `default.nix`
-then links the store path into the directory Tersio's `newestBundledLibrary` scan
-reads:
-
-```nix
-home.file.".tersio/codegraph/bundles/${codegraphBundle.passthru.bundleDir}".source =
-  codegraphBundle;
-```
-
-Three properties are load-bearing:
-
-- It must be a **store path, not an out-of-store link**, because the `patchelf`
-  rewrite only holds while the bundle is immutable.
-- The directory name must stay `<target>-<version>` in npm's arch spelling
-  (`linux-x64-1.6.5`), or the copy is invisible and the download path comes back.
-- Tersio's own install path is deliberately left alone: it is unreachable while
-  this bundle resolves, and it remains the honest fallback on a host without this
-  module.
-
-The worker is a separate fix with the same shape: Tersio forks
-`extensions/codegraph/worker.ts`, and in a package install Node refuses to strip
-types, so it expects `bun` on `PATH`. With no `bun` installed every CodeGraph call
-was `CodeGraph worker exited (1)` with no message, because the fork's stdio is
-`ignore`. `tersio.mjs` prefers the compiled `worker.js` the same package ships. Do
-not "fix" this by installing bun.
+`settings.json` lists those two in `packages`. `npm/package.json` holds the
+install manifest with version ranges and has no install scripts or patches.
+MCP servers live in `mcp.json`; `codegraph` is registered there with
+`exposure: "direct"` and the `<!-- CODEGRAPH_START -->` block in `AGENTS.md`
+points subagents at the CodeGraph tool and `codegraph explore` CLI.
+Install or update from this directory, never with `pi update --extensions`: that
+calls npm with `--prefix ~/.pi/agent/npm`, and npm resolves that symlinked path
+one level deeper on every run, growing duplicate
+`../../../.config/dendritic/…` package-lock keys. What must also never happen is
+a bare `pi install npm:<pkg>`, which writes an unversioned entry into
+`settings.json` and silently un-pins the package. No local extensions load from
+`home/agent/extensions/`, and `npm/patches/` does not exist.
 
 ## The `pi` shim: routing herdr panes to Pi-Bolt
 
@@ -140,7 +60,7 @@ outright, and a flake source copy carries tracked files only — so forgetting t
 `git add` the shim fails the build instead of silently reverting children to plain
 `pi`. Changing the shim therefore needs a switch.
 
-The shim has one gate and four outcomes:
+The shim has one gate and five outcomes:
 
 | Condition | Result |
 | --- | --- |
@@ -178,7 +98,7 @@ way back to the nix palette, and that file is the only copy of it.
 
 The Headroom proxy on loopback 8788 is in `_headroom-proxy.nix` and the model
 gateway routing in `models.json`; both are covered in
-`../operations/local-services-and-tailnet-publishing.mdx`. The herdr identity
-workaround is covered in
-`pi-bolt-and-herdr-identity.mdx`. This page owns the tree and
-what makes it deployable.
+`../operations/local-services-and-tailnet-publishing.mdx`. The Pi-Bolt runtime
+and its herdr built-in reporter are covered in
+`pi-bolt-and-herdr-identity.mdx`. This page owns the tree and what makes it
+deployable.

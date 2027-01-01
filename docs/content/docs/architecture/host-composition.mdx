@@ -50,7 +50,7 @@ System modules, in file order: `nixpcConfiguration`, `bootvine`,
 `herdr`, `herdr-web` (+ `services.herdr-web.tailscaleServe.enable = true`),
 `herdr-web-ui` (+ `services.herdr-web-ui.tailscaleServe.enable = true`),
 `mcpContainers`, `paseo`, `wayfinder-dashboard`
-(+ `services.wayfinder-dashboard.tailscaleServe.enable = true`), `pi-titler`,
+(+ `services.wayfinder-dashboard.tailscaleServe.enable = true`),
 `pi-bolt`, `ghidra`, `maccel`, `wheel`, `helium`.
 
 `nixpcConfiguration.nix` holds the machine facts: `boot.kernelPackages =
@@ -133,7 +133,7 @@ it on aarch64 fails with a hash mismatch.
 
 The `herdr` **binary** is not host-scoped and stays in `attrs/desktop`'s shared
 `systemPackages`, because it is a multiplexer client as well as a server.
-`pi-bolt` and `pi-titler` are NIXPC-only for the same reason as the bridges.
+`pi-bolt` is NIXPC-only for the same reason as the bridges.
 
 **The build link's client half is retired.** NIXPC still imports `remoteBuilder`,
 but ASAHI no longer imports `distributedBuilds`, and the `builders = ""` force is

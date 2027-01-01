@@ -11,7 +11,7 @@ def --env mkcd [dir: string] {
 # The .rar branch intentionally degrades to an error when unrar is absent —
 # same tradeoff as the fish feature (see its header note).
 def ex [file: string] {
-  match ($file | path extension) {
+  match ($file | path basename | split row "." | skip 1 | str join ".") {
     "tar.bz2" => { ^tar xjf $file }
     "tar.gz" | "tgz" => { ^tar xzf $file }
     "bz2" => { ^bunzip2 $file }

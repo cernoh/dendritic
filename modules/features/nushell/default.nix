@@ -17,6 +17,12 @@
 #   - zoxide output comes through fish (/programs.zoxide integration is inert
 #     here since the render is repo-owned; add `zoxide init nushell` to
 #     config.nu manually if wanted).
+#
+# MCP: nixpkgs' nushell builds Cargo's default features, which include `mcp`
+# (the 0.117.0 derivation has empty buildFeatures/buildNoDefaultFeatures), so
+# `nu --mcp` is already enabled without an in-tree override. The server is
+# registered in features/opencode, features/pi-coding-agent and features/omp.
+# Keep the config files parse-clean: the MCP server loads them at startup.
 { ... }: {
   # Home-manager feature module. Import IS enabling.
   flake.homeManagerModules.nushell =

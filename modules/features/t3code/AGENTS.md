@@ -7,17 +7,22 @@ the `programming` bundle): the enable switch, the always-on headless server,
 the per-arch ozone wrapper (X11 on x86_64, native Wayland on aarch64),
 a local version override to upstream's newest
 release while nixpkgs lags (with T3 Connect's public config baked in),
-and a Dux-matugen theme that follows the wallpaper in both appearances.
+a Dux-matugen theme that follows the wallpaper in both appearances, and
+the Ascend custom frontend overlay built and copied for the desktop folder
+picker.
 
 ## Ownership
 
-`default.nix` owns the package wrapper and the theme registration.
-`_t3code.pkg.nix` is the local version override (nixpkgs' derivation with
-version/src and the two lockfile hashes replaced; the only place the pinned
-upstream version and its hashes live).
-`matugen/t3code-theme.json` is the matugen template (data, not a nix module):
-it maps every T3 colour role onto an M3 role for both palettes and is the
-only place that mapping lives.
+`default.nix` owns the package wrapper, the theme registration, and the
+Ascend frontend activation copy. `_ascend-frontend.pkg.nix` builds Ascend's
+`apps/web/dist` from pinned upstream v0.1.18 plus
+`_ascend-frontend.patch` (the applied overlay's apps/web diff, including
+its 0.1.18 import adaptations and bundled Figtree fonts). `_t3code.pkg.nix`
+is the local version override (nixpkgs' derivation with version/src and the
+two lockfile hashes replaced; the only place the pinned upstream version and
+its hashes live). `matugen/t3code-theme.json` is the matugen template
+(data, not a nix module): it maps every T3 colour role onto an M3 role for
+both palettes and is the only place that mapping lives.
 
 ## Local Contracts
 
@@ -104,6 +109,53 @@ only place that mapping lives.
   A fresh link can also read as DNS-missing for up to ~30 minutes (stale
   negative cache) while the tunnel is already registered in
   `~/.t3/userdata/logs/relay-client.ndjson`.
+- **Ascend is the T3 Swap custom frontend, pinned and built inside this
+  feature.** The listing `workspace-shell.md` pins
+  `thelaggingway/t3code` commit
+  `53df8fa62b8649b43848db6906b95fa6c9051a69` (built on
+  `0.1.18-nightly.20261222.6627`). Its 92 non-merge commits cherry-pick
+  cleanly, oldest first, onto tag `v0.1.18`; the branch keeps none of the
+  fork's `AGENTS.md` or `.github/` changes. The overlay changes only
+  `apps/web/src/custom/` (73 new files) and the mount in
+  `apps/web/src/components/AppSidebarLayout.tsx`, with no changes under
+  `apps/server`, `apps/desktop`, `apps/mobile*` or `packages/`; the only
+  typecheck adaptation for 0.1.18 is importing contracts through their
+  subpath exports instead of the removed barrel and using
+  `@t3tools/client-runtime/model-ordering` instead of the removed
+  `apps/web/src/modelOrdering.ts`. `_ascend-frontend.patch` is
+  `git diff --binary v0.1.18 HEAD -- apps/web` from the applied checkout
+  (binary Figtree woff2 fonts included; OFL). `_ascend-frontend.pkg.nix`
+  builds that patch on upstream `v0.1.18` with the same source/pnpm
+  lockfile hashes as `_t3code.pkg.nix` and installs only `apps/web/dist`
+  (sourcemaps off) as `packages.<system>.t3code-ascend-frontend`.
+  `home.activation.t3codeAscendFrontend` copies the store build into the
+  author's stable `~/.local/share/t3code-custom-frontend` directory when
+  the store path changes (marker
+  `~/.local/share/.t3code-custom-frontend.store`), so T3's
+  View → Use Custom Frontend… picker can choose it and the folder watcher
+  sees updates; activation never writes `desktop-settings.json`, so
+  View → Restore Bundled Frontend stays a user choice. Keep the version,
+  source hash, and pnpm hash in sync with `_t3code.pkg.nix`; the patch's
+  pnpm dependency set is unchanged by the overlay.
+- **Ascend's network and privilege surface is the overlay's, not T3's
+  server's.** Outside its own web UI, the overlay talks to a helper at
+  `127.0.0.1:3774` (same-origin `/api/...` when served on 3774, or
+  `https://<host>:3774` on Tailscale) for workspace sync (groups, labels,
+  favorite models, councils, swarms; a newer helper copy replaces local
+  state), and optional Amp/Capy/Hoplite API/CORS/ACP/terminal proxies. It
+  contacts `ampcode.com` (or a user-entered Amp URL), `api.capy.ai`, and
+  `api.hoplite.sh` only after a token/key or Hoplite CLI sign-in; uploaded
+  files go to the storage URL the service returns. In desktop the three
+  views send requests, including keys, to the loopback helper first, and
+  Capy auto-sends its key to the helper to write `~/.config/capy/api-key`
+  (even when the view's sync toggle is off). Keys live unencrypted in
+  browser localStorage. Council seats and swarm orchestrators start with
+  full-access permissions and council rounds advance on their own; Canvas
+  can open T3 terminals/web previews and its opt-in Monitor GPU button
+  runs a fixed read-only probe in a terminal every 10 seconds until
+  stopped. The helper itself is not included; without it workspace sync
+  and Hoplite fail, Capy falls back to direct reads, and Amp often hits
+  browser CORS.
 - **The desktop uses a separate client home (`~/.t3-desktop`).** The
   wrapper defaults `T3CODE_HOME` there (an explicit environment value
   wins). The server owns `~/.t3` and its home-ownership lock: a desktop
@@ -133,11 +185,28 @@ only place that mapping lives.
   falls back to the built-in palette for that half.
 - Verify a template edit by rendering it with the live matugen binary (see
   Verification) before relying on a wallpaper change to do it.
+- To update Ascend, follow the listing's pinned-commit flow in a
+  `pingdotgg/t3code` checkout branched from the matching `v<version>` tag,
+  inspect the diff before building, drop `AGENTS.md`/`CLAUDE.md`/`.agents/`
+  and `.github/` changes, and adapt only real API drift with typecheck.
+  Regenerate the patch with
+  `git diff --binary v0.1.18 HEAD -- apps/web > modules/features/t3code/_ascend-frontend.patch`
+  and keep `_ascend-frontend.pkg.nix`'s version/source/pnpm hashes aligned
+  with `_t3code.pkg.nix`. Rebuild the checkout with `vp i`, `vp run check
+  apps/web` (fix only type errors), and `vp build` in `apps/web`.
 
 ## Verification
 
 - `nix-instantiate --parse modules/features/t3code/default.nix`
 - `nix-instantiate --parse modules/features/t3code/_t3code.pkg.nix`
+- `nix-instantiate --parse modules/features/t3code/_ascend-frontend.pkg.nix`
+- `nix build --impure --no-link --print-out-paths .#packages.x86_64-linux.t3code-ascend-frontend`
+  must produce a directory with `index.html` and `assets/`; the activation
+  script then copies it to `~/.local/share/t3code-custom-frontend`.
+  In the applied T3 Code checkout, typecheck with
+  `./node_modules/.bin/effect-tsgo vp check --no-fmt --no-lint apps/web`
+  (only type errors are in scope; formatting is intentionally not run) and
+  build `apps/web/dist` with `vp build` in `apps/web`.
 - Build the overridden package (the `^out` is required — a bare `.drv`
   path is realised as itself and builds nothing):
   `nix build --no-link --print-out-paths "$(nix eval --impure --raw .#nixosConfigurations.NIXPC.config.home-manager.users.davr.programs.t3code.package.drvPath)^out"`

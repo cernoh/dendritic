@@ -10,7 +10,7 @@ description: What this repository is, the five contracts to hold before touching
 
 | Host | System | Desktop | Notes |
 | --- | --- | --- | --- |
-| `NIXPC` | x86_64-linux | MangoWM + Dux shell | NVIDIA RTX 3050, gaming stack, the herdr daemon and its two bridges, Wayfinder Relay, pi-titler, Pi-Bolt |
+| `NIXPC` | x86_64-linux | MangoWM + Dux shell | NVIDIA RTX 3050, gaming stack, the herdr daemon and its two bridges, Wayfinder Relay, Pi-Bolt |
 | `ASAHI` | aarch64-linux | MangoWM (default) + Niri + Dux shell | Apple Silicon via `nixos-apple-silicon`, builds everything locally |
 
 ## Five contracts to hold before editing anything
@@ -38,9 +38,8 @@ follow the Dux shell's wallpaper-derived matugen palette at runtime.
 `~/.pi/agent`, parts of `~/.config/fish`, `~/.config/niri/config.kdl` and the omp
 home tree point back here, so an edit is live without a rebuild — and the programs
 reading them write runtime state into a git-owned directory. The nested
-`.gitignore` files are the single list of what stays out of git, and a live
-`pi-sessions/messaging/broker.sock` makes `nix eval` fail with
-`has an unsupported type`.
+`.gitignore` files are the single list of what stays out of git, and a live unix
+socket under the checkout makes `nix eval` fail with `has an unsupported type`.
 → `operations/runtime-state-and-repo-hygiene.mdx`
 
 **5. `--impure` is mandatory for anything that touches a host.** Each host's first
@@ -114,9 +113,8 @@ takes effect at reboot.
 | runtime state in git, a broken `nix eval`, a credential file | `operations/runtime-state-and-repo-hygiene.mdx` |
 | the herdr daemon, the two bridges, agent panes | `operations/herdr-daemon-and-agent-fleet.mdx` |
 | ports, units, `tailscale serve`, the Headroom proxy | `operations/local-services-and-tailnet-publishing.mdx` |
-| pi's configuration tree, extensions, `npm/patches` | `integrations/pi-runtime-tree.mdx` |
-| Pi-Bolt, its ELF rules, the herdr identity workaround | `integrations/pi-bolt-and-herdr-identity.mdx` |
-| the title model on 8080 | `integrations/pi-titler.mdx` |
+| pi's configuration tree, its two plugins | `integrations/pi-runtime-tree.mdx` |
+| Pi-Bolt, its ELF rules, the herdr identity | `integrations/pi-bolt-and-herdr-identity.mdx` |
 | funes memory, the scanner shim | `integrations/funes-memory.mdx` |
 | the mobile Wayfinder queue | `integrations/wayfinder-dashboard.mdx` |
 | the shell, the compositor, the compositor keys | `integrations/dux-shell-and-mango.mdx` |

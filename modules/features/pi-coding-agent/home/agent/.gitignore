@@ -25,8 +25,7 @@ extensions/auto-router.events.jsonl
 extensions/auto-router.stats.json
 extensions/auto-router.latency.json
 extensions/auto-router.ratings.json
-# Written on every switch by home.activation.piTheme from features/scheme, plus
-# the fallback copies pi-slate writes for its own shipped themes.
+# Written on every switch by home.activation.piTheme from features/scheme.
 themes/
 # `*.log*`, not `*.log`: a rotated log is `….log.1`, which `*.log` never matched,
 # so a 67k-line log was tracked. Same reason broker.pid is listed here.

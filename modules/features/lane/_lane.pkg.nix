@@ -12,13 +12,9 @@
 # Strictly pinned: `pinnedVersion` with a per-system SRI hash taken from
 # the release's `.sha256` sidecars (hex → SRI via
 # `printf %s <hex> | xxd -r -p | base64`, confirmed against the tarballs).
-# Currency is a pin bump, never an activation fetch — the OpenCode
-# plugin-lane strategy (features/opencode) shells out to this exact CLI
-# surface (`new --base … [--dirty] -- <name>`, `ls --json`, `rm -- …`),
-# so the binary must not move under a live integration. Bump recipe:
-# download the new release's four `.sha256` sidecars, convert, update
-# `pinnedVersion`, and re-run the plugin test suite against the new
-# binary (see features/lane/AGENTS.md Verification).
+# Currency is a pin bump, never an activation fetch. Bump recipe:
+# download the new release's four `.sha256` sidecars, convert, and update
+# `pinnedVersion`.
 #
 # Linux assets are musl-static (`ldd` reports "statically linked" for
 # v0.2.0 x86_64), so unlike funes there is NO patchelf interpreter/rpath

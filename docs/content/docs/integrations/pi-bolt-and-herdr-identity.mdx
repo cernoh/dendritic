@@ -1,15 +1,15 @@
 ---
 title: Pi-Bolt and the herdr identity
-description: 'Pi-Bolt is the same Pi agent compiled ahead of time over the same ~/.pi/agent tree, so nothing about Pi is duplicated in its feature — what is load-bearing is the Bun ELF patch rules, the version skew against pkgs.pi-coding-agent, and reporting under herdr''s own ("herdr:pi","pi") identity.'
+description: 'Pi-Bolt is the same Pi agent compiled ahead of time over the same ~/.pi/agent tree, so nothing about Pi is duplicated in its feature — what is load-bearing is the Bun ELF patch rules, the version skew against pkgs.pi-coding-agent, and its built-in herdr reporter with no extension override.'
 ---
 
 Pi-Bolt is `earendil-works/pi` compiled to native code: no Node and no Bun at
 runtime, much faster to the first prompt, and a fraction of the CPU and memory of
 Pi on Node. It is a second front end, **not** a second configuration — it reads
-`~/.pi/agent` exactly as `pi` does, so sessions, settings, the npm extension set,
-skills, agents and the `sepia` theme from `features/pi-coding-agent` are all
-shared. Nothing about Pi is duplicated in this feature; only the binary is added
-to `PATH`.
+`~/.pi/agent` exactly as `pi` does, so sessions, settings, the two plugins
+(`@juicesharp/rpiv-todo` and `pi-subagents`), skills, agents and the `sepia`
+theme from `features/pi-coding-agent` are all shared. Nothing about Pi is
+duplicated in this feature; only the binary is added to `PATH`.
 
 `hosts/NIXPC` imports `self.nixosModules.pi-bolt`. It must **not** move into
 `attrs/programming`, because that bundle reaches both hosts and ASAHI runs no
@@ -85,11 +85,12 @@ combination throws with the list of what exists.
 ### The version skew is real, not cosmetic
 
 The pinned release embeds its own Pi build (`pi-bolt --version` reports it) which
-is not necessarily `pkgs.pi-coding-agent`'s version. Extensions in `~/.pi/agent/npm`
-were resolved against the nixpkgs Pi, and a newer embedded Pi may rewrite
-`settings.json` or a store file in a shape the older one will not read back. After
-a bump, verify with `pi-bolt list` and `pi-bolt doctor` that the shared config still
-loads, and prefer matching the versions over assuming forward compatibility.
+is not necessarily `pkgs.pi-coding-agent`'s version. Plugins in `~/.pi/agent/npm`
+are resolved against the nixpkgs Pi, and a newer embedded Pi may rewrite
+`settings.json` or a store file in a shape the older one will not read back.
+After a bump, verify with `pi-bolt list` and `pi-bolt doctor` that the shared
+config still loads, and prefer matching the versions over assuming forward
+compatibility.
 
 `pi-bolt update` is **not** this feature's update path: it installs a release into
 `~/.pi-bolt` and rewrites `~/.local/bin/pi-bolt`, neither of which touches the
@@ -106,55 +107,11 @@ allowlist of `(source, agent)` pairs in its own binary
 There is no config key or plugin hook that adds a pair.
 
 Pi-Bolt's compiled-in reporter identifies as `("pi-bolt","pi-bolt")`, which is not
-on that list, so herdr keeps screen-scraping the pane with Pi's detection manifest
-and misreads a running Pi-Bolt as `blocked` — the `x` in the sidebar — while its
-session reference and resume command are ignored.
-
-`extensions/herdr-pi-bolt-state.ts` fixes that by reporting under herdr's **own Pi
-identity**:
-
-```ts
-const SOURCE = "herdr:pi";
-const AGENT = "pi";
-const RESUME_COMMAND = "pi-bolt";
-```
-
-It speaks the same protocol as herdr's own integration (`pane.report_agent` /
-`pane.report_agent_session` / `pane.release_agent` over `$HERDR_SOCKET_PATH`), so a
-Pi-Bolt pane gets the same authority `pi` gets: reported state wins, screen
-detection is skipped, and the session is recorded with
-`resume_argv = ["pi-bolt","--session",…]`.
-
-Two details keep it from doing harm elsewhere:
-
-- The file must **not** be named `herdr-agent-state.ts`. Pi-Bolt skips a file with
-  that name, recognising it as herdr's Pi integration, and defers to its own
-  built-in.
-- It no-ops unless `isPiBoltRuntime()` is true — `process.execPath` matching
-  `pi-bolt`, or `PI_HERDR_NO_SELF_REPORT=1` — so plain `pi` keeps using herdr's
-  integration untouched.
-
-The two reporters cannot coexist: herdr keeps exactly **one** hook authority per
-pane and the last report wins, so a second reporter that is wrong about `blocked`
-flaps both the state and the label.
-
-### The documented opt-out is absent from the committed settings file
-
-`features/pi-bolt/AGENTS.md`, `features/pi-coding-agent/home/agent/AGENTS.md` and
-the extension's own header all state that `settings.json` carries
-`"extensions": ["-builtin:herdr"]` to turn Pi-Bolt's built-in reporter off.
-
-The tracked `settings.json` does not contain that entry. Its top-level `extensions`
-array holds a single item,
-`"/home/davr/.local/share/opencode-console/cli/pi-extension.js"`, and `herdr`
-appears there only as the `herdrTitleSync` block. So the documented opt-out is not in the file as committed,
-and on a fresh checkout both reporters would be loaded — the exact arrangement the
-contract says must not exist. Verify with `pi-bolt doctor` (it should name the
-builtin as `turned off` and `herdr-agent-state.ts` as `skipped`) before trusting a
-pane's state, and re-read `settings.json` rather than the documents.
-
-The design is also load-time only: it takes effect on **new** Pi-Bolt processes,
-and an already-running session keeps its loaded built-in reporter until restart.
+on that list, so herdr keeps screen-scraping the pane with Pi's detection manifest.
+The shared Pi config loads no local extension overriding that reporter: only the
+`@juicesharp/rpiv-todo` and `pi-subagents` plugins are configured, and
+`settings.json` has no `extensions` array. A Pi-Bolt pane therefore stays on its
+built-in reporter behaviour.
 
 ## Verifying a change
 
@@ -165,11 +122,6 @@ and an already-running session keeps its loaded built-in reporter until restart.
 - Against the shared config: `pi-bolt --version`, `pi-bolt list`, `pi-bolt doctor`
   — the last names every extension it loads or skips, so it is the fastest way to
   see the shared tree working at all.
-- Herdr reporting: `node ~/.pi/agent/extensions/herdr-pi-bolt-state.check.mjs`,
-  then inside a herdr pane `herdr agent list` must show the Pi-Bolt pane as agent
-  `pi` with `screen_detection_skipped: true`, and `herdr pane get <pane>` must
-  carry an `agent_session` from `herdr:pi`. `~/.config/herdr/session.json` keeps
-  the matching `agent_resume.argv` (`pi-bolt --session …`).
 
 Never "clean up" the wrapper into a plain symlink and never add
 `autoPatchelfHook`: both reintroduce the segfault.

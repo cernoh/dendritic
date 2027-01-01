@@ -45,11 +45,8 @@
 #
 # Children get Pi-Bolt for the reason Pi-Bolt exists: the compiled-in
 # `builtin:codemode`, `builtin:tool-search`, `builtin:mcp`, `builtin:usage`
-# and `builtin:llama.cpp`, plus `-builtin:herdr` handing Herdr reporting to
-# `extensions/herdr-pi-bolt-state.ts` (which reports Herdr's own
-# `("herdr:pi","pi")` identity, so Herdr accepts the child's state and its
-# `pi-bolt --session …` resume command). A plain-pi child silently lacks all
-# of that, which is the whole reason this shim exists.
+# and `builtin:llama.cpp`. A plain-pi child silently lacks all of that, which
+# is the whole reason this shim exists.
 #
 # Not a trap: `exec` replaces this shell, so `process.execPath`, `pi update`,
 # `pi doctor` and every self-locating code path see the real binary exactly as

@@ -10,11 +10,6 @@
 # a model; it is a plain CLI either way.
 #
 # Wiring beyond the binary:
-# - OpenCode: `features/opencode` imports this module and registers
-#   `opencode-plugin-lane` LAST in `plugins`, making lane OpenCode's
-#   worktree strategy (`ctx.worktree.transform`; last registered wins)
-#   with `dirty: true`. That coupling lives in features/opencode, not
-#   here — this feature owns only the binary and the repo protocol.
 # - Fish: the shell's live `config.fish` sources `lane shellenv fish`
 #   (guarded `type -q lane`, direnv pattern) so `lane new|enter|merge`
 #   cd in/out of lanes and lane names complete. The fish feature also
@@ -24,11 +19,10 @@
 #   tracked skeleton and the `lane:protocol` block at the end of the
 #   root AGENTS.md is lane's agent contract (land with `lane merge` /
 #   `lane push`, then `lane prune`; never hand-edit `.lane/`).
+# - OpenCode has no plugin using lane; no plugin-lane entry exists.
 #
 # Opt in from a home-manager configuration:
 #   imports = [ self.homeManagerModules.lane ];
-# In practice features/opencode imports it, so both hosts get lane
-# wherever they get OpenCode (system/home-manager's all-host set).
 { self, ... }:
 {
   flake.homeManagerModules.lane =

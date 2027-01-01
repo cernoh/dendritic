@@ -146,24 +146,26 @@ in
             lightbulb = {
               enable = true;
             };
-            # nil is the Rust rewrite of nixd: same LSP, much faster eval
-            # (and no C++ core dumps — nixd OOM'd this box, see the
-            # git-push-large-file-history-rewrite skill).
-            presets.nil.enable = true;
-            servers.nil = {
-              # The nvf preset ships [".git"]; also anchor on flake.nix so
-              # a bare flake outside a git tree still gets a root.
+            # nvf has no nib preset, and its Nix language module only accepts
+            # nil/nixd in `vim.languages.nix.lsp.servers`. Configure nib directly
+            # here; `_languages.nix` disables that language-level wiring so nil
+            # is not enabled alongside it.
+            servers.nib = {
+              enable = true;
+              cmd = [
+                (lib.getExe inputs.nib.packages.${pkgs.stdenv.hostPlatform.system}.default)
+                "lsp"
+              ];
+              filetypes = [ "nix" ];
               root_markers = [
+                ".nib.toml"
+                ".nib"
                 "flake.nix"
                 ".git"
               ];
-              # nil evaluates the workspace flake itself, so NixOS/Home Manager
-              # option completion needs no providers here (nixd needed the
-              # hand-built `options.expr` table that used to live in _nixd.nix).
-              # Formatting stays with conform-nvim (languages.nix nixfmt
-              # preset); nil only formats through its own code action, which
-              # has no absolute nixfmt path without this line.
-              settings.nil.formatting.command = [ "${pkgs.nixfmt}/bin/nixfmt" ];
+              # nib's own code-action formatter needs an absolute nixfmt path;
+              # conform-nvim still owns formatOnSave for Nix files.
+              settings.nib.configuration.format.command = [ "${pkgs.nixfmt}/bin/nixfmt" ];
             };
           };
           diagnostics = {

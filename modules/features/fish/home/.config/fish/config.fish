@@ -152,7 +152,7 @@ status is-interactive; and begin
         lane shellenv fish | source
     end
 
-    # opencode-clef-guard credentials (Cloudflare Workers AI). The values
+    # OpenCode Cloudflare credentials. The values
     # live ONLY in ~/.config/environment.d/opencode-clef-guard.conf — outside
     # this checkout, so git can never see or commit them (0600). Source
     # silently when present; export to this shell and mirror into the systemd

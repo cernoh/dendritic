@@ -23,7 +23,7 @@ explicitly by the module that owns it:
 | Shape | Example | Imported by |
 | --- | --- | --- |
 | `_languages.nix`, `_keymaps.nix` — plain attrsets, not modules | `features/nvf/_languages.nix` | `features/nvf/default.nix` via `import ./_languages.nix` |
-| `_<name>.pkg.nix` — a derivation built from a pinned flake input | `features/pi-coding-agent/_codegraph-bundle.pkg.nix` | the feature's own `perSystem` |
+| `_<name>.pkg.nix` — a derivation built from a pinned flake input | `features/opencode/_browse.pkg.nix` | the feature's own `perSystem` |
 | `_<feature>-settings.nix` — per-host machine facts | `hosts/NIXPC/_mango-settings.nix` | the host config module |
 | `_link.nix` — facts shared by two halves | `system/distributed-builds/_link.nix` | `builder.nix` and `client.nix` |
 | `features/_template/` — the cookiecutter | `_template/default.nix` | nothing; the `_` is why copying it and renaming is the only registration step |
@@ -58,7 +58,7 @@ reason covers values a feature publishes for another feature to read
 (`flake.fonts.marathon`, `flake.flatpakPackages`, `flake.scheme`).
 
 `parts.nix` also sets `config.debug = true`, which exposes the flake-parts option
-trees (`debug.options`, `currentSystem.options`). nil evaluates this flake
+trees (`debug.options`, `currentSystem.options`). nib evaluates this flake
 directly, so `flake.*` and per-system option completion depend on it; the
 outputs are pure eval results and add no build step. The formatter is
 `perSystem.formatter = pkgs.nixfmt` — nixfmt 1.x *is* the RFC-style formatter, and

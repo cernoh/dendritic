@@ -16,6 +16,15 @@
         "mcp"
       ]
     },
+    "codegraph": {
+      "command": "/run/current-system/sw/bin/codegraph",
+      "args": [
+        "serve",
+        "--mcp"
+      ],
+      "exposure": "direct",
+      "description": "Local code knowledge graph: symbols, call paths, and impact"
+    },
     "rea": {
       "type": "stdio",
       "command": "/run/current-system/sw/bin/node",
@@ -50,6 +59,13 @@
         "/home/davr"
       ],
       "description": "Headless PhotoCraft image editor: open, edit, preview and save images under /home/davr"
+    },
+    "nushell": {
+      "command": "/etc/profiles/per-user/davr/bin/nu",
+      "args": [
+        "--mcp"
+      ],
+      "description": "Nushell shell: run structured Nushell commands and inspect results"
     }
   }
 }

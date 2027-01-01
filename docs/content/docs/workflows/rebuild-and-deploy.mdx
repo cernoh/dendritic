@@ -111,9 +111,9 @@ empty, that the root device is not the placeholder, and that
 
 Two churn sources are worth checking before a long build:
 
-- A **live `pi-sessions/messaging/broker.sock`** makes the flake source copy fail
+- A **live unix socket under the checkout** makes the flake source copy fail
   with `has an unsupported type`. Evaluate with
-  `git+file:///home/davr/.config/dendritic` instead, or stop the broker.
+  `git+file:///home/davr/.config/dendritic` instead, or stop the owning process.
   See `../operations/runtime-state-and-repo-hygiene.mdx`.
 - An **unpushed working tree** is not an error but is a hazard: the flake copies
   tracked files, so an untracked new module is invisible and the switch silently

@@ -46,8 +46,7 @@ The login shell itself is not this feature's: it is set in
   `type -q lane; and not functions -q __lane_names`, so `lane new|enter`
   cd into the lane and `lane merge` cd back out, with lane-name
   completion. This feature packages lane (`self.packages.lane`, the
-  features/lane derivation also imported by `features/opencode` for
-  plugin-lane) for the same GC reason as direnv — never move the hook
+  features/lane derivation) for the same GC reason as direnv — never move the hook
   into `programs.fish.interactiveShellInit`, which the `mkForce`'d
   `config.fish` above shadows entirely. Lane's contracts (trees under
   `.lane/trees/`, never committed; land by `lane merge`) live in
@@ -68,10 +67,11 @@ The login shell itself is not this feature's: it is set in
   terminal follows the Dux shell's wallpaper-derived palette at runtime. A
   scheme edit means editing `config.fish` too.
 - **Outside-repo credentials are sourced, never stored.** `config.fish` loads
-  `~/.config/environment.d/opencode-clef-guard.conf` when present and mirrors
+  the OpenCode Cloudflare credentials file
+  (`~/.config/environment.d/opencode-clef-guard.conf`) when present and mirrors
   the variable names into the systemd user manager (`systemctl --user
   import-environment`), so shells and the OpenCode background service inherit
-  the Cloudflare credentials automatically. The values live only in that
+  the credentials automatically. The values live only in that
   0600 file outside this checkout; this tree carries only the sourcing logic
   and must never gain a secret value — the git/jj root is this repo, so
   anything written here can be committed and pushed.

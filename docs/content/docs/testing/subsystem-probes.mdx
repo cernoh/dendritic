@@ -1,12 +1,12 @@
 ---
 title: Subsystem probes
-description: The checks that catch a component which evaluates cleanly and is still broken at runtime — the CodeGraph SDK smoke, funes' scanner-flag pair through the shim, the headroom interpreter-repair drill, the herdr extension self-checks, the pi shim's --self-check, and the Wayfinder app's own test tasks.
+description: The checks that catch a component which evaluates cleanly and is still broken at runtime — funes' scanner-flag pair through the shim, the headroom interpreter-repair drill, the pi shim's --self-check, and the Wayfinder app's own test tasks.
 ---
 
 The verification ladder in `verification-ladder.mdx` proves a
 configuration *evaluates*. It cannot prove a prebuilt binary executes, a wrapper
-resolves its interpreter, or an extension sends the right bytes. Those need a
-probe, and each probe below exists because a real failure shipped past an eval.
+resolves its interpreter, or a shim chooses the right binary. Those need a probe,
+and each probe below exists because a real failure shipped past an eval.
 
 Every command here is runnable in this repository.
 
@@ -14,39 +14,6 @@ Every command here is runnable in this repository.
 
 These run as part of `nix build`, so a wrong artefact fails the build rather than
 a session.
-
-### The CodeGraph bundle runs Tersio's own SDK smoke
-
-```sh
-nix build --impure --no-link --print-out-paths --expr 'let f =
-  builtins.getFlake ("git+file://" + toString ./.); p =
-  f.inputs.nixpkgs.legacyPackages.${builtins.currentSystem}; in p.callPackage
-  (./. + "/modules/features/pi-coding-agent/_codegraph-bundle.pkg.nix") { }'
-```
-
-`installCheckPhase` prints `codegraph bundle node: <version>` and then runs
-`$out/node --liftoff-only _codegraph-smoke.cjs $out/lib/dist/index.js <tmpdir>`.
-The smoke file is a reproduction of Tersio's own `verifyBundle`
-(`extensions/codegraph/install.ts`), deliberately not narrowed: it calls
-`indexAll()`, which exercises the native kernel addon
-(`lib/kernel/codegraph-kernel.node`) and its SQLite write path — exactly what a
-broken `patchelf` rewrite or a moved store path breaks.
-
-A stub-ld interpreter, a garbled rpath and a kernel addon `dlopen` cannot satisfy
-all look fine until something is executed. This is the one gate that matters for
-that bundle.
-
-The `git+file://` in the expression is not cosmetic: a plain path makes Nix copy
-the whole checkout and choke on `pi-sessions/messaging/broker.sock`.
-
-Follow with the link check, which proves the store path landed where Tersio looks:
-
-```sh
-nix eval --impure --raw '.#nixosConfigurations.NIXPC.config.home-manager.users.davr.home.file.".tersio/codegraph/bundles/linux-x64-1.6.5".source'
-```
-
-It must be that same bundle store path, and the directory name must be Tersio's
-`<target>-<version>` form or the copy is invisible and the download path returns.
 
 ### funes and pi-bolt assert their own version
 
@@ -108,11 +75,8 @@ systemctl --user is-active headroom-proxy
 journalctl --user -u headroom-proxy       # read this before touching models.json
 ```
 
-`/readyz` failing is not a model problem: `models.json` routes `opencode-go` at
-8788, so a missing proxy makes every `pi` and `pi-bolt` request fail with
-`Connection error.` / "connection refused".
-
-**The GC drill** is what proves the repair, rather than merely observing it.
+Headroom is disabled today, so these commands only apply when its module is
+re-enabled. **The GC drill** proves the repair, rather than merely observing it.
 Repoint the venv interpreter at a nonexistent store path — or roll back to a
 generation with a different interpreter — then restart the unit:
 
@@ -137,41 +101,6 @@ The unit file must name `ExecStartPre=…-headroom-repair-venv`, and the evaluat
 service must show `Restart = "always"`, `StartLimitIntervalSec = 0`, and **no**
 `HEADROOM_BACKEND`.
 
-## Extension self-checks
-
-Three extensions ship a `.check.mjs` that drives the extension against a stub and
-asserts its output, so the check needs no pi session and no live service:
-
-```sh
-node ~/.pi/agent/extensions/herdr-pi-bolt-state.check.mjs
-node ~/.pi/agent/extensions/herdr-title-sync.check.mjs
-node ~/.pi/agent/extensions/html-artifacts-channel.check.mjs
-```
-
-Each prints `… : ok` and exits nonzero on the first failed assertion.
-
-- `herdr-pi-bolt-state.check.mjs` stands up a fake herdr API socket and asserts
-  the exact bytes the extension would send: `agent` is `pi`, `source` is
-  `herdr:pi`, `pane_id` is echoed, `resume_argv` is
-  `["pi-bolt","--session",<path>]`, the state machine moves `idle → blocked →
-  working → idle` (an open prompt blocks the pane, a new turn clears a stale
-  prompt), `seq` increases with every report, and quitting releases the pane.
-- `herdr-title-sync.check.mjs` stubs the pi package import and asserts the pure
-  title helpers.
-- `html-artifacts-channel.check.mjs` stubs the `ExtensionAPI`, fires
-  `before_agent_start`, and asserts the injected section lands and is stable
-  across runs (no transcript churn).
-
-The live counterpart of the first one, inside a herdr pane:
-
-```sh
-herdr agent list        # the Pi-Bolt pane shows agent `pi`, screen detection skipped
-herdr pane get <pane>   # carries an agent_session from herdr:pi
-```
-
-and `~/.config/herdr/session.json` keeps the matching
-`agent_resume.argv` (`pi-bolt --session …`).
-
 ## The `pi` shim's own self-check
 
 ```sh
@@ -188,22 +117,6 @@ routing without spawning a real fleet.
 The consequence of a missing shim is silent: if `~/.local/bin/pi` disappears,
 herdr children revert to plain `pi` and simply lose their compiled-in tooling. This
 check is what makes that visible.
-
-## `patch:check` after every install
-
-```sh
-cd modules/features/pi-coding-agent/home/agent/npm
-npm run patch:check
-```
-
-It exits nonzero when any of the three local patches
-(`pi-vision-tool`, `pi-t3-bridge`, `tersio`) is missing. Run it after **any**
-`npm install`: a dependency-adding run has been observed to finish without the
-root `postinstall`, leaving every patch unapplied.
-
-The CodeGraph worker entries are part of this check: without the compiled
-`worker.js` preference, every CodeGraph call is `CodeGraph worker exited (1)` with
-no message, because Tersio forks the worker with stdio `ignore`.
 
 ## The Wayfinder app's own test tasks
 
@@ -239,4 +152,4 @@ than retrying:
 | `flag 'no-update' cannot be repeated` | the `trufflehog-funes` shim is missing or `$FUNES_TRUFFLEHOG` is unset |
 | `ExecStartPre` exit 127 | `gnugrep`/`gnused` missing from the headroom unit's `PATH` |
 | `/readyz` refuses | nothing listening on 8788 — `models.json` will report `Connection error.` for every request |
-| `file '…broker.sock' has an unsupported type` | a live broker socket in the tree; evaluate with `git+file://` |
+| `file '…' has an unsupported type` | a live unix socket in the tree; evaluate with `git+file://` |

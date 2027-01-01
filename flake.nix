@@ -38,6 +38,13 @@
       url = "github:notashelf/nvf";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+    # Nix language server for nvf (modules/features/nvf). Follows nixpkgs: nib
+    # publishes no binary cache, and its package builds through nixpkgs' Rust
+    # platform.
+    nib = {
+      url = "github:manic-systems/nib";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
     # Must follow nixpkgs: apple-silicon-support modules inject packages
     # (alsa-ucm-conf-asahi, ...) into host configs. Without the follow they
     # come from the input's own eval-system nixpkgs and break aarch64 hosts

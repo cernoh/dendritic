@@ -7,7 +7,10 @@
 
     nix = {
       enable = true;
-      lsp.servers = [ "nil" ];
+      # nib is configured directly under vim.lsp.servers in default.nix. The
+      # language module's lsp.servers enum only accepts nil/nixd and would
+      # otherwise enable its default nil preset.
+      lsp.enable = false;
       # Formatter for conform-nvim (formatOnSave). nvf's nixfmt preset
       # bundles the binary via an absolute store path, so formatting works
       # with nothing on $PATH.

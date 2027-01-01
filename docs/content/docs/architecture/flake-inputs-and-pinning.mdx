@@ -3,7 +3,7 @@ title: Flake inputs and pinning policy
 description: Which flake inputs must follow nixpkgs and which must not, how the dms rev is pinned and what undoes it, the flake-false source-tree inputs, the dual-homed nixConfig cache list, and what the weekly lock-bump PR does not verify.
 ---
 
-`flake.nix` declares twenty-three inputs (`nixpkgs` plus twenty-two), and the
+`flake.nix` declares twenty-six inputs (`nixpkgs` plus twenty-five), and the
 follow-or-not decision on the package-bearing ones is a correctness decision, not
 a preference. Getting it wrong is silent: the flake still evaluates, it just
 stops substituting or starts evaluating against a second nixpkgs.
@@ -17,8 +17,8 @@ follows, so the whole tree shares one `nixpkgs` evaluation.
 
 | Decision | Inputs |
 | --- | --- |
-| follows `nixpkgs` | `home-manager`, `nvf`, `asahi`, `mangowm`, `stylix`, `qmd`, `nixos-hardware`, `bootvine`, `nix-crab`, `assella` |
-| must **not** follow | `noctalia`, `noctalia-greeter`, `dms`, `dms-greeter`, `dsearch`, `dcalendar`, `nix-flatpak` |
+| follows `nixpkgs` | `home-manager`, `nvf`, `nib`, `asahi`, `mangowm`, `stylix`, `qmd`, `nixos-hardware`, `bootvine`, `nix-crab`, `assella`, `maccel` |
+| must **not** follow | `noctalia`, `noctalia-greeter`, `dms`, `dms-greeter`, `dsearch`, `dcalendar`, `nix-flatpak`, `determinate` |
 | no flake at all (`flake = false`) | `dojjo`, `retrosmart-cursor` |
 | build tooling, no `nixpkgs` input consumed | `flake-parts`, `import-tree`, `wrappers` |
 
